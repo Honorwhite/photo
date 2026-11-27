@@ -820,12 +820,67 @@
       scroll-snap-align: start;
       background: var(--bg-surface);
       border-radius: var(--radius-md);
-      padding: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border-light);
+      transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+    }
+
+    .review-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px -12px rgba(36, 31, 28, 0.14);
+    }
+
+    .review-photo-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #E8E2DA;
+      overflow: hidden;
+    }
+
+    .review-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .review-card:hover .review-photo {
+      transform: scale(1.04);
+    }
+
+    .review-verified-badge {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(6px);
+      color: var(--text-primary);
+      font-size: 10.5px;
+      font-weight: 500;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .review-body-wrap {
+      padding: 18px 18px 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 18px;
-      min-height: 265px;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .review-product-tag {
+      display: inline-block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
     }
 
     .review-stars {
@@ -2852,6 +2907,32 @@
       </div>
     </section>
 
+    <!-- ==================== MÜŞTERİ YORUMLARI (FOTOĞRAFLI) ==================== -->
+    <section class="section-block" id="reviews" style="padding-top: 12px;">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <h2 class="section-title">Sizin gibi sanatseverlerden</h2>
+            <p class="section-subtitle" style="margin-top: 4px;">
+              &#9733;&#9733;&#9733;&#9733;&#9733; <strong>4.9 / 5</strong> &middot; 1.420 doğrulanmış fotoğraflı müşteri yorumu
+            </p>
+          </div>
+          <a href="#reviews" class="mobile-view-all" onclick="showToast('1.420 doğrulanmış müşteri yorumu gösteriliyor')">Tümünü gör</a>
+          <div class="section-controls">
+            <button class="icon-circle-btn" data-scroll-target="reviewsTrack" data-scroll-dir="-1" aria-label="Önceki yorumlar">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6" /></svg>
+            </button>
+            <button class="icon-circle-btn" data-scroll-target="reviewsTrack" data-scroll-dir="1" aria-label="Sonraki yorumlar">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6" /></svg>
+            </button>
+            <button class="btn btn-outline btn-sm" onclick="showToast('1.420 doğrulanmış müşteri yorumu gösteriliyor')">Tüm yorumları oku</button>
+          </div>
+        </div>
+
+        <div class="reviews-track" id="reviewsTrack"></div>
+      </div>
+    </section>
+
     <!-- ==================== ÇOK SATANLAR ==================== -->
     <section class="section-block" id="best-sellers">
       <div class="container">
@@ -3031,26 +3112,6 @@
               <rect x="438" y="286" width="18" height="16" rx="2" fill="#E6DFD3" />
             </svg>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== MÜŞTERİ YORUMLARI ==================== -->
-    <section class="section-block" id="reviews">
-      <div class="container">
-        <div class="section-header-center">
-          <h2 class="section-title">Sizin gibi sanatseverlerden</h2>
-          <p class="section-subtitle">
-            Yatak odalarından çalışma alanlarına, posterlerimiz insanların kendilerini yansıtan mekanlar yaratmasına
-            yardımcı oluyor. İşte yorumları:
-          </p>
-        </div>
-
-        <div class="reviews-track" id="reviewsTrack"></div>
-
-        <div class="reviews-cta">
-          <button class="btn btn-outline btn-sm"
-            onclick="showToast('1.420 doğrulanmış müşteri yorumu gösteriliyor')">Tüm yorumları oku</button>
         </div>
       </div>
     </section>
@@ -3776,13 +3837,17 @@
         body: 'Siparişim beklediğimden çok daha hızlı ulaştı! Baskı kalitesi gerçekten muazzam — detaylar çok net ve renkler son derece canlı. Yakında yeni posterler de alacağım.',
         author: 'Zeynep Kaya',
         date: '15 Temmuz 2026',
+        product: 'Gece yarısı ramen · 30×42 cm (A3)',
+        photo: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=700&q=80',
         art: 'ramen'
       },
       {
         title: 'Harika bir hediye oldu!',
-        body: 'Kız kardeşimin doğum günü için çerçeveli poster sipariş ettim, paketi açtığında bayıldı! Kağıdın dokusu, renk doygunluğu ve özenli paketlemesi gerçekten çok profesyonel.',
+        body: 'Kız kardeşimin doğum günü için çerçeveli poster ve keten albüm sipariş ettim, paketi açtığında bayıldı! Kağıdın dokusu ve özenli paketlemesi gerçekten çok profesyonel.',
         author: 'Emre Demir',
         date: '8 Mart 2026',
+        product: 'Bej Keten Albüm · 20 Görsel',
+        photo: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=700&q=80',
         art: 'crimsonGiant'
       },
       {
@@ -3790,6 +3855,8 @@
         body: 'Sipariş öncesinde ölçü seçimiyle ilgili birkaç sorum vardı, ekip hemen yardımcı oldu. Gelen poster beklentimin çok üzerinde — kalın müze kağıdı ve tertemiz baskı.',
         author: 'Selin Yılmaz',
         date: '22 Nisan 2026',
+        product: 'Altın uyum · 50×70 cm · Doğal Ahşap',
+        photo: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=700&q=80',
         art: 'goldenHarmony'
       },
       {
@@ -3797,7 +3864,18 @@
         body: 'Yatak odamın havasını anında değiştirdi. Hasarsız ve sağlam paketlenmiş şekilde teslim edildi. Doğal ahşap çerçeve kalitesi de çok iyi, kesinlikle tavsiye ederim.',
         author: 'Mert Arslan',
         date: '16 Ocak 2026',
+        product: 'Vadi fısıltıları · 50×70 cm',
+        photo: 'https://images.unsplash.com/photo-1615873968403-89e068629265?auto=format&fit=crop&w=700&q=80',
         art: 'valley'
+      },
+      {
+        title: 'Kendi fotoğrafımla harika durdu',
+        body: 'Kendin Tasarla bölümünden tatil fotoğrafımızı paspartulu bastırdık, renkler ekrandakinden bile güzel çıktı. Salonun en sevilen köşesi oldu.',
+        author: 'Deniz Aksoy',
+        date: '2 Haziran 2026',
+        product: 'Özel Poster · 30×42 cm (A3) · Ceviz',
+        photo: 'https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=700&q=80',
+        art: 'oliveVase'
       }
     ];
 
@@ -3876,17 +3954,24 @@
       const el = document.getElementById('reviewsTrack');
       el.innerHTML = REVIEWS.map(r => `
         <article class="review-card">
-          <div>
-            <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-            <h3 class="review-heading">${r.title}</h3>
-            <p class="review-text">${r.body}</p>
+          <div class="review-photo-wrap">
+            <img class="review-photo" src="${r.photo}" alt="${r.author} müşteri fotoğrafı" loading="lazy" />
+            <span class="review-verified-badge">&#10003; Doğrulanmış alıcı</span>
           </div>
-          <div class="review-footer">
+          <div class="review-body-wrap">
             <div>
-              <div class="review-author">${r.author}</div>
-              <div class="review-date">${r.date}</div>
+              <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <h3 class="review-heading">${r.title}</h3>
+              <p class="review-text">${r.body}</p>
             </div>
-            <div class="review-thumb">${ARTWORKS[r.art]}</div>
+            <div class="review-footer">
+              <div>
+                <div class="review-author">${r.author}</div>
+                <div class="review-date">${r.date}</div>
+                <div class="review-product-tag">${r.product}</div>
+              </div>
+              <div class="review-thumb">${ARTWORKS[r.art]}</div>
+            </div>
           </div>
         </article>
       `).join('');
