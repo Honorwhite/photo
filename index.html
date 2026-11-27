@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ARTPLIC — Your source for wall-worthy art</title>
+  <title>ARTPLIC — Duvarlarınız için zamansız sanat</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
 
   <style>
     /* =========================================================
-       ARTPLIC E-COMMERCE THEME — DESIGN TOKENS
-       Edit these variables to re-theme the entire storefront.
+       ARTPLIC E-TİCARET TEMASI — TASARIM DEĞİŞKENLERİ
+       Tüm temayı buradaki renk ve font değişkenlerinden yönetebilirsiniz.
        ========================================================= */
     :root {
       --bg-page: #FFFFFF;
@@ -47,14 +47,10 @@
       --container-pad: clamp(16px, 3.2vw, 40px);
 
       --shadow-frame: 0 12px 28px -8px rgba(36, 31, 28, 0.16), 0 4px 10px -4px rgba(36, 31, 28, 0.08);
-      --shadow-card-hover: 0 16px 34px -12px rgba(36, 31, 28, 0.12);
       --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
       --transition-smooth: 320ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* =========================================================
-       RESET & BASE
-       ========================================================= */
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
@@ -105,21 +101,7 @@
       padding-inline: var(--container-pad);
     }
 
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    /* =========================================================
-       BUTTONS
-       ========================================================= */
+    /* ==================== BUTTONS ==================== */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -184,7 +166,7 @@
       justify-content: center;
       color: var(--text-primary);
       background: #FFFFFF;
-      transition: background-color var(--transition-fast), border-color var(--transition-fast), opacity var(--transition-fast);
+      transition: background-color var(--transition-fast), border-color var(--transition-fast);
     }
 
     .icon-circle-btn:hover {
@@ -192,9 +174,7 @@
       background: var(--bg-surface);
     }
 
-    /* =========================================================
-       ANNOUNCEMENT BAR
-       ========================================================= */
+    /* ==================== ANNOUNCEMENT BAR ==================== */
     .announcement-bar {
       background-color: var(--bg-announcement);
       color: var(--text-primary);
@@ -210,9 +190,7 @@
       margin: 0 8px;
     }
 
-    /* =========================================================
-       HEADER / NAVIGATION
-       ========================================================= */
+    /* ==================== HEADER ==================== */
     .site-header {
       position: sticky;
       top: 0;
@@ -248,7 +226,6 @@
       color: var(--text-primary);
       position: relative;
       padding-block: 4px;
-      transition: color var(--transition-fast);
     }
 
     .nav-desktop a::after {
@@ -331,9 +308,7 @@
       line-height: 1;
     }
 
-    /* =========================================================
-       HERO SECTION
-       ========================================================= */
+    /* ==================== HERO ==================== */
     .hero-section {
       padding-top: 6px;
       padding-bottom: 12px;
@@ -353,7 +328,6 @@
       padding: 44px clamp(20px, 5vw, 72px);
     }
 
-    /* Soft sunlit window shadow overlay */
     .hero-banner::before {
       content: '';
       position: absolute;
@@ -365,7 +339,6 @@
       z-index: 2;
     }
 
-    /* Subtle dark scrim behind center text for crisp legibility */
     .hero-banner::after {
       content: '';
       position: absolute;
@@ -396,13 +369,11 @@
         0 4px 10px rgba(42, 33, 25, 0.16);
       aspect-ratio: 3 / 4.1;
       overflow: hidden;
-      transition: transform var(--transition-smooth);
     }
 
     .hero-frame svg {
       width: 100%;
       height: 100%;
-      object-fit: cover;
     }
 
     .hero-overlay {
@@ -428,9 +399,7 @@
       margin-bottom: 22px;
     }
 
-    /* =========================================================
-       TRUST / FEATURES BAR
-       ========================================================= */
+    /* ==================== TRUST STRIP ==================== */
     .trust-section {
       padding: 34px 0 46px;
     }
@@ -467,12 +436,10 @@
       font-size: 12px;
       color: var(--text-secondary);
       line-height: 1.45;
-      max-width: 210px;
+      max-width: 220px;
     }
 
-    /* =========================================================
-       SECTION HEADERS
-       ========================================================= */
+    /* ==================== SECTIONS ==================== */
     .section-block {
       padding: 36px 0 44px;
     }
@@ -522,9 +489,7 @@
       color: var(--text-primary);
     }
 
-    /* =========================================================
-       PRODUCT CAROUSEL & CARDS
-       ========================================================= */
+    /* ==================== PRODUCT TRACK & CARDS ==================== */
     .product-track {
       display: grid;
       grid-auto-flow: column;
@@ -618,7 +583,7 @@
       justify-content: center;
       border-radius: 50%;
       color: var(--text-secondary);
-      transition: color var(--transition-fast), transform var(--transition-fast), background-color var(--transition-fast);
+      transition: color var(--transition-fast), background-color var(--transition-fast);
       flex-shrink: 0;
     }
 
@@ -641,6 +606,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-wrap: wrap;
     }
 
     .price-sale {
@@ -670,9 +636,7 @@
       font-size: 11px;
     }
 
-    /* =========================================================
-       OFFER OF THE WEEK (3-COL LIFESTYLE CARDS)
-       ========================================================= */
+    /* ==================== OFFER OF THE WEEK ==================== */
     .offer-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -687,19 +651,15 @@
       border-radius: var(--radius-md);
       overflow: hidden;
       aspect-ratio: 4 / 3.25;
-      position: relative;
       background: var(--bg-surface);
     }
 
-    .offer-media img,
     .offer-media svg {
       width: 100%;
       height: 100%;
-      object-fit: cover;
       transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .offer-card:hover .offer-media img,
     .offer-card:hover .offer-media svg {
       transform: scale(1.035);
     }
@@ -715,9 +675,7 @@
       margin-top: 2px;
     }
 
-    /* =========================================================
-       JOIN THE WALL LOVERS (DARK NEWSLETTER BANNER)
-       ========================================================= */
+    /* ==================== NEWSLETTER BANNER ==================== */
     .newsletter-section {
       padding: 28px 0 44px;
     }
@@ -834,9 +792,7 @@
       display: block;
     }
 
-    /* =========================================================
-       LOVED BY PEOPLE LIKE YOU (REVIEWS)
-       ========================================================= */
+    /* ==================== REVIEWS ==================== */
     .reviews-track {
       display: grid;
       grid-auto-flow: column;
@@ -918,9 +874,7 @@
       margin-top: 28px;
     }
 
-    /* =========================================================
-       DESIGN THAT GIVES SPACE MEANING (ABOUT / STORY)
-       ========================================================= */
+    /* ==================== BRAND STORY ==================== */
     .story-section {
       padding: 46px 0 54px;
     }
@@ -944,7 +898,6 @@
       border-radius: var(--radius-md);
       overflow: hidden;
       background: #E8E2DA;
-      position: relative;
     }
 
     .collage-tile--tall {
@@ -1005,9 +958,7 @@
       color: var(--text-muted);
     }
 
-    /* =========================================================
-       BOTTOM DARK CTA BANNER
-       ========================================================= */
+    /* ==================== BOTTOM DARK CTA ==================== */
     .bottom-cta-section {
       padding: 12px 0 60px;
     }
@@ -1035,9 +986,7 @@
       margin: 0 auto 24px;
     }
 
-    /* =========================================================
-       FOOTER
-       ========================================================= */
+    /* ==================== FOOTER ==================== */
     .site-footer {
       border-top: 1px solid var(--border-light);
       padding: 54px 0 28px;
@@ -1145,9 +1094,7 @@
       color: var(--text-secondary);
     }
 
-    /* =========================================================
-       DRAWERS & MODALS (MOBILE MENU, CART, QUICK VIEW, SEARCH)
-       ========================================================= */
+    /* ==================== DRAWERS & MODALS ==================== */
     .overlay-backdrop {
       position: fixed;
       inset: 0;
@@ -1234,13 +1181,12 @@
       border-bottom: 1px solid var(--border-light);
     }
 
-    /* Quick View Modal (Inspired by Golden Harmony product view) */
     .quickview-modal {
       position: fixed;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -48%) scale(0.96);
-      width: min(860px, 94vw);
+      width: min(880px, 94vw);
       max-height: 90vh;
       background: #FFFFFF;
       border-radius: var(--radius-lg);
@@ -1266,7 +1212,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
     }
 
     .qv-frame-wrap {
@@ -1279,20 +1224,20 @@
       transition: border-color var(--transition-fast), border-width var(--transition-fast);
     }
 
-    .qv-frame-wrap[data-frame="Unframed"] {
+    .qv-frame-wrap[data-frame="Çerçevesiz"] {
       border-width: 0;
       padding: 0;
     }
 
-    .qv-frame-wrap[data-frame="Natural"] {
+    .qv-frame-wrap[data-frame="Doğal Ahşap"] {
       border-color: #D5C3AA;
     }
 
-    .qv-frame-wrap[data-frame="Black"] {
+    .qv-frame-wrap[data-frame="Siyah"] {
       border-color: #262220;
     }
 
-    .qv-frame-wrap[data-frame="White"] {
+    .qv-frame-wrap[data-frame="Beyaz"] {
       border-color: #F4F2EE;
     }
 
@@ -1345,7 +1290,7 @@
     }
 
     .pill-opt {
-      padding: 7px 14px;
+      padding: 7px 13px;
       border-radius: var(--radius-pill);
       border: 1px solid var(--border-subtle);
       font-size: 12px;
@@ -1359,7 +1304,6 @@
       border-color: var(--bg-dark);
     }
 
-    /* Cart Items */
     .cart-item {
       display: flex;
       gap: 14px;
@@ -1393,7 +1337,6 @@
       font-size: 12px;
     }
 
-    /* Search Bar Dropdown */
     .search-bar-overlay {
       position: fixed;
       top: 0;
@@ -1429,7 +1372,6 @@
       background: transparent;
     }
 
-    /* Toast Notification */
     .toast {
       position: fixed;
       bottom: 24px;
@@ -1453,9 +1395,7 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* =========================================================
-       RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
-       ========================================================= */
+    /* ==================== RESPONSIVE ==================== */
     @media (max-width: 1024px) {
       .product-track {
         grid-auto-columns: calc((100% - 36px) / 3);
@@ -1527,7 +1467,6 @@
         display: inline-block;
       }
 
-      /* Mobile peeking carousel matching uploaded mobile design */
       .product-track {
         grid-auto-columns: 64%;
         gap: 14px;
@@ -1626,17 +1565,16 @@
 </head>
 <body>
 
-  <!-- ==================== ANNOUNCEMENT BAR ==================== -->
+  <!-- ==================== ÜST DUYURU ÇUBUĞU ==================== -->
   <div class="announcement-bar" role="banner">
-    Buy 2 for 15% off <span>|</span> Buy 3 for 20% off
+    2 Alana %15 İndirim <span>|</span> 3 Alana %20 İndirim
   </div>
 
-  <!-- ==================== STICKY HEADER ==================== -->
+  <!-- ==================== SABİT HEADER ==================== -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
-      <!-- Left: Desktop Nav / Mobile Hamburger -->
       <div>
-        <button class="mobile-menu-btn" id="openMobileMenu" aria-label="Open menu">
+        <button class="mobile-menu-btn" id="openMobileMenu" aria-label="Menüyü aç">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
             <line x1="3" y1="7" x2="21" y2="7"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -1644,40 +1582,38 @@
           </svg>
         </button>
 
-        <nav class="nav-desktop" aria-label="Main navigation">
-          <a href="#best-sellers">Shop</a>
-          <a href="#offer-of-the-week">Gallery walls</a>
-          <a href="#latest-arrivals">Print sets</a>
-          <a href="#about-story">About</a>
+        <nav class="nav-desktop" aria-label="Ana menü">
+          <a href="#best-sellers">Mağaza</a>
+          <a href="#offer-of-the-week">Galeri duvarları</a>
+          <a href="#latest-arrivals">Poster setleri</a>
+          <a href="#about-story">Hakkımızda</a>
         </nav>
       </div>
 
-      <!-- Center: Brand Wordmark -->
-      <a href="#" class="brand-logo" aria-label="ARTPLIC Home">ARTPLIC</a>
+      <a href="#" class="brand-logo" aria-label="ARTPLIC Ana Sayfa">ARTPLIC</a>
 
-      <!-- Right: Action Icons -->
       <div class="header-actions">
-        <button class="header-icon-btn header-icon-desktop" aria-label="Account" onclick="showToast('Account sign-in coming soon')">
+        <button class="header-icon-btn header-icon-desktop" aria-label="Hesabım" onclick="showToast('Üye girişi yakında aktif olacak')">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="8" r="4"></circle>
             <path d="M4 20c1.8-3.6 5-5 8-5s6.2 1.4 8 5"></path>
           </svg>
         </button>
 
-        <button class="header-icon-btn header-icon-desktop" id="openSearchBtn" aria-label="Search">
+        <button class="header-icon-btn header-icon-desktop" id="openSearchBtn" aria-label="Ara">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="11" cy="11" r="7"></circle>
             <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
           </svg>
         </button>
 
-        <button class="header-icon-btn header-icon-desktop" id="openWishlistBtn" aria-label="Saved prints">
+        <button class="header-icon-btn header-icon-desktop" id="openWishlistBtn" aria-label="Kaydedilenler">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
             <path d="M6 4h12a1 1 0 0 1 1 1v16l-7-4.5L5 21V5a1 1 0 0 1 1-1z"></path>
           </svg>
         </button>
 
-        <button class="header-icon-btn" id="openCartBtn" aria-label="Shopping bag">
+        <button class="header-icon-btn" id="openCartBtn" aria-label="Sepet">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
             <path d="M6 7h12l1 13H5L6 7z"></path>
             <path d="M9 7V5.5a3 3 0 0 1 6 0V7"></path>
@@ -1693,17 +1629,13 @@
     <section class="hero-section">
       <div class="container">
         <div class="hero-banner">
-          <!-- Three framed botanical & landscape art prints -->
           <div class="hero-triptych" aria-hidden="true">
-            <!-- Left Frame: Wildflowers in glass jar -->
             <div class="hero-frame">
               <svg viewBox="0 0 300 410" xmlns="http://www.w3.org/2000/svg">
                 <rect width="300" height="410" fill="#EAE0CE"/>
                 <ellipse cx="150" cy="355" rx="85" ry="12" fill="#C9B99F" opacity="0.55"/>
-                <!-- Glass jar -->
                 <path d="M112 248 Q106 310 116 348 Q150 360 184 348 Q194 310 188 248 Z" fill="#D5DACB" fill-opacity="0.58" stroke="#9AA18F" stroke-width="2"/>
                 <rect x="116" y="236" width="68" height="14" rx="4" fill="#DCE1D4" stroke="#9AA18F" stroke-width="1.5"/>
-                <!-- Stems -->
                 <g stroke="#4E6642" stroke-width="3" fill="none" stroke-linecap="round">
                   <path d="M148 335 C144 270 120 190 95 128"/>
                   <path d="M150 335 C150 260 146 170 152 88"/>
@@ -1711,32 +1643,23 @@
                   <path d="M146 330 C130 275 104 218 82 178"/>
                   <path d="M158 330 C178 270 202 215 224 176"/>
                 </g>
-                <!-- Leaves -->
                 <g fill="#5C744A">
                   <ellipse cx="116" cy="212" rx="16" ry="7" transform="rotate(-35 116 212)"/>
                   <ellipse cx="184" cy="205" rx="18" ry="7" transform="rotate(32 184 205)"/>
                   <ellipse cx="132" cy="168" rx="14" ry="6" transform="rotate(-25 132 168)"/>
                   <ellipse cx="174" cy="158" rx="15" ry="6" transform="rotate(28 174 158)"/>
                 </g>
-                <!-- Wildflowers -->
                 <g>
-                  <circle cx="95" cy="126" r="18" fill="#D87143"/>
-                  <circle cx="95" cy="126" r="7" fill="#593221"/>
-                  <circle cx="152" cy="88" r="22" fill="#E39D3B"/>
-                  <circle cx="152" cy="88" r="8" fill="#6E4419"/>
-                  <circle cx="212" cy="126" r="19" fill="#C95638"/>
-                  <circle cx="212" cy="126" r="7" fill="#4A2416"/>
-                  <circle cx="122" cy="152" r="15" fill="#F4EDE0"/>
-                  <circle cx="122" cy="152" r="5" fill="#D89835"/>
-                  <circle cx="185" cy="154" r="16" fill="#E8A945"/>
-                  <circle cx="185" cy="154" r="5" fill="#633D18"/>
-                  <circle cx="84" cy="176" r="13" fill="#F6F1E7"/>
-                  <circle cx="84" cy="176" r="4" fill="#C97736"/>
+                  <circle cx="95" cy="126" r="18" fill="#D87143"/><circle cx="95" cy="126" r="7" fill="#593221"/>
+                  <circle cx="152" cy="88" r="22" fill="#E39D3B"/><circle cx="152" cy="88" r="8" fill="#6E4419"/>
+                  <circle cx="212" cy="126" r="19" fill="#C95638"/><circle cx="212" cy="126" r="7" fill="#4A2416"/>
+                  <circle cx="122" cy="152" r="15" fill="#F4EDE0"/><circle cx="122" cy="152" r="5" fill="#D89835"/>
+                  <circle cx="185" cy="154" r="16" fill="#E8A945"/><circle cx="185" cy="154" r="5" fill="#633D18"/>
+                  <circle cx="84" cy="176" r="13" fill="#F6F1E7"/><circle cx="84" cy="176" r="4" fill="#C97736"/>
                 </g>
               </svg>
             </div>
 
-            <!-- Center Frame: Scenic valley meadow landscape -->
             <div class="hero-frame">
               <svg viewBox="0 0 300 410" xmlns="http://www.w3.org/2000/svg">
                 <defs>
@@ -1747,18 +1670,12 @@
                   </linearGradient>
                 </defs>
                 <rect width="300" height="410" fill="url(#heroSky)"/>
-                <!-- Soft clouds -->
                 <ellipse cx="90" cy="85" rx="68" ry="22" fill="#F5EFE1" opacity="0.65"/>
                 <ellipse cx="220" cy="112" rx="75" ry="26" fill="#F5EFE1" opacity="0.55"/>
-                <!-- Distant mountains -->
                 <path d="M0 215 Q65 162 135 192 T300 175 L300 410 L0 410 Z" fill="#70897A"/>
-                <!-- Mid rolling hills -->
                 <path d="M0 250 Q85 205 170 238 T300 222 L300 410 L0 410 Z" fill="#4F6B4E"/>
-                <!-- Foreground meadow -->
                 <path d="M0 285 Q120 252 215 288 T300 278 L300 410 L0 410 Z" fill="#364C35"/>
-                <!-- Winding golden path -->
                 <path d="M138 410 C122 355 178 320 156 268 C148 248 164 238 175 234" stroke="#C8A979" stroke-width="24" fill="none" stroke-linecap="round" opacity="0.78"/>
-                <!-- Tiny wildflowers -->
                 <g fill="#EAB344">
                   <circle cx="52" cy="340" r="4"/><circle cx="72" cy="364" r="3.5"/><circle cx="224" cy="336" r="4.5"/>
                   <circle cx="246" cy="358" r="3.5"/><circle cx="96" cy="382" r="3"/><circle cx="206" cy="378" r="4"/>
@@ -1769,54 +1686,40 @@
               </svg>
             </div>
 
-            <!-- Right Frame: Golden yellow poppies -->
             <div class="hero-frame">
               <svg viewBox="0 0 300 410" xmlns="http://www.w3.org/2000/svg">
                 <rect width="300" height="410" fill="#ECE2D0"/>
-                <!-- Stems -->
                 <g stroke="#4A5D3B" stroke-width="3.2" fill="none" stroke-linecap="round">
                   <path d="M148 395 C144 310 130 230 112 155"/>
                   <path d="M155 395 C158 295 162 195 166 105"/>
                   <path d="M162 395 C180 315 204 250 222 196"/>
                   <path d="M142 395 C118 325 94 272 78 232"/>
                 </g>
-                <!-- Botanical leaves -->
                 <g fill="#5D7048">
                   <path d="M148 330 Q105 315 92 285 Q122 292 150 315 Z"/>
                   <path d="M162 325 Q205 305 224 275 Q192 285 160 310 Z"/>
                   <path d="M142 265 Q108 248 98 226 Q124 232 145 254 Z"/>
                 </g>
-                <!-- Golden Poppies -->
                 <g>
-                  <circle cx="166" cy="105" r="34" fill="#E4A327"/>
-                  <circle cx="152" cy="96" r="20" fill="#F0B93E" opacity="0.8"/>
-                  <circle cx="166" cy="105" r="10" fill="#4E3817"/>
-
-                  <circle cx="106" cy="158" r="28" fill="#DA9420"/>
-                  <circle cx="96" cy="152" r="16" fill="#EBB338" opacity="0.8"/>
-                  <circle cx="106" cy="158" r="8" fill="#4E3817"/>
-
-                  <circle cx="222" cy="196" r="26" fill="#E5A529"/>
-                  <circle cx="222" cy="196" r="8" fill="#4E3817"/>
-
-                  <circle cx="78" cy="232" r="22" fill="#D48B1F"/>
-                  <circle cx="78" cy="232" r="7" fill="#4E3817"/>
+                  <circle cx="166" cy="105" r="34" fill="#E4A327"/><circle cx="152" cy="96" r="20" fill="#F0B93E" opacity="0.8"/><circle cx="166" cy="105" r="10" fill="#4E3817"/>
+                  <circle cx="106" cy="158" r="28" fill="#DA9420"/><circle cx="96" cy="152" r="16" fill="#EBB338" opacity="0.8"/><circle cx="106" cy="158" r="8" fill="#4E3817"/>
+                  <circle cx="222" cy="196" r="26" fill="#E5A529"/><circle cx="222" cy="196" r="8" fill="#4E3817"/>
+                  <circle cx="78" cy="232" r="22" fill="#D48B1F"/><circle cx="78" cy="232" r="7" fill="#4E3817"/>
                 </g>
               </svg>
             </div>
           </div>
 
-          <!-- Centered Headline & CTA -->
           <div class="hero-overlay">
-            <h1 class="hero-title">Your source for<br />wall-worthy art</h1>
-            <a href="#best-sellers" class="btn btn-light">Explore prints</a>
+            <h1 class="hero-title">Duvarlarınız için<br />zamansız sanat</h1>
+            <a href="#best-sellers" class="btn btn-light">Posterleri keşfet</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== TRUST / FEATURES STRIP ==================== -->
-    <section class="trust-section" aria-label="Our quality promises">
+    <!-- ==================== GÜVEN / KALİTE ŞERİDİ ==================== -->
+    <section class="trust-section" aria-label="Kalite sözlerimiz">
       <div class="container">
         <div class="trust-grid">
           <div class="trust-item">
@@ -1824,8 +1727,8 @@
               <circle cx="12" cy="12" r="9"></circle>
               <path d="M8.5 12.5l2.3 2.3 4.7-5.2"></path>
             </svg>
-            <div class="trust-title">FSC certified</div>
-            <p class="trust-desc">Paper and frames are FSC approved.</p>
+            <div class="trust-title">FSC sertifikalı</div>
+            <p class="trust-desc">Kağıt ve çerçevelerimiz FSC onaylıdır.</p>
           </div>
 
           <div class="trust-item">
@@ -1833,8 +1736,8 @@
               <path d="M12 21c4.5 0 8-3.5 8-8 0-5.5-8-10-8-10S4 7.5 4 13c0 4.5 3.5 8 8 8z"></path>
               <path d="M12 21V11"></path>
             </svg>
-            <div class="trust-title">Eco-friendly inks</div>
-            <p class="trust-desc">Eco inks, plastic- and acid-free.</p>
+            <div class="trust-title">Çevre dostu mürekkep</div>
+            <p class="trust-desc">Plastik ve asit içermeyen ekolojik mürekkepler.</p>
           </div>
 
           <div class="trust-item">
@@ -1842,35 +1745,35 @@
               <path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"></path>
               <circle cx="12" cy="11" r="2.2"></circle>
             </svg>
-            <div class="trust-title">Local printing</div>
-            <p class="trust-desc">Printed locally to reduce impact.</p>
+            <div class="trust-title">Yerel baskı</div>
+            <p class="trust-desc">Karbon ayak izini azaltmak için yerelde basılır.</p>
           </div>
 
           <div class="trust-item">
             <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 3l2.4 5.2L20 9l-4 3.9 1 5.6L12 15.8 7 18.5l1-5.6L4 9l5.6-.8L12 3z"></path>
             </svg>
-            <div class="trust-title">Museum quality</div>
-            <p class="trust-desc">Heavyweight paper, colours pop.</p>
+            <div class="trust-title">Müze kalitesi</div>
+            <p class="trust-desc">Yüksek gramajlı kağıt, canlı ve kalıcı renkler.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== BEST SELLERS ==================== -->
+    <!-- ==================== ÇOK SATANLAR ==================== -->
     <section class="section-block" id="best-sellers">
       <div class="container">
         <div class="section-header-row">
-          <h2 class="section-title">Best sellers</h2>
-          <a href="#best-sellers" class="mobile-view-all" onclick="showToast('Showing all Best sellers')">View all</a>
+          <h2 class="section-title">Çok satanlar</h2>
+          <a href="#best-sellers" class="mobile-view-all" onclick="showToast('Tüm çok satanlar listeleniyor')">Tümünü gör</a>
           <div class="section-controls">
-            <button class="icon-circle-btn" data-scroll-target="bestSellersTrack" data-scroll-dir="-1" aria-label="Scroll left">
+            <button class="icon-circle-btn" data-scroll-target="bestSellersTrack" data-scroll-dir="-1" aria-label="Sola kaydır">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
             </button>
-            <button class="icon-circle-btn" data-scroll-target="bestSellersTrack" data-scroll-dir="1" aria-label="Scroll right">
+            <button class="icon-circle-btn" data-scroll-target="bestSellersTrack" data-scroll-dir="1" aria-label="Sağa kaydır">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
             </button>
-            <button class="btn btn-dark btn-sm" onclick="showToast('Viewing full Best sellers collection')">View all</button>
+            <button class="btn btn-dark btn-sm" onclick="showToast('Tüm çok satanlar koleksiyonu açılıyor')">Tümünü gör</button>
           </div>
         </div>
 
@@ -1878,20 +1781,20 @@
       </div>
     </section>
 
-    <!-- ==================== LATEST ARRIVALS ==================== -->
+    <!-- ==================== YENİ GELENLER ==================== -->
     <section class="section-block" id="latest-arrivals">
       <div class="container">
         <div class="section-header-row">
-          <h2 class="section-title">Latest arrivals</h2>
-          <a href="#latest-arrivals" class="mobile-view-all" onclick="showToast('Showing all Latest arrivals')">View all</a>
+          <h2 class="section-title">Yeni gelenler</h2>
+          <a href="#latest-arrivals" class="mobile-view-all" onclick="showToast('Tüm yeni gelenler listeleniyor')">Tümünü gör</a>
           <div class="section-controls">
-            <button class="icon-circle-btn" data-scroll-target="latestArrivalsTrack" data-scroll-dir="-1" aria-label="Scroll left">
+            <button class="icon-circle-btn" data-scroll-target="latestArrivalsTrack" data-scroll-dir="-1" aria-label="Sola kaydır">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
             </button>
-            <button class="icon-circle-btn" data-scroll-target="latestArrivalsTrack" data-scroll-dir="1" aria-label="Scroll right">
+            <button class="icon-circle-btn" data-scroll-target="latestArrivalsTrack" data-scroll-dir="1" aria-label="Sağa kaydır">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
             </button>
-            <button class="btn btn-dark btn-sm" onclick="showToast('Viewing full Latest arrivals collection')">View all</button>
+            <button class="btn btn-dark btn-sm" onclick="showToast('Tüm yeni gelenler koleksiyonu açılıyor')">Tümünü gör</button>
           </div>
         </div>
 
@@ -1899,43 +1802,42 @@
       </div>
     </section>
 
-    <!-- ==================== OFFER OF THE WEEK ==================== -->
+    <!-- ==================== HAFTANIN FIRSATLARI ==================== -->
     <section class="section-block" id="offer-of-the-week">
       <div class="container">
         <div class="section-header-center">
-          <h2 class="section-title">Offer of the week</h2>
-          <p class="section-subtitle">Bring the wild to your walls with bold, elegant animal prints.</p>
+          <h2 class="section-title">Haftanın fırsatları</h2>
+          <p class="section-subtitle">Cesur ve zarif hayvan illüstrasyonlarıyla duvarlarınıza doğayı taşıyın.</p>
         </div>
 
         <div class="offer-grid" id="offerGrid"></div>
       </div>
     </section>
 
-    <!-- ==================== JOIN THE WALL LOVERS ==================== -->
-    <section class="newsletter-section" aria-label="Newsletter signup">
+    <!-- ==================== BÜLTEN KARTI ==================== -->
+    <section class="newsletter-section" aria-label="Bülten kaydı">
       <div class="container">
         <div class="newsletter-card">
           <div class="newsletter-content">
-            <h2 class="newsletter-title">Join the wall lovers</h2>
+            <h2 class="newsletter-title">Sanat tutkunlarına katıl</h2>
             <p class="newsletter-desc">
-              Get closer to the art you love and enjoy exclusive perks made just for you and your beautiful space.
+              Sevdiğiniz eserlere daha yakın olun; yaşam alanınız için hazırlanan özel ayrıcalıkların tadını çıkarın.
             </p>
 
             <form class="newsletter-form" id="newsletterForm">
-              <input type="email" class="newsletter-input" id="newsletterEmail" placeholder="Enter your email address" required aria-label="Email address" />
-              <button type="submit" class="btn btn-light">Join now</button>
+              <input type="email" class="newsletter-input" id="newsletterEmail" placeholder="E-posta adresinizi yazın" required aria-label="E-posta adresi" />
+              <button type="submit" class="btn btn-light">Hemen katıl</button>
             </form>
-            <div class="newsletter-msg" id="newsletterMsg">Welcome to Artplic! Your 15% off welcome code is on its way.</div>
+            <div class="newsletter-msg" id="newsletterMsg">Artplic'e hoş geldiniz! %15 hoş geldin indirim kodunuz e-postanıza gönderildi.</div>
 
             <ul class="newsletter-perks">
-              <li>Early access to new art</li>
-              <li>Member-only discounts</li>
-              <li>Surprise gifts and drops</li>
-              <li>Behind-the-scenes updates</li>
+              <li>Yeni eserlere erken erişim</li>
+              <li>Üyelere özel indirimler</li>
+              <li>Sürpriz hediyeler ve koleksiyonlar</li>
+              <li>Atölyeden kamera arkası</li>
             </ul>
           </div>
 
-          <!-- Sunlit room interior mockup with GOOD VIBES ONLY print -->
           <div class="newsletter-visual" aria-hidden="true">
             <svg viewBox="0 0 600 395" xmlns="http://www.w3.org/2000/svg">
               <defs>
@@ -1946,26 +1848,21 @@
                 </linearGradient>
               </defs>
               <rect width="600" height="395" fill="url(#roomWall)"/>
-              <!-- Left sheer linen curtain -->
               <rect x="0" y="0" width="118" height="395" fill="#F6F1E9" opacity="0.88"/>
               <line x1="28" y1="0" x2="28" y2="395" stroke="#E2D8C8" stroke-width="6"/>
               <line x1="68" y1="0" x2="68" y2="395" stroke="#E5DDD0" stroke-width="8"/>
               <line x1="104" y1="0" x2="104" y2="395" stroke="#D9CEBC" stroke-width="4"/>
-              <!-- Diagonal sunlight rays -->
               <polygon points="410,0 600,0 600,260 280,395 190,395" fill="#FFF9EC" opacity="0.22"/>
               <polygon points="480,0 600,0 600,150 430,275" fill="#8C7B66" opacity="0.14"/>
-              <!-- Framed poster on wall -->
               <rect x="242" y="42" width="144" height="192" rx="2" fill="#C4AD8D" filter="drop-shadow(0 12px 16px rgba(45,35,25,0.22))"/>
               <rect x="250" y="50" width="128" height="176" fill="#7D8C72"/>
               <text x="314" y="114" text-anchor="middle" fill="#EFE8D8" font-family="DM Sans, sans-serif" font-weight="600" font-size="25" letter-spacing="2">GOOD</text>
               <text x="314" y="146" text-anchor="middle" fill="#EFE8D8" font-family="DM Sans, sans-serif" font-weight="600" font-size="25" letter-spacing="2">VIBES</text>
               <text x="314" y="178" text-anchor="middle" fill="#EFE8D8" font-family="DM Sans, sans-serif" font-weight="600" font-size="25" letter-spacing="2">ONLY</text>
-              <!-- Wooden console table -->
               <rect x="128" y="302" width="370" height="18" rx="2" fill="#B88E60"/>
               <rect x="148" y="320" width="330" height="75" fill="#9E764B"/>
               <rect x="164" y="330" width="142" height="58" fill="#AE8457"/>
               <rect x="320" y="330" width="142" height="58" fill="#AE8457"/>
-              <!-- Ceramic vase with dried botanicals -->
               <g stroke="#9E8465" stroke-width="2.5" fill="none">
                 <path d="M188 265 C170 220 154 195 142 175"/>
                 <path d="M192 265 C190 218 184 185 186 158"/>
@@ -1973,7 +1870,6 @@
               </g>
               <ellipse cx="192" cy="284" rx="22" ry="20" fill="#E5DCD0"/>
               <rect x="184" y="256" width="16" height="14" rx="4" fill="#DCD1C2"/>
-              <!-- Small amber glass candle -->
               <rect x="405" y="276" width="24" height="26" rx="3" fill="#B67642"/>
               <rect x="438" y="286" width="18" height="16" rx="2" fill="#E6DFD3"/>
             </svg>
@@ -1982,34 +1878,33 @@
       </div>
     </section>
 
-    <!-- ==================== LOVED BY PEOPLE LIKE YOU (REVIEWS) ==================== -->
+    <!-- ==================== MÜŞTERİ YORUMLARI ==================== -->
     <section class="section-block" id="reviews">
       <div class="container">
         <div class="section-header-center">
-          <h2 class="section-title">Loved by people like you</h2>
+          <h2 class="section-title">Sizin gibi sanatseverlerden</h2>
           <p class="section-subtitle">
-            From bedrooms to studies, our posters help people create spaces that feel like them. Here's what they're saying:
+            Yatak odalarından çalışma alanlarına, posterlerimiz insanların kendilerini yansıtan mekanlar yaratmasına yardımcı oluyor. İşte yorumları:
           </p>
         </div>
 
         <div class="reviews-track" id="reviewsTrack"></div>
 
         <div class="reviews-cta">
-          <button class="btn btn-outline btn-sm" onclick="showToast('Showing all 1,420 verified customer reviews')">Read all reviews</button>
+          <button class="btn btn-outline btn-sm" onclick="showToast('1.420 doğrulanmış müşteri yorumu gösteriliyor')">Tüm yorumları oku</button>
         </div>
       </div>
     </section>
 
-    <!-- ==================== DESIGN THAT GIVES SPACE MEANING ==================== -->
+    <!-- ==================== MARKA HİKAYESİ ==================== -->
     <section class="story-section" id="about-story">
       <div class="container">
         <div class="story-grid">
-          <!-- 3-photo studio collage -->
           <div class="story-collage">
             <div class="collage-tile collage-tile--tall">
               <img
                 src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80"
-                alt="Artist painting in sunlit studio"
+                alt="Güneş alan atölyede resim yapan sanatçı"
                 loading="lazy"
                 onerror="this.style.display='none'"
               />
@@ -2017,7 +1912,7 @@
             <div class="collage-tile">
               <img
                 src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=600&q=80"
-                alt="Botanical art studio detail"
+                alt="Botanik sanat atölyesi detayı"
                 loading="lazy"
                 onerror="this.style.display='none'"
               />
@@ -2025,46 +1920,45 @@
             <div class="collage-tile">
               <img
                 src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=600&q=80"
-                alt="Emma Collins, Founder of Artplic"
+                alt="Elif Korkmaz, Artplic Kurucusu"
                 loading="lazy"
                 onerror="this.style.display='none'"
               />
             </div>
           </div>
 
-          <!-- Editorial story copy -->
           <div class="story-content">
-            <h2 class="story-title">Design that gives space meaning</h2>
+            <h2 class="story-title">Mekana anlam katan tasarım</h2>
             <p class="story-text">
-              Artplic was founded on a simple belief: art should inspire connection, not just fill walls.
+              Artplic basit bir inançla kuruldu: sanat yalnızca boş duvarları doldurmak için değil, mekanla bağ kurmak için vardır.
             </p>
             <p class="story-text">
-              Each print captures the perfect balance of color, feeling, and form, adding depth, harmony, and a touch of artistry to your home.
+              Her baskı; renk, duygu ve formun kusursuz dengesini yakalayarak evinize derinlik, uyum ve sanatsal bir dokunuş katar.
             </p>
 
             <div class="story-cta">
-              <button class="btn btn-dark" onclick="showToast('Opening About Artplic story page')">Get to know Artplic</button>
+              <button class="btn btn-dark" onclick="showToast('Artplic hikaye sayfası açılıyor')">Artplic'i yakından tanı</button>
             </div>
 
             <blockquote class="story-quote">
-              "My work captures the quiet beauty of everyday moments through color and natural form."
+              "Çalışmalarım, günlük anların dingin güzelliğini renk ve doğal formlar aracılığıyla yansıtıyor."
             </blockquote>
-            <div class="story-author-name">Emma Collins</div>
-            <div class="story-author-role">Founder of Artplic &amp; Art Director</div>
+            <div class="story-author-name">Elif Korkmaz</div>
+            <div class="story-author-role">Artplic Kurucusu &amp; Sanat Yönetmeni</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== BOTTOM DARK CTA BANNER ==================== -->
+    <!-- ==================== ALT KOYU CTA ==================== -->
     <section class="bottom-cta-section">
       <div class="container">
         <div class="bottom-cta-banner">
-          <h2 class="bottom-cta-title">Turn your walls into art</h2>
+          <h2 class="bottom-cta-title">Duvarlarınızı sanata dönüştürün</h2>
           <p class="bottom-cta-desc">
-            Discover timeless designs printed sustainably with museum-grade quality.
+            Sürdürülebilir ve müze kalitesinde basılan zamansız tasarımları keşfedin.
           </p>
-          <a href="#best-sellers" class="btn btn-light">Explore prints</a>
+          <a href="#best-sellers" class="btn btn-light">Posterleri keşfet</a>
         </div>
       </div>
     </section>
@@ -2076,8 +1970,8 @@
       <div class="footer-grid">
         <div class="footer-brand-col">
           <a href="#" class="brand-logo">ARTPLIC</a>
-          <p class="footer-brand-desc">Art that turns walls into stories.</p>
-          <div class="social-links" aria-label="Social media">
+          <p class="footer-brand-desc">Duvarları hikayeye dönüştüren sanat.</p>
+          <div class="social-links" aria-label="Sosyal medya">
             <a href="#" class="social-link" aria-label="Instagram" onclick="event.preventDefault(); showToast('Instagram @artplic')">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
             </a>
@@ -2091,173 +1985,166 @@
         </div>
 
         <div>
-          <h3 class="footer-col-title">Shop</h3>
+          <h3 class="footer-col-title">Mağaza</h3>
           <ul class="footer-links">
-            <li><a href="#best-sellers">Best sellers</a></li>
-            <li><a href="#latest-arrivals">New arrivals</a></li>
-            <li><a href="#offer-of-the-week">Gift cards</a></li>
-            <li><a href="#best-sellers">Frames</a></li>
-            <li><a href="#latest-arrivals">Accessories</a></li>
-            <li><a href="#about-story">Trade &amp; wholesale</a></li>
+            <li><a href="#best-sellers">Çok satanlar</a></li>
+            <li><a href="#latest-arrivals">Yeni gelenler</a></li>
+            <li><a href="#offer-of-the-week">Hediye kartları</a></li>
+            <li><a href="#best-sellers">Çerçeveler</a></li>
+            <li><a href="#latest-arrivals">Aksesuarlar</a></li>
+            <li><a href="#about-story">Kurumsal &amp; toptan</a></li>
           </ul>
         </div>
 
         <div>
-          <h3 class="footer-col-title">Inspiration</h3>
+          <h3 class="footer-col-title">İlham</h3>
           <ul class="footer-links">
-            <li><a href="#offer-of-the-week">Gallery wall ideas</a></li>
-            <li><a href="#offer-of-the-week">Room by room</a></li>
-            <li><a href="#best-sellers">Color stories</a></li>
-            <li><a href="#latest-arrivals">Gift guide</a></li>
+            <li><a href="#offer-of-the-week">Galeri duvarı fikirleri</a></li>
+            <li><a href="#offer-of-the-week">Odaya göre seç</a></li>
+            <li><a href="#best-sellers">Renk hikayeleri</a></li>
+            <li><a href="#latest-arrivals">Hediye rehberi</a></li>
           </ul>
         </div>
 
         <div>
-          <h3 class="footer-col-title">Learn more</h3>
+          <h3 class="footer-col-title">Daha fazla</h3>
           <ul class="footer-links">
-            <li><a href="#about-story">About Artplic</a></li>
-            <li><a href="#">FAQs</a></li>
-            <li><a href="#">Delivery &amp; returns</a></li>
-            <li><a href="#">Contact</a></li>
-            <li><a href="#">Framing guide</a></li>
-            <li><a href="#">Terms &amp; conditions</a></li>
-            <li><a href="#">Privacy policy</a></li>
+            <li><a href="#about-story">Hakkımızda</a></li>
+            <li><a href="#">Sıkça sorulan sorular</a></li>
+            <li><a href="#">Kargo ve iade</a></li>
+            <li><a href="#">İletişim</a></li>
+            <li><a href="#">Çerçeveleme rehberi</a></li>
+            <li><a href="#">Kullanım koşulları</a></li>
+            <li><a href="#">Gizlilik politikası</a></li>
           </ul>
         </div>
 
         <div>
-          <h3 class="footer-col-title">Region / currency</h3>
-          <select class="region-select" aria-label="Select country or currency" onchange="showToast('Region updated to ' + this.value)">
-            <option value="United States (USD $)">United States (USD $)</option>
-            <option value="Turkey (TRY ₺)">Turkey (TRY ₺)</option>
-            <option value="European Union (EUR €)">European Union (EUR €)</option>
-            <option value="United Kingdom (GBP £)">United Kingdom (GBP £)</option>
+          <h3 class="footer-col-title">Bölge / para birimi</h3>
+          <select class="region-select" aria-label="Ülke veya para birimi seçin" onchange="showToast('Bölge güncellendi: ' + this.value)">
+            <option value="Türkiye (TRY ₺)" selected>Türkiye (TRY ₺)</option>
+            <option value="Avrupa Birliği (EUR €)">Avrupa Birliği (EUR €)</option>
+            <option value="ABD (USD $)">ABD (USD $)</option>
+            <option value="Birleşik Krallık (GBP £)">Birleşik Krallık (GBP £)</option>
           </select>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <div>&copy; 2026 Artplic. All rights reserved.</div>
-        <div class="payment-badges" aria-label="Accepted payment methods">
+        <div>&copy; 2026 Artplic. Tüm hakları saklıdır.</div>
+        <div class="payment-badges" aria-label="Ödeme yöntemleri">
+          <span class="pay-pill">TROY</span>
           <span class="pay-pill">VISA</span>
           <span class="pay-pill">MC</span>
           <span class="pay-pill">AMEX</span>
-          <span class="pay-pill">PAYPAL</span>
         </div>
       </div>
     </div>
   </footer>
 
-  <!-- ==================== OVERLAYS, DRAWERS & QUICK VIEW ==================== -->
+  <!-- ==================== ÇEKMECELER & MODALLAR ==================== -->
   <div class="overlay-backdrop" id="backdrop"></div>
 
-  <!-- Mobile Navigation Drawer -->
-  <aside class="drawer drawer--left" id="mobileMenuDrawer" aria-label="Mobile navigation">
+  <aside class="drawer drawer--left" id="mobileMenuDrawer" aria-label="Mobil menü">
     <div class="drawer-header">
       <span class="brand-logo">ARTPLIC</span>
-      <button class="icon-circle-btn" onclick="closeAllOverlays()" aria-label="Close menu">&times;</button>
+      <button class="icon-circle-btn" onclick="closeAllOverlays()" aria-label="Menüyü kapat">&times;</button>
     </div>
     <div class="drawer-body">
       <ul class="mobile-nav-list">
-        <li><a href="#best-sellers" onclick="closeAllOverlays()">Shop <span>&rsaquo;</span></a></li>
-        <li><a href="#offer-of-the-week" onclick="closeAllOverlays()">Gallery walls <span>&rsaquo;</span></a></li>
-        <li><a href="#latest-arrivals" onclick="closeAllOverlays()">Print sets <span>&rsaquo;</span></a></li>
-        <li><a href="#about-story" onclick="closeAllOverlays()">About <span>&rsaquo;</span></a></li>
+        <li><a href="#best-sellers" onclick="closeAllOverlays()">Mağaza <span>&rsaquo;</span></a></li>
+        <li><a href="#offer-of-the-week" onclick="closeAllOverlays()">Galeri duvarları <span>&rsaquo;</span></a></li>
+        <li><a href="#latest-arrivals" onclick="closeAllOverlays()">Poster setleri <span>&rsaquo;</span></a></li>
+        <li><a href="#about-story" onclick="closeAllOverlays()">Hakkımızda <span>&rsaquo;</span></a></li>
       </ul>
       <div style="margin-top: 26px; display: flex; flex-direction: column; gap: 10px;">
-        <button class="btn btn-outline" onclick="closeAllOverlays(); openSearch();">Search prints</button>
-        <button class="btn btn-dark" onclick="closeAllOverlays(); openCart();">View bag</button>
+        <button class="btn btn-outline" onclick="closeAllOverlays(); openSearch();">Poster ara</button>
+        <button class="btn btn-dark" onclick="closeAllOverlays(); openCart();">Sepete git</button>
       </div>
     </div>
   </aside>
 
-  <!-- Cart Slide-out Drawer -->
-  <aside class="drawer drawer--right" id="cartDrawer" aria-label="Shopping bag">
+  <aside class="drawer drawer--right" id="cartDrawer" aria-label="Alışveriş sepeti">
     <div class="drawer-header">
-      <h2 class="drawer-title">Your bag</h2>
-      <button class="icon-circle-btn" onclick="closeAllOverlays()" aria-label="Close bag">&times;</button>
+      <h2 class="drawer-title">Sepetiniz</h2>
+      <button class="icon-circle-btn" onclick="closeAllOverlays()" aria-label="Sepeti kapat">&times;</button>
     </div>
     <div class="drawer-body" id="cartItemsContainer"></div>
     <div class="drawer-footer">
       <div style="display:flex; justify-content:space-between; margin-bottom:6px; font-size:13px; color:var(--text-secondary);">
-        <span>Bundle savings</span>
-        <span id="cartDiscount" style="color:var(--accent-sale); font-weight:500;">-$0</span>
+        <span>Çoklu alım indirimi</span>
+        <span id="cartDiscount" style="color:var(--accent-sale); font-weight:500;">-0 ₺</span>
       </div>
       <div style="display:flex; justify-content:space-between; margin-bottom:16px; font-size:15px; font-weight:600;">
-        <span>Subtotal</span>
-        <span id="cartSubtotal">$0</span>
+        <span>Ara toplam</span>
+        <span id="cartSubtotal">0 ₺</span>
       </div>
-      <button class="btn btn-dark" style="width:100%;" onclick="showToast('Proceeding to checkout...')">Checkout</button>
+      <button class="btn btn-dark" style="width:100%;" onclick="showToast('Ödeme adımına geçiliyor...')">Siparişi tamamla</button>
     </div>
   </aside>
 
-  <!-- Quick View Product Modal -->
   <div class="quickview-modal" id="quickViewModal" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
     <div class="qv-media">
-      <div class="qv-frame-wrap" id="qvFrameWrap" data-frame="Natural"></div>
+      <div class="qv-frame-wrap" id="qvFrameWrap" data-frame="Doğal Ahşap"></div>
     </div>
     <div class="qv-details">
-      <button class="qv-close" onclick="closeAllOverlays()" aria-label="Close quick view">&times;</button>
+      <button class="qv-close" onclick="closeAllOverlays()" aria-label="Kapat">&times;</button>
       <div>
         <div class="product-rating" style="margin-top:0; margin-bottom:6px;">
           <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
           <span id="qvReviews">(237)</span>
         </div>
-        <h2 class="qv-title" id="qvTitle">Golden harmony</h2>
+        <h2 class="qv-title" id="qvTitle">Altın uyum</h2>
       </div>
       <p class="qv-desc" id="qvDesc">
-        A gentle gathering of wildflowers in warm orange, yellow, and cream, celebrating the beauty of nature in bloom.
+        Sıcak turuncu, sarı ve krem tonlarındaki kır çiçekleriyle doğanın zarif ahengini duvarlarınıza taşır.
       </p>
 
       <div>
-        <span class="option-label">Select size</span>
+        <span class="option-label">Ölçü seçin</span>
         <div class="pill-options" id="qvSizes">
-          <button class="pill-opt is-active" data-size='28×40"' data-delta="45">28&times;40"</button>
-          <button class="pill-opt" data-size='20×28"' data-delta="25">20&times;28"</button>
-          <button class="pill-opt" data-size='12×18"' data-delta="10">12&times;18"</button>
-          <button class="pill-opt" data-size='8×12"' data-delta="0">8&times;12"</button>
+          <button class="pill-opt" data-size="15×21 cm (A5)" data-delta="0">15&times;21 cm (A5)</button>
+          <button class="pill-opt" data-size="21×30 cm (A4)" data-delta="120">21&times;30 cm (A4)</button>
+          <button class="pill-opt is-active" data-size="30×42 cm (A3)" data-delta="260">30&times;42 cm (A3)</button>
+          <button class="pill-opt" data-size="50×70 cm" data-delta="480">50&times;70 cm</button>
+          <button class="pill-opt" data-size="70×100 cm" data-delta="790">70&times;100 cm</button>
         </div>
       </div>
 
       <div>
-        <span class="option-label">Add frame</span>
+        <span class="option-label">Çerçeve ekle</span>
         <div class="pill-options" id="qvFrames">
-          <button class="pill-opt" data-frame="Unframed" data-delta="0">Unframed</button>
-          <button class="pill-opt is-active" data-frame="Natural" data-delta="35">Natural</button>
-          <button class="pill-opt" data-frame="Black" data-delta="35">Black</button>
-          <button class="pill-opt" data-frame="White" data-delta="35">White</button>
+          <button class="pill-opt" data-frame="Çerçevesiz" data-delta="0">Çerçevesiz</button>
+          <button class="pill-opt is-active" data-frame="Doğal Ahşap" data-delta="350">Doğal Ahşap</button>
+          <button class="pill-opt" data-frame="Siyah" data-delta="350">Siyah</button>
+          <button class="pill-opt" data-frame="Beyaz" data-delta="350">Beyaz</button>
         </div>
       </div>
 
       <button class="btn btn-dark" id="qvAddBtn" style="width:100%; height:44px; margin-top:4px;">
-        Add to cart &middot; $125
+        Sepete ekle &middot; 1.000 ₺
       </button>
 
       <div style="display:flex; justify-content:space-between; font-size:11.5px; color:var(--text-muted); padding-top:4px;">
-        <span>&#10003; Free returns</span>
-        <span>&#10003; Secure checkout</span>
-        <span>&#10003; Fast delivery</span>
+        <span>&#10003; Ücretsiz iade</span>
+        <span>&#10003; Güvenli ödeme</span>
+        <span>&#10003; Hızlı teslimat</span>
       </div>
     </div>
   </div>
 
-  <!-- Search Bar Overlay -->
   <div class="search-bar-overlay" id="searchOverlay">
     <div class="search-bar-inner">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
-      <input type="search" id="searchInput" placeholder="Search prints (e.g. Valley, Ramen, Lake, Olive)..." />
-      <button class="icon-circle-btn" onclick="closeAllOverlays()" aria-label="Close search">&times;</button>
+      <input type="search" id="searchInput" placeholder="Poster ara (örn. Vadi, Ramen, Göl, Zeytin)..." />
+      <button class="icon-circle-btn" onclick="closeAllOverlays()" aria-label="Aramayı kapat">&times;</button>
     </div>
   </div>
 
-  <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- ==================== INLINE JAVASCRIPT ==================== -->
   <script>
-    /* =========================================================
-       ARTWORK SVG LIBRARY (100% self-contained, crisp at any DPR)
-       ========================================================= */
     const ARTWORKS = {
       valley: `
         <svg viewBox="0 0 240 320" xmlns="http://www.w3.org/2000/svg">
@@ -2276,22 +2163,17 @@
           <g fill="#F4DFC0" font-family="serif" font-size="18" text-anchor="middle">
             <text x="199" y="46">&#26085;</text><text x="199" y="76">&#26412;</text><text x="199" y="106">&#21619;</text><text x="199" y="136">&#40629;</text>
           </g>
-          <!-- Black cat -->
           <path d="M52 96 L64 46 L94 74 Z" fill="#1A1817"/>
           <path d="M150 96 L138 46 L108 74 Z" fill="#1A1817"/>
           <ellipse cx="102" cy="116" rx="54" ry="48" fill="#1A1817"/>
           <ellipse cx="102" cy="222" rx="58" ry="74" fill="#1A1817"/>
-          <!-- Eyes -->
           <circle cx="82" cy="112" r="13" fill="#F0C75E"/><circle cx="82" cy="112" r="6" fill="#1A1817"/>
           <circle cx="122" cy="112" r="13" fill="#F0C75E"/><circle cx="122" cy="112" r="6" fill="#1A1817"/>
-          <!-- Noodles -->
           <g stroke="#F2D492" stroke-width="3.5" fill="none">
             <path d="M104 142 Q112 186 128 228"/><path d="M112 142 Q122 186 138 228"/><path d="M120 142 Q132 186 146 228"/>
           </g>
-          <!-- Chopsticks -->
           <line x1="110" y1="142" x2="188" y2="122" stroke="#E7C286" stroke-width="3.5"/>
           <line x1="112" y1="150" x2="190" y2="138" stroke="#E7C286" stroke-width="3.5"/>
-          <!-- Ramen bowl -->
           <path d="M72 228 H196 C192 274 166 294 134 294 C102 294 76 274 72 228 Z" fill="#465D56"/>
           <ellipse cx="134" cy="228" rx="62" ry="12" fill="#E6B86A"/>
           <rect x="86" y="246" width="96" height="8" rx="4" fill="#E8C794" opacity="0.65"/>
@@ -2308,13 +2190,11 @@
           <path d="M0 156 L58 112 L114 152 L176 106 L240 154 L240 164 L0 164 Z" fill="#638394"/>
           <rect y="164" width="240" height="156" fill="#90B4C2"/>
           <ellipse cx="120" cy="210" rx="52" ry="18" fill="#F7DEC9" opacity="0.5"/>
-          <!-- Wooden pier -->
           <polygon points="94,320 146,320 132,202 108,202" fill="#9E775D"/>
           <g stroke="#7A5741" stroke-width="2">
             <line x1="106" y1="222" x2="134" y2="222"/><line x1="104" y1="244" x2="136" y2="244"/>
             <line x1="100" y1="268" x2="140" y2="268"/><line x1="97" y1="294" x2="143" y2="294"/>
           </g>
-          <!-- Sitting silhouette -->
           <circle cx="120" cy="188" r="5" fill="#2A282B"/>
           <path d="M114 202 Q120 192 126 202 Z" fill="#2A282B"/>
         </svg>`,
@@ -2331,37 +2211,30 @@
       floralMind: `
         <svg viewBox="0 0 240 320" xmlns="http://www.w3.org/2000/svg">
           <rect width="240" height="320" fill="#F1C5CC"/>
-          <!-- Jacket -->
           <path d="M46 320 C54 258 84 242 120 242 C156 242 186 258 194 320 Z" fill="#3C6B82"/>
           <path d="M98 242 L120 286 L142 242 Z" fill="#E6BE73"/>
-          <!-- Face & beard -->
           <ellipse cx="120" cy="186" rx="34" ry="44" fill="#E8B896"/>
           <path d="M88 188 C88 228 106 246 120 246 C134 246 152 228 152 188 Q120 206 88 188 Z" fill="#C96D33"/>
-          <!-- Floral crown explosion -->
           <circle cx="94" cy="144" r="20" fill="#E9A836"/>
           <circle cx="128" cy="128" r="24" fill="#E26D5A"/>
           <circle cx="152" cy="152" r="18" fill="#F0C64C"/>
           <circle cx="114" cy="160" r="18" fill="#6BA074"/>
           <circle cx="144" cy="116" r="14" fill="#5D89C4"/>
-          <!-- Butterflies -->
           <ellipse cx="96" cy="92" rx="10" ry="7" fill="#4C7CB8" transform="rotate(-20 96 92)"/>
           <ellipse cx="110" cy="92" rx="10" ry="7" fill="#4C7CB8" transform="rotate(20 110 92)"/>
         </svg>`,
       oliveVase: `
         <svg viewBox="0 0 240 320" xmlns="http://www.w3.org/2000/svg">
           <rect width="240" height="320" fill="#F4F0E6"/>
-          <!-- Striped tabletop -->
           <rect y="256" width="240" height="64" fill="#E6E1D3"/>
           <g stroke="#446246" stroke-width="4">
             <line x1="0" y1="268" x2="240" y2="268"/><line x1="0" y1="286" x2="240" y2="286"/><line x1="0" y1="304" x2="240" y2="304"/>
           </g>
-          <!-- Branches -->
           <g stroke="#39573C" stroke-width="3" fill="none">
             <path d="M120 200 C114 140 84 96 58 64"/>
             <path d="M120 200 C120 134 118 88 122 44"/>
             <path d="M120 200 C136 142 162 104 186 68"/>
           </g>
-          <!-- Olive leaves -->
           <g fill="#4E6F4E">
             <ellipse cx="78" cy="94" rx="16" ry="7" transform="rotate(-35 78 94)"/>
             <ellipse cx="102" cy="126" rx="16" ry="7" transform="rotate(-40 102 126)"/>
@@ -2370,9 +2243,7 @@
             <ellipse cx="144" cy="134" rx="16" ry="7" transform="rotate(30 144 134)"/>
             <ellipse cx="64" cy="136" rx="14" ry="6" transform="rotate(-20 64 136)"/>
           </g>
-          <!-- Olives -->
           <circle cx="94" cy="106" r="5" fill="#222C21"/><circle cx="152" cy="118" r="5" fill="#222C21"/><circle cx="114" cy="92" r="4.5" fill="#222C21"/>
-          <!-- Striped ceramic vase -->
           <path d="M84 196 H156 C168 232 158 274 120 278 C82 274 72 232 84 196 Z" fill="#F8F5EE" stroke="#39573C" stroke-width="2.5"/>
           <g stroke="#39573C" stroke-width="4">
             <line x1="98" y1="198" x2="94" y2="270"/><line x1="112" y1="198" x2="110" y2="276"/>
@@ -2399,14 +2270,10 @@
         <svg viewBox="0 0 240 320" xmlns="http://www.w3.org/2000/svg">
           <rect width="240" height="320" fill="#EFE4CE"/>
           <rect y="236" width="240" height="84" fill="#DFC9A4"/>
-          <!-- Red elephant -->
           <path d="M58 174 C58 122 98 98 144 104 C186 110 202 142 196 184 L196 244 H172 V198 H138 V244 H114 V202 H92 V244 H68 V192 C60 190 58 182 58 174 Z" fill="#C93E23"/>
-          <!-- Trunk -->
           <path d="M62 162 C44 176 42 206 52 228 C58 238 70 234 66 222 C60 206 64 190 74 180 Z" fill="#C93E23"/>
-          <!-- Ear -->
           <ellipse cx="94" cy="146" rx="22" ry="28" fill="#B2321A"/>
           <circle cx="72" cy="144" r="3" fill="#2A1410"/>
-          <!-- Tiny silhouettes below -->
           <circle cx="104" cy="242" r="3" fill="#42362B"/><rect x="102" y="246" width="4" height="10" fill="#42362B"/>
           <circle cx="152" cy="244" r="3" fill="#42362B"/><rect x="150" y="248" width="4" height="9" fill="#42362B"/>
         </svg>`,
@@ -2432,31 +2299,25 @@
         <svg viewBox="0 0 400 325" xmlns="http://www.w3.org/2000/svg">
           <rect width="400" height="325" fill="#EAE0CE"/>
           <rect y="255" width="400" height="70" fill="#C49A6B"/>
-          <!-- Back large bear print -->
           <rect x="132" y="72" width="118" height="162" fill="#2A402A" stroke="#C8B18E" stroke-width="6"/>
           <ellipse cx="191" cy="166" rx="28" ry="42" fill="#4A321F"/>
           <circle cx="191" cy="122" r="18" fill="#4A321F"/>
-          <!-- Left eagle print -->
           <rect x="44" y="128" width="96" height="128" fill="#355235" stroke="#C8B18E" stroke-width="5"/>
           <path d="M62 170 Q92 152 122 178 Q92 176 62 170 Z" fill="#1C241C"/>
-          <!-- Right moose print -->
           <rect x="242" y="156" width="84" height="106" fill="#4C6842" stroke="#C8B18E" stroke-width="5"/>
           <circle cx="284" cy="214" r="14" fill="#2B2118"/>
         </svg>`,
       whimsicalWild: `
         <svg viewBox="0 0 400 325" xmlns="http://www.w3.org/2000/svg">
           <rect width="400" height="325" fill="#DDD4C6"/>
-          <!-- Gallery wall shelves -->
           <rect x="34" y="142" width="332" height="10" fill="#EAE3D8"/>
           <rect x="34" y="258" width="332" height="10" fill="#EAE3D8"/>
-          <!-- Top row framed animal prints -->
           <rect x="52" y="62" width="60" height="80" fill="#EFE8DA" stroke="#B69A76" stroke-width="4"/>
           <circle cx="82" cy="106" r="16" fill="#252220"/>
           <rect x="128" y="42" width="76" height="100" fill="#F2E9DA" stroke="#B69A76" stroke-width="4"/>
           <rect x="150" y="66" width="32" height="58" rx="14" fill="#C96134"/>
           <rect x="218" y="56" width="66" height="86" fill="#EFE8DA" stroke="#B69A76" stroke-width="4"/>
           <ellipse cx="251" cy="104" rx="16" ry="24" fill="#D58632"/>
-          <!-- Bottom row -->
           <rect x="70" y="170" width="70" height="88" fill="#F3EBDD" stroke="#B69A76" stroke-width="4"/>
           <circle cx="105" cy="214" r="18" fill="#C85838"/>
           <rect x="156" y="154" width="84" height="104" fill="#EFE8DA" stroke="#B69A76" stroke-width="4"/>
@@ -2467,95 +2328,87 @@
       midnightBath: `
         <svg viewBox="0 0 400 325" xmlns="http://www.w3.org/2000/svg">
           <rect width="400" height="325" fill="#D4C7B5"/>
-          <!-- Sofa / cushions -->
           <rect x="0" y="220" width="400" height="105" fill="#C2B49E"/>
           <rect x="16" y="206" width="110" height="88" rx="14" fill="#DED3C2"/>
-          <!-- Large botanical cat bath print -->
           <rect x="108" y="32" width="108" height="156" fill="#243B2E" stroke="#BDA684" stroke-width="6"/>
           <rect x="198" y="102" width="122" height="152" fill="#2B4635" stroke="#BDA684" stroke-width="6"/>
-          <!-- Clawfoot tub + black cat -->
           <path d="M218 198 H300 C296 226 280 236 259 236 C238 236 222 226 218 198 Z" fill="#8A9E78"/>
           <circle cx="244" cy="186" r="11" fill="#181615"/>
           <ellipse cx="268" cy="194" rx="18" ry="10" fill="#181615"/>
         </svg>`
     };
 
-    /* =========================================================
-       CATALOG DATA (Easy to bind to your e-commerce backend)
-       ========================================================= */
+    function formatTL(amount) {
+      return amount.toLocaleString('tr-TR') + ' ₺';
+    }
+
     const BEST_SELLERS = [
-      { id: 'valley', title: 'Valley whispers', price: 45, oldPrice: null, reviews: 128, saved: false, art: 'valley', desc: 'A calm winding river cutting through layered emerald hills in vintage travel-poster tones.' },
-      { id: 'ramen', title: 'Midnight ramen', price: 45, oldPrice: null, reviews: 237, saved: true, art: 'ramen', desc: 'A playful nocturnal black cat enjoying a steaming bowl of ramen against warm terracotta.' },
-      { id: 'lake', title: 'Silent lake', price: 36, oldPrice: 45, reviews: 89, saved: false, art: 'lake', desc: 'Soft pastel dawn light over glassy mountain waters and a solitary wooden pier.' },
-      { id: 'goldenBloom', title: 'Golden bloom', price: 45, oldPrice: null, reviews: 105, saved: false, art: 'goldenBloom', desc: 'Organic sun-baked ochre waves inspired by Mediterranean warmth and modern abstraction.' },
-      { id: 'goldenHarmony', title: 'Golden harmony', price: 45, oldPrice: null, reviews: 237, saved: false, art: 'goldenHarmony', desc: 'A gentle gathering of wildflowers in warm orange, yellow, and cream, celebrating the beauty of nature in bloom.' }
+      { id: 'valley', title: 'Vadi fısıltıları', price: 390, oldPrice: null, reviews: 128, saved: false, art: 'valley', desc: 'Zümrüt yeşili tepelerin arasından kıvrılan sakin bir nehir, zamansız seyahat posteri tonlarıyla.' },
+      { id: 'ramen', title: 'Gece yarısı ramen', price: 390, oldPrice: null, reviews: 237, saved: true, art: 'ramen', desc: 'Sıcak terakota fon önünde buharı tüten ramen kasesinin keyfini çıkaran siyah kedi illüstrasyonu.' },
+      { id: 'lake', title: 'Sessiz göl', price: 310, oldPrice: 390, reviews: 89, saved: false, art: 'lake', desc: 'Pastel gün doğumu ışığında durgun dağ gölü ve dingin ahşap iskele manzarası.' },
+      { id: 'goldenBloom', title: 'Altın çiçeklenme', price: 390, oldPrice: null, reviews: 105, saved: false, art: 'goldenBloom', desc: 'Akdeniz sıcaklığından ilham alan organik hardal sarısı dalgalar ve modern soyut formlar.' },
+      { id: 'goldenHarmony', title: 'Altın uyum', price: 390, oldPrice: null, reviews: 237, saved: false, art: 'goldenHarmony', desc: 'Sıcak turuncu, sarı ve krem tonlarındaki kır çiçekleriyle doğanın zarif ahengini duvarlarınıza taşır.' }
     ];
 
     const LATEST_ARRIVALS = [
-      { id: 'floralMind', title: 'Floral mind', price: 45, oldPrice: null, reviews: 6, saved: false, art: 'floralMind', desc: 'An expressive botanical portrait bursting with spring petals, butterflies, and blush tones.' },
-      { id: 'oliveVase', title: 'Olive vase', price: 45, oldPrice: null, reviews: 11, saved: false, art: 'oliveVase', desc: 'Crisp olive branches arranged in a graphic striped ceramic vessel.' },
-      { id: 'autumnPath', title: 'Autumn path', price: 45, oldPrice: null, reviews: 15, saved: false, art: 'autumnPath', desc: 'Golden hour sunlight filtering through tall amber and rust-toned autumn woods.' },
-      { id: 'crimsonGiant', title: 'Crimson giant', price: 45, oldPrice: null, reviews: 24, saved: false, art: 'crimsonGiant', desc: 'A bold, minimalist vermilion elephant set against warm sand and linen hues.' },
-      { id: 'valley2', title: 'Golden harmony', price: 45, oldPrice: null, reviews: 237, saved: false, art: 'goldenHarmony', desc: 'A gentle gathering of wildflowers in warm orange, yellow, and cream, celebrating the beauty of nature in bloom.' }
+      { id: 'floralMind', title: 'Çiçekli düşler', price: 390, oldPrice: null, reviews: 6, saved: false, art: 'floralMind', desc: 'Bahar çiçekleri, kelebekler ve pudra tonlarıyla bezeli dışavurumcu botanik portre.' },
+      { id: 'oliveVase', title: 'Zeytin dalı vazosu', price: 390, oldPrice: null, reviews: 11, saved: false, art: 'oliveVase', desc: 'Çizgili seramik vazoda ferah zeytin dallarıyla Akdeniz esintili minimal illüstrasyon.' },
+      { id: 'autumnPath', title: 'Sonbahar yolu', price: 390, oldPrice: null, reviews: 15, saved: false, art: 'autumnPath', desc: 'Kehribar ve tarçın tonlarındaki yüksek ağaçların arasından süzülen altın saat ışığı.' },
+      { id: 'crimsonGiant', title: 'Kızıl dev', price: 390, oldPrice: null, reviews: 24, saved: false, art: 'crimsonGiant', desc: 'Sıcak kum ve keten tonları üzerinde cesur, minimalist kırmızı fil kompozisyonu.' },
+      { id: 'valley2', title: 'Altın uyum', price: 390, oldPrice: null, reviews: 237, saved: false, art: 'goldenHarmony', desc: 'Sıcak turuncu, sarı ve krem tonlarındaki kır çiçekleriyle doğanın zarif ahengini duvarlarınıza taşır.' }
     ];
 
     const OFFERS = [
-      { id: 'offer-green', title: 'Into the green', discount: '25% Off', scene: 'intoTheGreen', saved: false },
-      { id: 'offer-wild', title: 'Whimsical wild garden', discount: '30% Off', scene: 'whimsicalWild', saved: false },
-      { id: 'offer-bath', title: 'Midnight bath', discount: '15% Off', scene: 'midnightBath', saved: false }
+      { id: 'offer-green', title: 'Yeşilin içine', discount: '%25 İndirim', scene: 'intoTheGreen', saved: false },
+      { id: 'offer-wild', title: 'Masalsı vahşi bahçe', discount: '%30 İndirim', scene: 'whimsicalWild', saved: false },
+      { id: 'offer-bath', title: 'Gece yarısı banyosu', discount: '%15 İndirim', scene: 'midnightBath', saved: false }
     ];
 
     const REVIEWS = [
       {
-        title: 'Fast shipping and beautiful art',
-        body: 'I was surprised how quickly it arrived (3 days to Canada!). The quality is excellent — sharp details and rich colors. I’ll be ordering more soon.',
-        author: 'Maya Chen',
-        date: 'July 15, 2026',
+        title: 'Hızlı kargo ve harika baskı kalitesi',
+        body: 'Siparişim beklediğimden çok daha hızlı ulaştı! Baskı kalitesi gerçekten muazzam — detaylar çok net ve renkler son derece canlı. Yakında yeni posterler de alacağım.',
+        author: 'Zeynep Kaya',
+        date: '15 Temmuz 2026',
         art: 'ramen'
       },
       {
-        title: 'Perfect gift idea!',
-        body: 'I ordered a framed poster for my sister’s birthday, and she was absolutely thrilled when she opened it! The print looks so professional, with vibrant colors and high resolution.',
-        author: 'Lucas Green',
-        date: 'March 8, 2026',
+        title: 'Harika bir hediye oldu!',
+        body: 'Kız kardeşimin doğum günü için çerçeveli poster sipariş ettim, paketi açtığında bayıldı! Kağıdın dokusu, renk doygunluğu ve özenli paketlemesi gerçekten çok profesyonel.',
+        author: 'Emre Demir',
+        date: '8 Mart 2026',
         art: 'crimsonGiant'
       },
       {
-        title: 'Amazing customer service',
-        body: 'I had some questions before placing my order, and the Artplic team responded quickly and helpfully. The poster I received went beyond my expectations — thick paper and beautifully printed.',
-        author: 'Sofia Martinez',
-        date: 'April 22, 2026',
+        title: 'İlgili ve hızlı müşteri desteği',
+        body: 'Sipariş öncesinde ölçü seçimiyle ilgili birkaç sorum vardı, ekip hemen yardımcı oldu. Gelen poster beklentimin çok üzerinde — kalın müze kağıdı ve tertemiz baskı.',
+        author: 'Selin Yılmaz',
+        date: '22 Nisan 2026',
         art: 'goldenHarmony'
       },
       {
-        title: 'Better than expected',
-        body: 'This poster instantly upgraded my bedroom decor. Arrived well-packaged with no damage, and the print quality is top-notch. Will definitely buy again.',
-        author: 'Thomas Lee',
-        date: 'January 16, 2026',
+        title: 'Beklediğimden çok daha şık',
+        body: 'Yatak odamın havasını anında değiştirdi. Hasarsız ve sağlam paketlenmiş şekilde teslim edildi. Doğal ahşap çerçeve kalitesi de çok iyi, kesinlikle tavsiye ederim.',
+        author: 'Mert Arslan',
+        date: '16 Ocak 2026',
         art: 'valley'
       }
     ];
 
-    /* =========================================================
-       STATE (Cart & Quick View)
-       ========================================================= */
     const state = {
       cart: [
-        { id: 'goldenHarmony', title: 'Golden harmony', size: '20×28"', frame: 'Natural', price: 105, qty: 1, art: 'goldenHarmony' },
-        { id: 'ramen', title: 'Midnight ramen', size: '12×18"', frame: 'Natural', price: 90, qty: 1, art: 'ramen' }
+        { id: 'goldenHarmony', title: 'Altın uyum', size: '30×42 cm (A3)', frame: 'Doğal Ahşap', price: 1000, qty: 1, art: 'goldenHarmony' },
+        { id: 'ramen', title: 'Gece yarısı ramen', size: '21×30 cm (A4)', frame: 'Doğal Ahşap', price: 860, qty: 1, art: 'ramen' }
       ],
       activeProduct: null,
-      qvSize: '28×40"',
-      qvSizeDelta: 45,
-      qvFrame: 'Natural',
-      qvFrameDelta: 35
+      qvSize: '30×42 cm (A3)',
+      qvSizeDelta: 260,
+      qvFrame: 'Doğal Ahşap',
+      qvFrameDelta: 350
     };
 
     const ALL_PRODUCTS = [...BEST_SELLERS, ...LATEST_ARRIVALS];
 
-    /* =========================================================
-       RENDER FUNCTIONS
-       ========================================================= */
     function bookmarkIconSVG() {
       return `
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -2575,14 +2428,14 @@
               <h3 class="product-name">${p.title}</h3>
               <button
                 class="bookmark-btn ${p.saved ? 'is-saved' : ''}"
-                aria-label="Save ${p.title}"
+                aria-label="${p.title} ürününü kaydet"
                 onclick="event.stopPropagation(); toggleSave(this, '${p.title}')"
               >${bookmarkIconSVG()}</button>
             </div>
             <div class="product-price">
               ${p.oldPrice
-                ? `<span class="price-sale">From $${p.price}</span> <span class="price-old">$${p.oldPrice}</span>`
-                : `<span>From $${p.price}</span>`}
+                ? `<span class="price-sale">${formatTL(p.price)}'den başlayan</span> <span class="price-old">${formatTL(p.oldPrice)}</span>`
+                : `<span>${formatTL(p.price)}'den başlayan</span>`}
             </div>
             <div class="product-rating">
               <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
@@ -2596,14 +2449,14 @@
     function renderOffers() {
       const el = document.getElementById('offerGrid');
       el.innerHTML = OFFERS.map(o => `
-        <article class="offer-card" onclick="showToast('Exploring ${o.title} (${o.discount})')">
+        <article class="offer-card" onclick="showToast('${o.title} (${o.discount}) inceleniyor')">
           <div class="offer-media">${OFFER_SCENES[o.scene]}</div>
           <div class="offer-meta">
             <div class="product-top-row">
               <h3 class="product-name">${o.title}</h3>
               <button
                 class="bookmark-btn ${o.saved ? 'is-saved' : ''}"
-                aria-label="Save ${o.title}"
+                aria-label="${o.title} koleksiyonunu kaydet"
                 onclick="event.stopPropagation(); toggleSave(this, '${o.title}')"
               >${bookmarkIconSVG()}</button>
             </div>
@@ -2644,9 +2497,9 @@
       countEl.style.display = totalItems > 0 ? 'flex' : 'none';
 
       if (state.cart.length === 0) {
-        container.innerHTML = '<p style="color:var(--text-secondary); text-align:center; padding:48px 0;">Your bag is currently empty.</p>';
-        subtotalEl.textContent = '$0';
-        discountEl.textContent = '-$0';
+        container.innerHTML = '<p style="color:var(--text-secondary); text-align:center; padding:48px 0;">Sepetiniz şu an boş.</p>';
+        subtotalEl.textContent = formatTL(0);
+        discountEl.textContent = '-' + formatTL(0);
         return;
       }
 
@@ -2655,8 +2508,8 @@
       const discountAmt = Math.round(rawSubtotal * discountRate);
       const finalSubtotal = rawSubtotal - discountAmt;
 
-      discountEl.textContent = discountAmt > 0 ? `-$${discountAmt} (${Math.round(discountRate * 100)}% off)` : '-$0';
-      subtotalEl.textContent = `$${finalSubtotal}`;
+      discountEl.textContent = discountAmt > 0 ? `-${formatTL(discountAmt)} (%${Math.round(discountRate * 100)} indirim)` : '-' + formatTL(0);
+      subtotalEl.textContent = formatTL(finalSubtotal);
 
       container.innerHTML = state.cart.map((item, idx) => `
         <div class="cart-item">
@@ -2665,29 +2518,26 @@
             <div>
               <div style="display:flex; justify-content:space-between; gap:8px;">
                 <strong style="font-size:13.5px;">${item.title}</strong>
-                <span style="font-size:13.5px; font-weight:500;">$${item.price * item.qty}</span>
+                <span style="font-size:13.5px; font-weight:500;">${formatTL(item.price * item.qty)}</span>
               </div>
               <div style="font-size:12px; color:var(--text-secondary);">${item.size} &middot; ${item.frame}</div>
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
               <div class="cart-qty">
-                <button onclick="updateCartQty(${idx}, -1)" aria-label="Decrease quantity">&minus;</button>
+                <button onclick="updateCartQty(${idx}, -1)" aria-label="Adedi azalt">&minus;</button>
                 <span>${item.qty}</span>
-                <button onclick="updateCartQty(${idx}, 1)" aria-label="Increase quantity">+</button>
+                <button onclick="updateCartQty(${idx}, 1)" aria-label="Adedi artır">+</button>
               </div>
-              <button style="font-size:11.5px; color:var(--text-muted); text-decoration:underline;" onclick="removeCartItem(${idx})">Remove</button>
+              <button style="font-size:11.5px; color:var(--text-muted); text-decoration:underline;" onclick="removeCartItem(${idx})">Kaldır</button>
             </div>
           </div>
         </div>
       `).join('');
     }
 
-    /* =========================================================
-       INTERACTIONS
-       ========================================================= */
     function toggleSave(btn, title) {
       const isSaved = btn.classList.toggle('is-saved');
-      showToast(isSaved ? `Saved "${title}" to your wishlist` : `Removed "${title}" from wishlist`);
+      showToast(isSaved ? `"${title}" favorilere kaydedildi` : `"${title}" favorilerden çıkarıldı`);
     }
 
     function updateCartQty(idx, delta) {
@@ -2701,7 +2551,6 @@
       renderCart();
     }
 
-    // Quick View Modal
     function openQuickView(productId) {
       const product = ALL_PRODUCTS.find(p => p.id === productId) || BEST_SELLERS[0];
       state.activeProduct = product;
@@ -2721,7 +2570,7 @@
     function updateQuickViewPrice() {
       if (!state.activeProduct) return;
       const total = state.activeProduct.price + state.qvSizeDelta + state.qvFrameDelta;
-      document.getElementById('qvAddBtn').textContent = `Add to cart · $${total}`;
+      document.getElementById('qvAddBtn').textContent = `Sepete ekle · ${formatTL(total)}`;
     }
 
     document.getElementById('qvSizes').addEventListener('click', (e) => {
@@ -2766,10 +2615,9 @@
       }
       renderCart();
       openCart();
-      showToast(`Added "${state.activeProduct.title}" to your bag`);
+      showToast(`"${state.activeProduct.title}" sepete eklendi`);
     });
 
-    // Drawers & Overlays
     function closeAllOverlays() {
       document.getElementById('backdrop').classList.remove('is-open');
       document.getElementById('mobileMenuDrawer').classList.remove('is-open');
@@ -2804,7 +2652,7 @@
     document.getElementById('openSearchBtn').addEventListener('click', openSearch);
     document.getElementById('openWishlistBtn').addEventListener('click', () => {
       const savedCount = document.querySelectorAll('.bookmark-btn.is-saved').length;
-      showToast(`You have ${savedCount} saved print${savedCount === 1 ? '' : 's'}`);
+      showToast(`Favorilerinizde ${savedCount} eser kayıtlı`);
     });
     document.getElementById('backdrop').addEventListener('click', closeAllOverlays);
 
@@ -2812,7 +2660,6 @@
       if (e.key === 'Escape') closeAllOverlays();
     });
 
-    // Carousel Arrow Buttons
     document.querySelectorAll('[data-scroll-target]').forEach(btn => {
       btn.addEventListener('click', () => {
         const track = document.getElementById(btn.dataset.scrollTarget);
@@ -2822,17 +2669,15 @@
       });
     });
 
-    // Newsletter Form
     document.getElementById('newsletterForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const input = document.getElementById('newsletterEmail');
       if (!input.value.trim()) return;
       document.getElementById('newsletterMsg').classList.add('is-visible');
       input.value = '';
-      showToast('Subscribed to Wall Lovers!');
+      showToast('Sanat tutkunları bültenine kaydoldunuz!');
     });
 
-    // Search Filter Quick Feedback
     document.getElementById('searchInput').addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         e.preventDefault();
@@ -2843,17 +2688,15 @@
           openQuickView(match.id);
         } else {
           closeAllOverlays();
-          showToast(`No prints matched "${q}"`);
+          showToast(`"${q}" ile eşleşen poster bulunamadı`);
         }
       }
     });
 
-    // Sticky Header Border on Scroll
     window.addEventListener('scroll', () => {
       document.getElementById('siteHeader').classList.toggle('is-scrolled', window.scrollY > 10);
     }, { passive: true });
 
-    // Toast Helper
     let toastTimer;
     function showToast(msg) {
       const toast = document.getElementById('toast');
@@ -2863,7 +2706,6 @@
       toastTimer = setTimeout(() => toast.classList.remove('is-show'), 2600);
     }
 
-    // Initialize Page
     renderProductTrack('bestSellersTrack', BEST_SELLERS);
     renderProductTrack('latestArrivalsTrack', LATEST_ARRIVALS);
     renderOffers();
