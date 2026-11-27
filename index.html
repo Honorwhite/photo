@@ -1,0 +1,2874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARTPLIC — Your source for wall-worthy art</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================
+       ARTPLIC E-COMMERCE THEME — DESIGN TOKENS
+       Edit these variables to re-theme the entire storefront.
+       ========================================================= */
+    :root {
+      --bg-page: #FFFFFF;
+      --bg-surface: #F8F6F3;
+      --bg-surface-hover: #F2EFEA;
+      --bg-announcement: #EFECE6;
+      --bg-dark: #2C2623;
+      --bg-dark-soft: #3B3430;
+
+      --text-primary: #241F1C;
+      --text-secondary: #6E6660;
+      --text-muted: #938B84;
+      --text-on-dark: #FAF8F5;
+      --text-on-dark-muted: #C8C0B8;
+
+      --accent-sale: #C8553D;
+      --accent-badge-bg: #F3DBE0;
+      --accent-badge-text: #241F1C;
+
+      --border-light: #EAE5DF;
+      --border-subtle: #DFD9D2;
+      --border-dark: #2C2623;
+
+      --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 999px;
+
+      --container-max: 1280px;
+      --container-pad: clamp(16px, 3.2vw, 40px);
+
+      --shadow-frame: 0 12px 28px -8px rgba(36, 31, 28, 0.16), 0 4px 10px -4px rgba(36, 31, 28, 0.08);
+      --shadow-card-hover: 0 16px 34px -12px rgba(36, 31, 28, 0.12);
+      --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-smooth: 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* =========================================================
+       RESET & BASE
+       ========================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-size: 14px;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--container-pad);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* =========================================================
+       BUTTONS
+       ========================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 24px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      transition: transform var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-dark {
+      background: var(--bg-dark);
+      color: #FFFFFF;
+    }
+
+    .btn-dark:hover {
+      background: #1A1614;
+      box-shadow: 0 6px 16px rgba(36, 31, 28, 0.18);
+    }
+
+    .btn-light {
+      background: #FFFFFF;
+      color: var(--text-primary);
+    }
+
+    .btn-light:hover {
+      background: #F5F2EE;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--text-primary);
+      background: var(--bg-surface);
+    }
+
+    .btn-sm {
+      padding: 8px 18px;
+      font-size: 12.5px;
+    }
+
+    .icon-circle-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      background: #FFFFFF;
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), opacity var(--transition-fast);
+    }
+
+    .icon-circle-btn:hover {
+      border-color: var(--text-primary);
+      background: var(--bg-surface);
+    }
+
+    /* =========================================================
+       ANNOUNCEMENT BAR
+       ========================================================= */
+    .announcement-bar {
+      background-color: var(--bg-announcement);
+      color: var(--text-primary);
+      text-align: center;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.015em;
+      padding: 9px 16px;
+    }
+
+    .announcement-bar span {
+      opacity: 0.45;
+      margin: 0 8px;
+    }
+
+    /* =========================================================
+       HEADER / NAVIGATION
+       ========================================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color var(--transition-fast);
+    }
+
+    .site-header.is-scrolled {
+      border-bottom-color: var(--border-light);
+    }
+
+    .header-inner {
+      height: 66px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-desktop {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-desktop a {
+      font-size: 13.5px;
+      font-weight: 400;
+      color: var(--text-primary);
+      position: relative;
+      padding-block: 4px;
+      transition: color var(--transition-fast);
+    }
+
+    .nav-desktop a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: var(--text-primary);
+      transition: width var(--transition-fast);
+    }
+
+    .nav-desktop a:hover::after {
+      width: 100%;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 38px;
+      height: 38px;
+      align-items: center;
+      justify-content: center;
+      margin-left: -8px;
+      border-radius: 50%;
+    }
+
+    .mobile-menu-btn:hover {
+      background: var(--bg-surface);
+    }
+
+    .brand-logo {
+      font-family: var(--font-sans);
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--text-primary);
+      text-transform: uppercase;
+      justify-self: center;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .header-icon-btn {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      transition: background-color var(--transition-fast);
+    }
+
+    .header-icon-btn:hover {
+      background: var(--bg-surface);
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: 4px;
+      right: 3px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--accent-badge-bg);
+      color: var(--accent-badge-text);
+      font-size: 10.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    /* =========================================================
+       HERO SECTION
+       ========================================================= */
+    .hero-section {
+      padding-top: 6px;
+      padding-bottom: 12px;
+    }
+
+    .hero-banner {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      min-height: 490px;
+      background:
+        radial-gradient(ellipse at 18% 20%, rgba(255, 248, 232, 0.45) 0%, transparent 52%),
+        linear-gradient(125deg, #CFC4B4 0%, #BFAEA0 46%, #A99B8D 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 44px clamp(20px, 5vw, 72px);
+    }
+
+    /* Soft sunlit window shadow overlay */
+    .hero-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(255, 249, 235, 0.34) 0%, rgba(255, 249, 235, 0) 42%),
+        linear-gradient(315deg, rgba(58, 46, 36, 0.24) 0%, transparent 45%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Subtle dark scrim behind center text for crisp legibility */
+    .hero-banner::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(36, 31, 28, 0.36) 0%, rgba(36, 31, 28, 0.08) 58%, transparent 100%);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .hero-triptych {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 980px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(14px, 2.8vw, 34px);
+      align-items: center;
+    }
+
+    .hero-frame {
+      background: #E8E1D5;
+      padding: 10px;
+      border-radius: 2px;
+      box-shadow:
+        inset 0 0 0 5px #C8B59B,
+        0 20px 36px -10px rgba(42, 33, 25, 0.38),
+        0 4px 10px rgba(42, 33, 25, 0.16);
+      aspect-ratio: 3 / 4.1;
+      overflow: hidden;
+      transition: transform var(--transition-smooth);
+    }
+
+    .hero-frame svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      color: #FFFFFF;
+      text-shadow: 0 2px 24px rgba(28, 22, 18, 0.32);
+      margin-bottom: 22px;
+    }
+
+    /* =========================================================
+       TRUST / FEATURES BAR
+       ========================================================= */
+    .trust-section {
+      padding: 34px 0 46px;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .trust-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      padding: 4px 8px;
+    }
+
+    .trust-icon {
+      width: 24px;
+      height: 24px;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .trust-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .trust-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+      max-width: 210px;
+    }
+
+    /* =========================================================
+       SECTION HEADERS
+       ========================================================= */
+    .section-block {
+      padding: 36px 0 44px;
+    }
+
+    .section-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .section-header-center {
+      text-align: center;
+      max-width: 560px;
+      margin: 0 auto 30px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(26px, 3vw, 34px);
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .section-subtitle {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-top: 8px;
+      line-height: 1.55;
+    }
+
+    .section-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mobile-view-all {
+      display: none;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      color: var(--text-primary);
+    }
+
+    /* =========================================================
+       PRODUCT CAROUSEL & CARDS
+       ========================================================= */
+    .product-track {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: calc((100% - 60px) / 4);
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding-bottom: 4px;
+    }
+
+    .product-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .product-card {
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .product-stage {
+      background: var(--bg-surface);
+      border-radius: var(--radius-md);
+      aspect-ratio: 4 / 4.8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13% 15%;
+      position: relative;
+      overflow: hidden;
+      transition: background-color var(--transition-smooth);
+    }
+
+    .product-card:hover .product-stage {
+      background: var(--bg-surface-hover);
+    }
+
+    .art-frame {
+      width: 100%;
+      height: 100%;
+      background: #FFFFFF;
+      padding: 5px;
+      border: 4px solid #D5C3AA;
+      box-shadow: var(--shadow-frame);
+      transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+      overflow: hidden;
+    }
+
+    .product-card:hover .art-frame {
+      transform: translateY(-4px) scale(1.015);
+      box-shadow: 0 20px 36px -10px rgba(36, 31, 28, 0.22);
+    }
+
+    .art-frame svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .product-meta {
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .product-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .product-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .bookmark-btn {
+      width: 28px;
+      height: 28px;
+      margin-right: -4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: var(--text-secondary);
+      transition: color var(--transition-fast), transform var(--transition-fast), background-color var(--transition-fast);
+      flex-shrink: 0;
+    }
+
+    .bookmark-btn:hover {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+    }
+
+    .bookmark-btn.is-saved {
+      color: var(--text-primary);
+    }
+
+    .bookmark-btn.is-saved svg path {
+      fill: var(--text-primary);
+    }
+
+    .product-price {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .price-sale {
+      color: var(--accent-sale);
+      font-weight: 500;
+    }
+
+    .price-old {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .product-rating {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 3px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .stars {
+      display: inline-flex;
+      gap: 1.5px;
+      color: var(--text-primary);
+      letter-spacing: 0.05em;
+      font-size: 11px;
+    }
+
+    /* =========================================================
+       OFFER OF THE WEEK (3-COL LIFESTYLE CARDS)
+       ========================================================= */
+    .offer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .offer-card {
+      cursor: pointer;
+    }
+
+    .offer-media {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      aspect-ratio: 4 / 3.25;
+      position: relative;
+      background: var(--bg-surface);
+    }
+
+    .offer-media img,
+    .offer-media svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .offer-card:hover .offer-media img,
+    .offer-card:hover .offer-media svg {
+      transform: scale(1.035);
+    }
+
+    .offer-meta {
+      padding-top: 12px;
+    }
+
+    .offer-discount {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--accent-sale);
+      margin-top: 2px;
+    }
+
+    /* =========================================================
+       JOIN THE WALL LOVERS (DARK NEWSLETTER BANNER)
+       ========================================================= */
+    .newsletter-section {
+      padding: 28px 0 44px;
+    }
+
+    .newsletter-card {
+      background: var(--bg-dark);
+      color: var(--text-on-dark);
+      border-radius: var(--radius-lg);
+      padding: clamp(22px, 3vw, 34px);
+      display: grid;
+      grid-template-columns: 1.1fr 0.95fr;
+      gap: clamp(24px, 4vw, 48px);
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .newsletter-content {
+      padding: clamp(6px, 1.5vw, 18px);
+    }
+
+    .newsletter-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(28px, 3.2vw, 38px);
+      line-height: 1.15;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+    }
+
+    .newsletter-desc {
+      font-size: 13.5px;
+      color: var(--text-on-dark-muted);
+      max-width: 420px;
+      margin-bottom: 24px;
+      line-height: 1.55;
+    }
+
+    .newsletter-form {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 440px;
+      margin-bottom: 24px;
+    }
+
+    .newsletter-input {
+      flex: 1;
+      height: 44px;
+      padding: 0 18px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-dark-soft);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-size: 13px;
+      outline: none;
+      transition: border-color var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .newsletter-input::placeholder {
+      color: #A49B93;
+    }
+
+    .newsletter-input:focus {
+      border-color: rgba(255, 255, 255, 0.45);
+      background: #463E39;
+    }
+
+    .newsletter-perks {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 18px;
+      list-style: none;
+      max-width: 420px;
+    }
+
+    .newsletter-perks li {
+      font-size: 12px;
+      color: var(--text-on-dark-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .newsletter-perks li::before {
+      content: '';
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--text-on-dark-muted);
+      flex-shrink: 0;
+    }
+
+    .newsletter-visual {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      aspect-ratio: 16 / 10.5;
+      background: #DED4C6;
+    }
+
+    .newsletter-visual svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .newsletter-msg {
+      font-size: 12.5px;
+      margin-top: -14px;
+      margin-bottom: 16px;
+      color: #B7E4C7;
+      display: none;
+    }
+
+    .newsletter-msg.is-visible {
+      display: block;
+    }
+
+    /* =========================================================
+       LOVED BY PEOPLE LIKE YOU (REVIEWS)
+       ========================================================= */
+    .reviews-track {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: calc((100% - 54px) / 4);
+      gap: 18px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      padding-bottom: 6px;
+    }
+
+    .reviews-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .review-card {
+      scroll-snap-align: start;
+      background: var(--bg-surface);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      min-height: 265px;
+    }
+
+    .review-stars {
+      color: var(--text-primary);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      margin-bottom: 10px;
+    }
+
+    .review-heading {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .review-text {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .review-footer {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: auto;
+    }
+
+    .review-author {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .review-date {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .review-thumb {
+      width: 34px;
+      height: 44px;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 2px solid #D5C3AA;
+      flex-shrink: 0;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .reviews-cta {
+      text-align: center;
+      margin-top: 28px;
+    }
+
+    /* =========================================================
+       DESIGN THAT GIVES SPACE MEANING (ABOUT / STORY)
+       ========================================================= */
+    .story-section {
+      padding: 46px 0 54px;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(32px, 5vw, 72px);
+      align-items: center;
+    }
+
+    .story-collage {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 14px;
+      height: 440px;
+    }
+
+    .collage-tile {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #E8E2DA;
+      position: relative;
+    }
+
+    .collage-tile--tall {
+      grid-row: 1 / 3;
+    }
+
+    .collage-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .collage-tile:hover img {
+      transform: scale(1.03);
+    }
+
+    .story-content {
+      max-width: 460px;
+    }
+
+    .story-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(30px, 3.6vw, 42px);
+      line-height: 1.12;
+      color: var(--text-primary);
+      margin-bottom: 18px;
+    }
+
+    .story-text {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+
+    .story-cta {
+      margin: 22px 0 28px;
+    }
+
+    .story-quote {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 14px;
+      font-style: italic;
+    }
+
+    .story-author-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .story-author-role {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================
+       BOTTOM DARK CTA BANNER
+       ========================================================= */
+    .bottom-cta-section {
+      padding: 12px 0 60px;
+    }
+
+    .bottom-cta-banner {
+      background: var(--bg-dark);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: clamp(46px, 6vw, 72px) 24px;
+      text-align: center;
+    }
+
+    .bottom-cta-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(30px, 4vw, 44px);
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .bottom-cta-desc {
+      font-size: 13.5px;
+      color: var(--text-on-dark-muted);
+      max-width: 440px;
+      margin: 0 auto 24px;
+    }
+
+    /* =========================================================
+       FOOTER
+       ========================================================= */
+    .site-footer {
+      border-top: 1px solid var(--border-light);
+      padding: 54px 0 28px;
+      background: #FFFFFF;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr 1.1fr;
+      gap: 32px;
+      padding-bottom: 44px;
+    }
+
+    .footer-brand-desc {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin: 10px 0 18px;
+      max-width: 220px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 10px;
+    }
+
+    .social-link {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      transition: background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .social-link:hover {
+      background: var(--bg-dark);
+      color: #FFFFFF;
+    }
+
+    .footer-col-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .footer-links a {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      transition: color var(--transition-fast);
+    }
+
+    .footer-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .region-select {
+      width: 100%;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      font-size: 12.5px;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border-light);
+      padding-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .payment-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pay-pill {
+      padding: 3px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-surface);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+    }
+
+    /* =========================================================
+       DRAWERS & MODALS (MOBILE MENU, CART, QUICK VIEW, SEARCH)
+       ========================================================= */
+    .overlay-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 22, 20, 0.45);
+      backdrop-filter: blur(3px);
+      z-index: 200;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity var(--transition-smooth), visibility var(--transition-smooth);
+    }
+
+    .overlay-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: min(390px, 92vw);
+      background: #FFFFFF;
+      z-index: 210;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+      transition: transform var(--transition-smooth);
+    }
+
+    .drawer--left {
+      left: 0;
+      transform: translateX(-100%);
+    }
+
+    .drawer--right {
+      right: 0;
+      transform: translateX(100%);
+    }
+
+    .drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 20px 22px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 400;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 22px;
+    }
+
+    .drawer-footer {
+      padding: 18px 22px 24px;
+      border-top: 1px solid var(--border-light);
+      background: var(--bg-surface);
+    }
+
+    .mobile-nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-nav-list a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 4px;
+      font-family: var(--font-serif);
+      font-size: 24px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    /* Quick View Modal (Inspired by Golden Harmony product view) */
+    .quickview-modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -48%) scale(0.96);
+      width: min(860px, 94vw);
+      max-height: 90vh;
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      z-index: 220;
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+      box-shadow: 0 32px 72px rgba(24, 20, 18, 0.28);
+      transition: opacity var(--transition-smooth), transform var(--transition-smooth), visibility var(--transition-smooth);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .quickview-modal.is-open {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .qv-media {
+      background: var(--bg-surface);
+      padding: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .qv-frame-wrap {
+      width: min(290px, 100%);
+      aspect-ratio: 3 / 4;
+      background: #FFFFFF;
+      padding: 8px;
+      border: 8px solid #D5C3AA;
+      box-shadow: var(--shadow-frame);
+      transition: border-color var(--transition-fast), border-width var(--transition-fast);
+    }
+
+    .qv-frame-wrap[data-frame="Unframed"] {
+      border-width: 0;
+      padding: 0;
+    }
+
+    .qv-frame-wrap[data-frame="Natural"] {
+      border-color: #D5C3AA;
+    }
+
+    .qv-frame-wrap[data-frame="Black"] {
+      border-color: #262220;
+    }
+
+    .qv-frame-wrap[data-frame="White"] {
+      border-color: #F4F2EE;
+    }
+
+    .qv-details {
+      padding: 28px 30px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+    }
+
+    .qv-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qv-title {
+      font-family: var(--font-serif);
+      font-size: 30px;
+      font-weight: 400;
+      line-height: 1.15;
+    }
+
+    .qv-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .option-label {
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .pill-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-opt {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      background: #FFFFFF;
+      transition: all var(--transition-fast);
+    }
+
+    .pill-opt.is-active {
+      background: var(--bg-dark);
+      color: #FFFFFF;
+      border-color: var(--bg-dark);
+    }
+
+    /* Cart Items */
+    .cart-item {
+      display: flex;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .cart-item-thumb {
+      width: 60px;
+      height: 76px;
+      border-radius: 6px;
+      background: var(--bg-surface);
+      padding: 6px;
+      flex-shrink: 0;
+    }
+
+    .cart-item-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cart-qty {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 2px 10px;
+      font-size: 12px;
+    }
+
+    /* Search Bar Dropdown */
+    .search-bar-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: #FFFFFF;
+      z-index: 230;
+      padding: 20px var(--container-pad);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+      transform: translateY(-100%);
+      transition: transform var(--transition-smooth);
+    }
+
+    .search-bar-overlay.is-open {
+      transform: translateY(0);
+    }
+
+    .search-bar-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1.5px solid var(--text-primary);
+      padding-bottom: 8px;
+    }
+
+    .search-bar-inner input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 16px;
+      background: transparent;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--bg-dark);
+      color: #FFFFFF;
+      padding: 11px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+      z-index: 300;
+      opacity: 0;
+      visibility: hidden;
+      transition: all var(--transition-smooth);
+    }
+
+    .toast.is-show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================================================
+       RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
+       ========================================================= */
+    @media (max-width: 1024px) {
+      .product-track {
+        grid-auto-columns: calc((100% - 36px) / 3);
+      }
+      .reviews-track {
+        grid-auto-columns: calc((100% - 32px) / 2.6);
+      }
+      .footer-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .story-collage {
+        height: 380px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-desktop,
+      .header-icon-desktop {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .header-inner {
+        height: 58px;
+      }
+
+      .brand-logo {
+        font-size: 16.5px;
+      }
+
+      .hero-banner {
+        min-height: 360px;
+        padding: 28px 14px;
+        border-radius: var(--radius-md);
+      }
+
+      .hero-triptych {
+        gap: 10px;
+      }
+
+      .hero-frame {
+        padding: 5px;
+        box-shadow:
+          inset 0 0 0 3px #C8B59B,
+          0 12px 24px -6px rgba(42, 33, 25, 0.34);
+      }
+
+      .trust-section {
+        padding: 24px 0 30px;
+      }
+
+      .trust-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px 12px;
+      }
+
+      .section-block {
+        padding: 24px 0 30px;
+      }
+
+      .section-controls {
+        display: none;
+      }
+
+      .mobile-view-all {
+        display: inline-block;
+      }
+
+      /* Mobile peeking carousel matching uploaded mobile design */
+      .product-track {
+        grid-auto-columns: 64%;
+        gap: 14px;
+      }
+
+      .offer-grid {
+        display: grid;
+        grid-auto-flow: column;
+        grid-template-columns: none;
+        grid-auto-columns: 80%;
+        gap: 14px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+      }
+
+      .offer-grid::-webkit-scrollbar {
+        display: none;
+      }
+
+      .offer-card {
+        scroll-snap-align: start;
+      }
+
+      .newsletter-card {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding: 22px 18px;
+      }
+
+      .newsletter-content {
+        padding: 0;
+      }
+
+      .newsletter-form {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .newsletter-form .btn {
+        width: 100%;
+        height: 44px;
+      }
+
+      .reviews-track {
+        grid-auto-columns: 82%;
+        gap: 14px;
+      }
+
+      .story-section {
+        padding: 28px 0 38px;
+      }
+
+      .story-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .story-collage {
+        height: 330px;
+        gap: 10px;
+      }
+
+      .story-content {
+        max-width: 100%;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px 18px;
+      }
+
+      .footer-brand-col {
+        grid-column: 1 / -1;
+      }
+
+      .quickview-modal {
+        grid-template-columns: 1fr;
+        max-height: 92vh;
+        overflow-y: auto;
+      }
+
+      .qv-media {
+        padding: 24px;
+      }
+
+      .qv-frame-wrap {
+        width: 190px;
+      }
+
+      .qv-details {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== ANNOUNCEMENT BAR ==================== -->
+  <div class="announcement-bar" role="banner">
+    Buy 2 for 15% off <span>|</span> Buy 3 for 20% off
+  </div>
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <!-- Left: Desktop Nav / Mobile Hamburger -->
+      <div>
+        <button class="mobile-menu-btn" id="openMobileMenu" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+
+        <nav class="nav-desktop" aria-label="Main navigation">
+          <a href="#best-sellers">Shop</a>
+          <a href="#offer-of-the-week">Gallery walls</a>
+          <a href="#latest-arrivals">Print sets</a>
+          <a href="#about-story">About</a>
+        </nav>
+      </div>
+
+      <!-- Center: Brand Wordmark -->
+      <a href="#" class="brand-logo" aria-label="ARTPLIC Home">ARTPLIC</a>
+
+      <!-- Right: Action Icons -->
+      <div class="header-actions">
+        <button class="header-icon-btn header-icon-desktop" aria-label="Account" onclick="showToast('Account sign-in coming soon')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4 20c1.8-3.6 5-5 8-5s6.2 1.4 8 5"></path>
+          </svg>
+        </button>
+
+        <button class="header-icon-btn header-icon-desktop" id="openSearchBtn" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+        </button>
+
+        <button class="header-icon-btn header-icon-desktop" id="openWishlistBtn" aria-label="Saved prints">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 4h12a1 1 0 0 1 1 1v16l-7-4.5L5 21V5a1 1 0 0 1 1-1z"></path>
+          </svg>
+        </button>
+
+        <button class="header-icon-btn" id="openCartBtn" aria-label="Shopping bag">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 7h12l1 13H5L6 7z"></path>
+            <path d="M9 7V5.5a3 3 0 0 1 6 0V7"></path>
+          </svg>
+          <span class="cart-badge" id="cartCount">2</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO BANNER ==================== -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-banner">
+          <!-- Three framed botanical & landscape art prints -->
+          <div class="hero-triptych" aria-hidden="true">
+            <!-- Left Frame: Wildflowers in glass jar -->
+            <div class="hero-frame">
+              <svg viewBox="0 0 300 410" xmlns="http://www.w3.org/2000/svg">
+                <rect width="300" height="410" fill="#EAE0CE"/>
+                <ellipse cx="150" cy="355" rx="85" ry="12" fill="#C9B99F" opacity="0.55"/>
+                <!-- Glass jar -->
+                <path d="M112 248 Q106 310 116 348 Q150 360 184 348 Q194 310 188 248 Z" fill="#D5DACB" fill-opacity="0.58" stroke="#9AA18F" stroke-width="2"/>
+                <rect x="116" y="236" width="68" height="14" rx="4" fill="#DCE1D4" stroke="#9AA18F" stroke-width="1.5"/>
+                <!-- Stems -->
+                <g stroke="#4E6642" stroke-width="3" fill="none" stroke-linecap="round">
+                  <path d="M148 335 C144 270 120 190 95 128"/>
+                  <path d="M150 335 C150 260 146 170 152 88"/>
+                  <path d="M154 335 C165 260 185 180 212 126"/>
+                  <path d="M146 330 C130 275 104 218 82 178"/>
+                  <path d="M158 330 C178 270 202 215 224 176"/>
+                </g>
+                <!-- Leaves -->
+                <g fill="#5C744A">
+                  <ellipse cx="116" cy="212" rx="16" ry="7" transform="rotate(-35 116 212)"/>
+                  <ellipse cx="184" cy="205" rx="18" ry="7" transform="rotate(32 184 205)"/>
+                  <ellipse cx="132" cy="168" rx="14" ry="6" transform="rotate(-25 132 168)"/>
+                  <ellipse cx="174" cy="158" rx="15" ry="6" transform="rotate(28 174 158)"/>
+                </g>
+                <!-- Wildflowers -->
+                <g>
+                  <circle cx="95" cy="126" r="18" fill="#D87143"/>
+                  <circle cx="95" cy="126" r="7" fill="#593221"/>
+                  <circle cx="152" cy="88" r="22" fill="#E39D3B"/>
+                  <circle cx="152" cy="88" r="8" fill="#6E4419"/>
+                  <circle cx="212" cy="126" r="19" fill="#C95638"/>
+                  <circle cx="212" cy="126" r="7" fill="#4A2416"/>
+                  <circle cx="122" cy="152" r="15" fill="#F4EDE0"/>
+                  <circle cx="122" cy="152" r="5" fill="#D89835"/>
+                  <circle cx="185" cy="154" r="16" fill="#E8A945"/>
+                  <circle cx="185" cy="154" r="5" fill="#633D18"/>
+                  <circle cx="84" cy="176" r="13" fill="#F6F1E7"/>
+                  <circle cx="84" cy="176" r="4" fill="#C97736"/>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Center Frame: Scenic valley meadow landscape -->
+            <div class="hero-frame">
+              <svg viewBox="0 0 300 410" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="heroSky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#89AEB3"/>
+                    <stop offset="55%" stop-color="#C8D6C9"/>
+                    <stop offset="100%" stop-color="#E7D8B7"/>
+                  </linearGradient>
+                </defs>
+                <rect width="300" height="410" fill="url(#heroSky)"/>
+                <!-- Soft clouds -->
+                <ellipse cx="90" cy="85" rx="68" ry="22" fill="#F5EFE1" opacity="0.65"/>
+                <ellipse cx="220" cy="112" rx="75" ry="26" fill="#F5EFE1" opacity="0.55"/>
+                <!-- Distant mountains -->
+                <path d="M0 215 Q65 162 135 192 T300 175 L300 410 L0 410 Z" fill="#70897A"/>
+                <!-- Mid rolling hills -->
+                <path d="M0 250 Q85 205 170 238 T300 222 L300 410 L0 410 Z" fill="#4F6B4E"/>
+                <!-- Foreground meadow -->
+                <path d="M0 285 Q120 252 215 288 T300 278 L300 410 L0 410 Z" fill="#364C35"/>
+                <!-- Winding golden path -->
+                <path d="M138 410 C122 355 178 320 156 268 C148 248 164 238 175 234" stroke="#C8A979" stroke-width="24" fill="none" stroke-linecap="round" opacity="0.78"/>
+                <!-- Tiny wildflowers -->
+                <g fill="#EAB344">
+                  <circle cx="52" cy="340" r="4"/><circle cx="72" cy="364" r="3.5"/><circle cx="224" cy="336" r="4.5"/>
+                  <circle cx="246" cy="358" r="3.5"/><circle cx="96" cy="382" r="3"/><circle cx="206" cy="378" r="4"/>
+                </g>
+                <g fill="#F4EDE2">
+                  <circle cx="38" cy="368" r="3"/><circle cx="264" cy="342" r="3"/><circle cx="192" cy="352" r="2.5"/>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Right Frame: Golden yellow poppies -->
+            <div class="hero-frame">
+              <svg viewBox="0 0 300 410" xmlns="http://www.w3.org/2000/svg">
+                <rect width="300" height="410" fill="#ECE2D0"/>
+                <!-- Stems -->
+                <g stroke="#4A5D3B" stroke-width="3.2" fill="none" stroke-linecap="round">
+                  <path d="M148 395 C144 310 130 230 112 155"/>
+                  <path d="M155 395 C158 295 162 195 166 105"/>
+                  <path d="M162 395 C180 315 204 250 222 196"/>
+                  <path d="M142 395 C118 325 94 272 78 232"/>
+                </g>
+                <!-- Botanical leaves -->
+                <g fill="#5D7048">
+                  <path d="M148 330 Q105 315 92 285 Q122 292 150 315 Z"/>
+                  <path d="M162 325 Q205 305 224 275 Q192 285 160 310 Z"/>
+                  <path d="M142 265 Q108 248 98 226 Q124 232 145 254 Z"/>
+                </g>
+                <!-- Golden Poppies -->
+                <g>
+                  <circle cx="166" cy="105" r="34" fill="#E4A327"/>
+                  <circle cx="152" cy="96" r="20" fill="#F0B93E" opacity="0.8"/>
+                  <circle cx="166" cy="105" r="10" fill="#4E3817"/>
+
+                  <circle cx="106" cy="158" r="28" fill="#DA9420"/>
+                  <circle cx="96" cy="152" r="16" fill="#EBB338" opacity="0.8"/>
+                  <circle cx="106" cy="158" r="8" fill="#4E3817"/>
+
+                  <circle cx="222" cy="196" r="26" fill="#E5A529"/>
+                  <circle cx="222" cy="196" r="8" fill="#4E3817"/>
+
+                  <circle cx="78" cy="232" r="22" fill="#D48B1F"/>
+                  <circle cx="78" cy="232" r="7" fill="#4E3817"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Centered Headline & CTA -->
+          <div class="hero-overlay">
+            <h1 class="hero-title">Your source for<br />wall-worthy art</h1>
+            <a href="#best-sellers" class="btn btn-light">Explore prints</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TRUST / FEATURES STRIP ==================== -->
+    <section class="trust-section" aria-label="Our quality promises">
+      <div class="container">
+        <div class="trust-grid">
+          <div class="trust-item">
+            <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M8.5 12.5l2.3 2.3 4.7-5.2"></path>
+            </svg>
+            <div class="trust-title">FSC certified</div>
+            <p class="trust-desc">Paper and frames are FSC approved.</p>
+          </div>
+
+          <div class="trust-item">
+            <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21c4.5 0 8-3.5 8-8 0-5.5-8-10-8-10S4 7.5 4 13c0 4.5 3.5 8 8 8z"></path>
+              <path d="M12 21V11"></path>
+            </svg>
+            <div class="trust-title">Eco-friendly inks</div>
+            <p class="trust-desc">Eco inks, plastic- and acid-free.</p>
+          </div>
+
+          <div class="trust-item">
+            <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"></path>
+              <circle cx="12" cy="11" r="2.2"></circle>
+            </svg>
+            <div class="trust-title">Local printing</div>
+            <p class="trust-desc">Printed locally to reduce impact.</p>
+          </div>
+
+          <div class="trust-item">
+            <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l2.4 5.2L20 9l-4 3.9 1 5.6L12 15.8 7 18.5l1-5.6L4 9l5.6-.8L12 3z"></path>
+            </svg>
+            <div class="trust-title">Museum quality</div>
+            <p class="trust-desc">Heavyweight paper, colours pop.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BEST SELLERS ==================== -->
+    <section class="section-block" id="best-sellers">
+      <div class="container">
+        <div class="section-header-row">
+          <h2 class="section-title">Best sellers</h2>
+          <a href="#best-sellers" class="mobile-view-all" onclick="showToast('Showing all Best sellers')">View all</a>
+          <div class="section-controls">
+            <button class="icon-circle-btn" data-scroll-target="bestSellersTrack" data-scroll-dir="-1" aria-label="Scroll left">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <button class="icon-circle-btn" data-scroll-target="bestSellersTrack" data-scroll-dir="1" aria-label="Scroll right">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+            <button class="btn btn-dark btn-sm" onclick="showToast('Viewing full Best sellers collection')">View all</button>
+          </div>
+        </div>
+
+        <div class="product-track" id="bestSellersTrack"></div>
+      </div>
+    </section>
+
+    <!-- ==================== LATEST ARRIVALS ==================== -->
+    <section class="section-block" id="latest-arrivals">
+      <div class="container">
+        <div class="section-header-row">
+          <h2 class="section-title">Latest arrivals</h2>
+          <a href="#latest-arrivals" class="mobile-view-all" onclick="showToast('Showing all Latest arrivals')">View all</a>
+          <div class="section-controls">
+            <button class="icon-circle-btn" data-scroll-target="latestArrivalsTrack" data-scroll-dir="-1" aria-label="Scroll left">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <button class="icon-circle-btn" data-scroll-target="latestArrivalsTrack" data-scroll-dir="1" aria-label="Scroll right">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+            <button class="btn btn-dark btn-sm" onclick="showToast('Viewing full Latest arrivals collection')">View all</button>
+          </div>
+        </div>
+
+        <div class="product-track" id="latestArrivalsTrack"></div>
+      </div>
+    </section>
+
+    <!-- ==================== OFFER OF THE WEEK ==================== -->
+    <section class="section-block" id="offer-of-the-week">
+      <div class="container">
+        <div class="section-header-center">
+          <h2 class="section-title">Offer of the week</h2>
+          <p class="section-subtitle">Bring the wild to your walls with bold, elegant animal prints.</p>
+        </div>
+
+        <div class="offer-grid" id="offerGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== JOIN THE WALL LOVERS ==================== -->
+    <section class="newsletter-section" aria-label="Newsletter signup">
+      <div class="container">
+        <div class="newsletter-card">
+          <div class="newsletter-content">
+            <h2 class="newsletter-title">Join the wall lovers</h2>
+            <p class="newsletter-desc">
+              Get closer to the art you love and enjoy exclusive perks made just for you and your beautiful space.
+            </p>
+
+            <form class="newsletter-form" id="newsletterForm">
+              <input type="email" class="newsletter-input" id="newsletterEmail" placeholder="Enter your email address" required aria-label="Email address" />
+              <button type="submit" class="btn btn-light">Join now</button>
+            </form>
+            <div class="newsletter-msg" id="newsletterMsg">Welcome to Artplic! Your 15% off welcome code is on its way.</div>
+
+            <ul class="newsletter-perks">
+              <li>Early access to new art</li>
+              <li>Member-only discounts</li>
+              <li>Surprise gifts and drops</li>
+              <li>Behind-the-scenes updates</li>
+            </ul>
+          </div>
+
+          <!-- Sunlit room interior mockup with GOOD VIBES ONLY print -->
+          <div class="newsletter-visual" aria-hidden="true">
+            <svg viewBox="0 0 600 395" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="roomWall" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#EFE7DA"/>
+                  <stop offset="60%" stop-color="#E3D7C5"/>
+                  <stop offset="100%" stop-color="#CFC1AC"/>
+                </linearGradient>
+              </defs>
+              <rect width="600" height="395" fill="url(#roomWall)"/>
+              <!-- Left sheer linen curtain -->
+              <rect x="0" y="0" width="118" height="395" fill="#F6F1E9" opacity="0.88"/>
+              <line x1="28" y1="0" x2="28" y2="395" stroke="#E2D8C8" stroke-width="6"/>
+              <line x1="68" y1="0" x2="68" y2="395" stroke="#E5DDD0" stroke-width="8"/>
+              <line x1="104" y1="0" x2="104" y2="395" stroke="#D9CEBC" stroke-width="4"/>
+              <!-- Diagonal sunlight rays -->
+              <polygon points="410,0 600,0 600,260 280,395 190,395" fill="#FFF9EC" opacity="0.22"/>
+              <polygon points="480,0 600,0 600,150 430,275" fill="#8C7B66" opacity="0.14"/>
+              <!-- Framed poster on wall -->
+              <rect x="242" y="42" width="144" height="192" rx="2" fill="#C4AD8D" filter="drop-shadow(0 12px 16px rgba(45,35,25,0.22))"/>
+              <rect x="250" y="50" width="128" height="176" fill="#7D8C72"/>
+              <text x="314" y="114" text-anchor="middle" fill="#EFE8D8" font-family="DM Sans, sans-serif" font-weight="600" font-size="25" letter-spacing="2">GOOD</text>
+              <text x="314" y="146" text-anchor="middle" fill="#EFE8D8" font-family="DM Sans, sans-serif" font-weight="600" font-size="25" letter-spacing="2">VIBES</text>
+              <text x="314" y="178" text-anchor="middle" fill="#EFE8D8" font-family="DM Sans, sans-serif" font-weight="600" font-size="25" letter-spacing="2">ONLY</text>
+              <!-- Wooden console table -->
+              <rect x="128" y="302" width="370" height="18" rx="2" fill="#B88E60"/>
+              <rect x="148" y="320" width="330" height="75" fill="#9E764B"/>
+              <rect x="164" y="330" width="142" height="58" fill="#AE8457"/>
+              <rect x="320" y="330" width="142" height="58" fill="#AE8457"/>
+              <!-- Ceramic vase with dried botanicals -->
+              <g stroke="#9E8465" stroke-width="2.5" fill="none">
+                <path d="M188 265 C170 220 154 195 142 175"/>
+                <path d="M192 265 C190 218 184 185 186 158"/>
+                <path d="M196 265 C210 225 224 200 236 182"/>
+              </g>
+              <ellipse cx="192" cy="284" rx="22" ry="20" fill="#E5DCD0"/>
+              <rect x="184" y="256" width="16" height="14" rx="4" fill="#DCD1C2"/>
+              <!-- Small amber glass candle -->
+              <rect x="405" y="276" width="24" height="26" rx="3" fill="#B67642"/>
+              <rect x="438" y="286" width="18" height="16" rx="2" fill="#E6DFD3"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LOVED BY PEOPLE LIKE YOU (REVIEWS) ==================== -->
+    <section class="section-block" id="reviews">
+      <div class="container">
+        <div class="section-header-center">
+          <h2 class="section-title">Loved by people like you</h2>
+          <p class="section-subtitle">
+            From bedrooms to studies, our posters help people create spaces that feel like them. Here's what they're saying:
+          </p>
+        </div>
+
+        <div class="reviews-track" id="reviewsTrack"></div>
+
+        <div class="reviews-cta">
+          <button class="btn btn-outline btn-sm" onclick="showToast('Showing all 1,420 verified customer reviews')">Read all reviews</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DESIGN THAT GIVES SPACE MEANING ==================== -->
+    <section class="story-section" id="about-story">
+      <div class="container">
+        <div class="story-grid">
+          <!-- 3-photo studio collage -->
+          <div class="story-collage">
+            <div class="collage-tile collage-tile--tall">
+              <img
+                src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80"
+                alt="Artist painting in sunlit studio"
+                loading="lazy"
+                onerror="this.style.display='none'"
+              />
+            </div>
+            <div class="collage-tile">
+              <img
+                src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=600&q=80"
+                alt="Botanical art studio detail"
+                loading="lazy"
+                onerror="this.style.display='none'"
+              />
+            </div>
+            <div class="collage-tile">
+              <img
+                src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=600&q=80"
+                alt="Emma Collins, Founder of Artplic"
+                loading="lazy"
+                onerror="this.style.display='none'"
+              />
+            </div>
+          </div>
+
+          <!-- Editorial story copy -->
+          <div class="story-content">
+            <h2 class="story-title">Design that gives space meaning</h2>
+            <p class="story-text">
+              Artplic was founded on a simple belief: art should inspire connection, not just fill walls.
+            </p>
+            <p class="story-text">
+              Each print captures the perfect balance of color, feeling, and form, adding depth, harmony, and a touch of artistry to your home.
+            </p>
+
+            <div class="story-cta">
+              <button class="btn btn-dark" onclick="showToast('Opening About Artplic story page')">Get to know Artplic</button>
+            </div>
+
+            <blockquote class="story-quote">
+              "My work captures the quiet beauty of everyday moments through color and natural form."
+            </blockquote>
+            <div class="story-author-name">Emma Collins</div>
+            <div class="story-author-role">Founder of Artplic &amp; Art Director</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BOTTOM DARK CTA BANNER ==================== -->
+    <section class="bottom-cta-section">
+      <div class="container">
+        <div class="bottom-cta-banner">
+          <h2 class="bottom-cta-title">Turn your walls into art</h2>
+          <p class="bottom-cta-desc">
+            Discover timeless designs printed sustainably with museum-grade quality.
+          </p>
+          <a href="#best-sellers" class="btn btn-light">Explore prints</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="#" class="brand-logo">ARTPLIC</a>
+          <p class="footer-brand-desc">Art that turns walls into stories.</p>
+          <div class="social-links" aria-label="Social media">
+            <a href="#" class="social-link" aria-label="Instagram" onclick="event.preventDefault(); showToast('Instagram @artplic')">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Pinterest" onclick="event.preventDefault(); showToast('Pinterest @artplic')">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M10 17l1.5-6M9.5 11.5c0-2 1.4-3.5 3.3-3.5 1.7 0 2.7 1.1 2.7 2.7 0 2-1.2 3.4-2.7 3.4-.8 0-1.4-.4-1.6-1"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Facebook" onclick="event.preventDefault(); showToast('Facebook @artplic')">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 8h2.5V5H14c-2.2 0-3.5 1.3-3.5 3.5V10H8v3h2.5v6h3v-6H16l.5-3h-3V8.5c0-.3.2-.5.5-.5z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Shop</h3>
+          <ul class="footer-links">
+            <li><a href="#best-sellers">Best sellers</a></li>
+            <li><a href="#latest-arrivals">New arrivals</a></li>
+            <li><a href="#offer-of-the-week">Gift cards</a></li>
+            <li><a href="#best-sellers">Frames</a></li>
+            <li><a href="#latest-arrivals">Accessories</a></li>
+            <li><a href="#about-story">Trade &amp; wholesale</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Inspiration</h3>
+          <ul class="footer-links">
+            <li><a href="#offer-of-the-week">Gallery wall ideas</a></li>
+            <li><a href="#offer-of-the-week">Room by room</a></li>
+            <li><a href="#best-sellers">Color stories</a></li>
+            <li><a href="#latest-arrivals">Gift guide</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Learn more</h3>
+          <ul class="footer-links">
+            <li><a href="#about-story">About Artplic</a></li>
+            <li><a href="#">FAQs</a></li>
+            <li><a href="#">Delivery &amp; returns</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Framing guide</a></li>
+            <li><a href="#">Terms &amp; conditions</a></li>
+            <li><a href="#">Privacy policy</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Region / currency</h3>
+          <select class="region-select" aria-label="Select country or currency" onchange="showToast('Region updated to ' + this.value)">
+            <option value="United States (USD $)">United States (USD $)</option>
+            <option value="Turkey (TRY ₺)">Turkey (TRY ₺)</option>
+            <option value="European Union (EUR €)">European Union (EUR €)</option>
+            <option value="United Kingdom (GBP £)">United Kingdom (GBP £)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 Artplic. All rights reserved.</div>
+        <div class="payment-badges" aria-label="Accepted payment methods">
+          <span class="pay-pill">VISA</span>
+          <span class="pay-pill">MC</span>
+          <span class="pay-pill">AMEX</span>
+          <span class="pay-pill">PAYPAL</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== OVERLAYS, DRAWERS & QUICK VIEW ==================== -->
+  <div class="overlay-backdrop" id="backdrop"></div>
+
+  <!-- Mobile Navigation Drawer -->
+  <aside class="drawer drawer--left" id="mobileMenuDrawer" aria-label="Mobile navigation">
+    <div class="drawer-header">
+      <span class="brand-logo">ARTPLIC</span>
+      <button class="icon-circle-btn" onclick="closeAllOverlays()" aria-label="Close menu">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <ul class="mobile-nav-list">
+        <li><a href="#best-sellers" onclick="closeAllOverlays()">Shop <span>&rsaquo;</span></a></li>
+        <li><a href="#offer-of-the-week" onclick="closeAllOverlays()">Gallery walls <span>&rsaquo;</span></a></li>
+        <li><a href="#latest-arrivals" onclick="closeAllOverlays()">Print sets <span>&rsaquo;</span></a></li>
+        <li><a href="#about-story" onclick="closeAllOverlays()">About <span>&rsaquo;</span></a></li>
+      </ul>
+      <div style="margin-top: 26px; display: flex; flex-direction: column; gap: 10px;">
+        <button class="btn btn-outline" onclick="closeAllOverlays(); openSearch();">Search prints</button>
+        <button class="btn btn-dark" onclick="closeAllOverlays(); openCart();">View bag</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Cart Slide-out Drawer -->
+  <aside class="drawer drawer--right" id="cartDrawer" aria-label="Shopping bag">
+    <div class="drawer-header">
+      <h2 class="drawer-title">Your bag</h2>
+      <button class="icon-circle-btn" onclick="closeAllOverlays()" aria-label="Close bag">&times;</button>
+    </div>
+    <div class="drawer-body" id="cartItemsContainer"></div>
+    <div class="drawer-footer">
+      <div style="display:flex; justify-content:space-between; margin-bottom:6px; font-size:13px; color:var(--text-secondary);">
+        <span>Bundle savings</span>
+        <span id="cartDiscount" style="color:var(--accent-sale); font-weight:500;">-$0</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; margin-bottom:16px; font-size:15px; font-weight:600;">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">$0</span>
+      </div>
+      <button class="btn btn-dark" style="width:100%;" onclick="showToast('Proceeding to checkout...')">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Quick View Product Modal -->
+  <div class="quickview-modal" id="quickViewModal" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
+    <div class="qv-media">
+      <div class="qv-frame-wrap" id="qvFrameWrap" data-frame="Natural"></div>
+    </div>
+    <div class="qv-details">
+      <button class="qv-close" onclick="closeAllOverlays()" aria-label="Close quick view">&times;</button>
+      <div>
+        <div class="product-rating" style="margin-top:0; margin-bottom:6px;">
+          <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <span id="qvReviews">(237)</span>
+        </div>
+        <h2 class="qv-title" id="qvTitle">Golden harmony</h2>
+      </div>
+      <p class="qv-desc" id="qvDesc">
+        A gentle gathering of wildflowers in warm orange, yellow, and cream, celebrating the beauty of nature in bloom.
+      </p>
+
+      <div>
+        <span class="option-label">Select size</span>
+        <div class="pill-options" id="qvSizes">
+          <button class="pill-opt is-active" data-size='28×40"' data-delta="45">28&times;40"</button>
+          <button class="pill-opt" data-size='20×28"' data-delta="25">20&times;28"</button>
+          <button class="pill-opt" data-size='12×18"' data-delta="10">12&times;18"</button>
+          <button class="pill-opt" data-size='8×12"' data-delta="0">8&times;12"</button>
+        </div>
+      </div>
+
+      <div>
+        <span class="option-label">Add frame</span>
+        <div class="pill-options" id="qvFrames">
+          <button class="pill-opt" data-frame="Unframed" data-delta="0">Unframed</button>
+          <button class="pill-opt is-active" data-frame="Natural" data-delta="35">Natural</button>
+          <button class="pill-opt" data-frame="Black" data-delta="35">Black</button>
+          <button class="pill-opt" data-frame="White" data-delta="35">White</button>
+        </div>
+      </div>
+
+      <button class="btn btn-dark" id="qvAddBtn" style="width:100%; height:44px; margin-top:4px;">
+        Add to cart &middot; $125
+      </button>
+
+      <div style="display:flex; justify-content:space-between; font-size:11.5px; color:var(--text-muted); padding-top:4px;">
+        <span>&#10003; Free returns</span>
+        <span>&#10003; Secure checkout</span>
+        <span>&#10003; Fast delivery</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Bar Overlay -->
+  <div class="search-bar-overlay" id="searchOverlay">
+    <div class="search-bar-inner">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+      <input type="search" id="searchInput" placeholder="Search prints (e.g. Valley, Ramen, Lake, Olive)..." />
+      <button class="icon-circle-btn" onclick="closeAllOverlays()" aria-label="Close search">&times;</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ==================== INLINE JAVASCRIPT ==================== -->
+  <script>
+    /* =========================================================
+       ARTWORK SVG LIBRARY (100% self-contained, crisp at any DPR)
+       ========================================================= */
+    const ARTWORKS = {
+      valley: `
+        <svg viewBox="0 0 240 320" xmlns="http://www.w3.org/2000/svg">
+          <rect width="240" height="320" fill="#DDE6D5"/>
+          <rect width="240" height="115" fill="#C6DCD8"/>
+          <path d="M0 112 Q60 88 130 105 T240 96 L240 320 L0 320 Z" fill="#5F8467"/>
+          <path d="M0 154 Q80 120 158 150 T240 138 L240 320 L0 320 Z" fill="#355C48"/>
+          <path d="M0 218 Q70 180 155 212 T240 198 L240 320 L0 320 Z" fill="#1F3B36"/>
+          <path d="M108 320 C42 285 186 250 112 214 C56 186 155 158 134 114" fill="none" stroke="#E4D7B7" stroke-width="18" stroke-linecap="round"/>
+          <path d="M108 320 C42 285 186 250 112 214 C56 186 155 158 134 114" fill="none" stroke="#76A4A0" stroke-width="8" stroke-linecap="round" opacity="0.65"/>
+        </svg>`,
+      ramen: `
+        <svg viewBox="0 0 240 320" xmlns="http://www.w3.org/2000/svg">
+          <rect width="240" height="320" fill="#C85D2B"/>
+          <rect x="176" y="16" width="46" height="132" rx="4" fill="#9E3C1A" opacity="0.55"/>
+          <g fill="#F4DFC0" font-family="serif" font-size="18" text-anchor="middle">
+            <text x="199" y="46">&#26085;</text><text x="199" y="76">&#26412;</text><text x="199" y="106">&#21619;</text><text x="199" y="136">&#40629;</text>
+          </g>
+          <!-- Black cat -->
+          <path d="M52 96 L64 46 L94 74 Z" fill="#1A1817"/>
+          <path d="M150 96 L138 46 L108 74 Z" fill="#1A1817"/>
+          <ellipse cx="102" cy="116" rx="54" ry="48" fill="#1A1817"/>
+          <ellipse cx="102" cy="222" rx="58" ry="74" fill="#1A1817"/>
+          <!-- Eyes -->
+          <circle cx="82" cy="112" r="13" fill="#F0C75E"/><circle cx="82" cy="112" r="6" fill="#1A1817"/>
+          <circle cx="122" cy="112" r="13" fill="#F0C75E"/><circle cx="122" cy="112" r="6" fill="#1A1817"/>
+          <!-- Noodles -->
+          <g stroke="#F2D492" stroke-width="3.5" fill="none">
+            <path d="M104 142 Q112 186 128 228"/><path d="M112 142 Q122 186 138 228"/><path d="M120 142 Q132 186 146 228"/>
+          </g>
+          <!-- Chopsticks -->
+          <line x1="110" y1="142" x2="188" y2="122" stroke="#E7C286" stroke-width="3.5"/>
+          <line x1="112" y1="150" x2="190" y2="138" stroke="#E7C286" stroke-width="3.5"/>
+          <!-- Ramen bowl -->
+          <path d="M72 228 H196 C192 274 166 294 134 294 C102 294 76 274 72 228 Z" fill="#465D56"/>
+          <ellipse cx="134" cy="228" rx="62" ry="12" fill="#E6B86A"/>
+          <rect x="86" y="246" width="96" height="8" rx="4" fill="#E8C794" opacity="0.65"/>
+        </svg>`,
+      lake: `
+        <svg viewBox="0 0 240 320" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="lakeSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F2C8B6"/><stop offset="48%" stop-color="#F8E2D0"/><stop offset="100%" stop-color="#A8C6D0"/>
+            </linearGradient>
+          </defs>
+          <rect width="240" height="320" fill="url(#lakeSky)"/>
+          <circle cx="120" cy="116" r="34" fill="#FFF7EE"/>
+          <path d="M0 156 L58 112 L114 152 L176 106 L240 154 L240 164 L0 164 Z" fill="#638394"/>
+          <rect y="164" width="240" height="156" fill="#90B4C2"/>
+          <ellipse cx="120" cy="210" rx="52" ry="18" fill="#F7DEC9" opacity="0.5"/>
+          <!-- Wooden pier -->
+          <polygon points="94,320 146,320 132,202 108,202" fill="#9E775D"/>
+          <g stroke="#7A5741" stroke-width="2">
+            <line x1="106" y1="222" x2="134" y2="222"/><line x1="104" y1="244" x2="136" y2="244"/>
+            <line x1="100" y1="268" x2="140" y2="268"/><line x1="97" y1="294" x2="143" y2="294"/>
+          </g>
+          <!-- Sitting silhouette -->
+          <circle cx="120" cy="188" r="5" fill="#2A282B"/>
+          <path d="M114 202 Q120 192 126 202 Z" fill="#2A282B"/>
+        </svg>`,
+      goldenBloom: `
+        <svg viewBox="0 0 240 320" xmlns="http://www.w3.org/2000/svg">
+          <rect width="240" height="320" fill="#F8F1E3"/>
+          <g fill="#E39D28">
+            <path d="M46 286 C36 220 74 172 52 106 C42 74 66 44 82 54 C96 64 72 118 90 176 C106 226 70 278 46 286 Z"/>
+            <path d="M116 292 C98 228 138 164 114 96 C104 66 126 32 144 46 C160 60 134 118 152 182 C168 238 140 282 116 292 Z"/>
+            <path d="M180 282 C164 232 204 184 182 126 C172 98 194 74 208 88 C220 100 198 148 210 198 C220 242 198 278 180 282 Z"/>
+          </g>
+          <path d="M78 294 C72 252 102 224 94 188 C90 170 106 160 112 176 C120 200 102 256 78 294 Z" fill="#C97B23" opacity="0.8"/>
+        </svg>`,
+      floralMind: `
+        <svg viewBox="0 0 240 320" xmlns="http://www.w3.org/2000/svg">
+          <rect width="240" height="320" fill="#F1C5CC"/>
+          <!-- Jacket -->
+          <path d="M46 320 C54 258 84 242 120 242 C156 242 186 258 194 320 Z" fill="#3C6B82"/>
+          <path d="M98 242 L120 286 L142 242 Z" fill="#E6BE73"/>
+          <!-- Face & beard -->
+          <ellipse cx="120" cy="186" rx="34" ry="44" fill="#E8B896"/>
+          <path d="M88 188 C88 228 106 246 120 246 C134 246 152 228 152 188 Q120 206 88 188 Z" fill="#C96D33"/>
+          <!-- Floral crown explosion -->
+          <circle cx="94" cy="144" r="20" fill="#E9A836"/>
+          <circle cx="128" cy="128" r="24" fill="#E26D5A"/>
+          <circle cx="152" cy="152" r="18" fill="#F0C64C"/>
+          <circle cx="114" cy="160" r="18" fill="#6BA074"/>
+          <circle cx="144" cy="116" r="14" fill="#5D89C4"/>
+          <!-- Butterflies -->
+          <ellipse cx="96" cy="92" rx="10" ry="7" fill="#4C7CB8" transform="rotate(-20 96 92)"/>
+          <ellipse cx="110" cy="92" rx="10" ry="7" fill="#4C7CB8" transform="rotate(20 110 92)"/>
+        </svg>`,
+      oliveVase: `
+        <svg viewBox="0 0 240 320" xmlns="http://www.w3.org/2000/svg">
+          <rect width="240" height="320" fill="#F4F0E6"/>
+          <!-- Striped tabletop -->
+          <rect y="256" width="240" height="64" fill="#E6E1D3"/>
+          <g stroke="#446246" stroke-width="4">
+            <line x1="0" y1="268" x2="240" y2="268"/><line x1="0" y1="286" x2="240" y2="286"/><line x1="0" y1="304" x2="240" y2="304"/>
+          </g>
+          <!-- Branches -->
+          <g stroke="#39573C" stroke-width="3" fill="none">
+            <path d="M120 200 C114 140 84 96 58 64"/>
+            <path d="M120 200 C120 134 118 88 122 44"/>
+            <path d="M120 200 C136 142 162 104 186 68"/>
+          </g>
+          <!-- Olive leaves -->
+          <g fill="#4E6F4E">
+            <ellipse cx="78" cy="94" rx="16" ry="7" transform="rotate(-35 78 94)"/>
+            <ellipse cx="102" cy="126" rx="16" ry="7" transform="rotate(-40 102 126)"/>
+            <ellipse cx="122" cy="76" rx="16" ry="7" transform="rotate(25 122 76)"/>
+            <ellipse cx="164" cy="102" rx="16" ry="7" transform="rotate(35 164 102)"/>
+            <ellipse cx="144" cy="134" rx="16" ry="7" transform="rotate(30 144 134)"/>
+            <ellipse cx="64" cy="136" rx="14" ry="6" transform="rotate(-20 64 136)"/>
+          </g>
+          <!-- Olives -->
+          <circle cx="94" cy="106" r="5" fill="#222C21"/><circle cx="152" cy="118" r="5" fill="#222C21"/><circle cx="114" cy="92" r="4.5" fill="#222C21"/>
+          <!-- Striped ceramic vase -->
+          <path d="M84 196 H156 C168 232 158 274 120 278 C82 274 72 232 84 196 Z" fill="#F8F5EE" stroke="#39573C" stroke-width="2.5"/>
+          <g stroke="#39573C" stroke-width="4">
+            <line x1="98" y1="198" x2="94" y2="270"/><line x1="112" y1="198" x2="110" y2="276"/>
+            <line x1="128" y1="198" x2="130" y2="276"/><line x1="142" y1="198" x2="146" y2="270"/>
+          </g>
+        </svg>`,
+      autumnPath: `
+        <svg viewBox="0 0 240 320" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="autBg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#D78038"/><stop offset="55%" stop-color="#E7AE58"/><stop offset="100%" stop-color="#8A4322"/>
+            </linearGradient>
+          </defs>
+          <rect width="240" height="320" fill="url(#autBg)"/>
+          <g fill="#5B2A16">
+            <rect x="26" y="0" width="14" height="250"/><rect x="64" y="0" width="10" height="230"/>
+            <rect x="172" y="0" width="12" height="240"/><rect x="204" y="0" width="16" height="260"/>
+          </g>
+          <circle cx="44" cy="70" r="44" fill="#B54822" opacity="0.85"/>
+          <circle cx="196" cy="84" r="48" fill="#C45C26" opacity="0.85"/>
+          <path d="M96 320 C108 265 118 228 122 192 C126 228 142 265 162 320 Z" fill="#E3B46F"/>
+        </svg>`,
+      crimsonGiant: `
+        <svg viewBox="0 0 240 320" xmlns="http://www.w3.org/2000/svg">
+          <rect width="240" height="320" fill="#EFE4CE"/>
+          <rect y="236" width="240" height="84" fill="#DFC9A4"/>
+          <!-- Red elephant -->
+          <path d="M58 174 C58 122 98 98 144 104 C186 110 202 142 196 184 L196 244 H172 V198 H138 V244 H114 V202 H92 V244 H68 V192 C60 190 58 182 58 174 Z" fill="#C93E23"/>
+          <!-- Trunk -->
+          <path d="M62 162 C44 176 42 206 52 228 C58 238 70 234 66 222 C60 206 64 190 74 180 Z" fill="#C93E23"/>
+          <!-- Ear -->
+          <ellipse cx="94" cy="146" rx="22" ry="28" fill="#B2321A"/>
+          <circle cx="72" cy="144" r="3" fill="#2A1410"/>
+          <!-- Tiny silhouettes below -->
+          <circle cx="104" cy="242" r="3" fill="#42362B"/><rect x="102" y="246" width="4" height="10" fill="#42362B"/>
+          <circle cx="152" cy="244" r="3" fill="#42362B"/><rect x="150" y="248" width="4" height="9" fill="#42362B"/>
+        </svg>`,
+      goldenHarmony: `
+        <svg viewBox="0 0 240 320" xmlns="http://www.w3.org/2000/svg">
+          <rect width="240" height="320" fill="#F3ECE0"/>
+          <g stroke="#4E654B" stroke-width="2.5" fill="none">
+            <path d="M120 278 C114 218 96 164 78 112"/>
+            <path d="M120 278 C122 208 126 140 132 76"/>
+            <path d="M120 278 C136 218 158 168 178 122"/>
+            <path d="M120 278 C102 228 84 192 66 166"/>
+          </g>
+          <circle cx="132" cy="76" r="18" fill="#E8A534"/><circle cx="132" cy="76" r="6" fill="#633D18"/>
+          <circle cx="78" cy="112" r="16" fill="#D96B3D"/><circle cx="78" cy="112" r="5" fill="#4D2616"/>
+          <circle cx="178" cy="122" r="17" fill="#E38A38"/><circle cx="178" cy="122" r="5" fill="#593218"/>
+          <circle cx="108" cy="144" r="14" fill="#FAF6EE"/><circle cx="108" cy="144" r="4.5" fill="#D99430"/>
+          <circle cx="150" cy="164" r="15" fill="#D65D36"/><circle cx="150" cy="164" r="5" fill="#4D2616"/>
+        </svg>`
+    };
+
+    const OFFER_SCENES = {
+      intoTheGreen: `
+        <svg viewBox="0 0 400 325" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="325" fill="#EAE0CE"/>
+          <rect y="255" width="400" height="70" fill="#C49A6B"/>
+          <!-- Back large bear print -->
+          <rect x="132" y="72" width="118" height="162" fill="#2A402A" stroke="#C8B18E" stroke-width="6"/>
+          <ellipse cx="191" cy="166" rx="28" ry="42" fill="#4A321F"/>
+          <circle cx="191" cy="122" r="18" fill="#4A321F"/>
+          <!-- Left eagle print -->
+          <rect x="44" y="128" width="96" height="128" fill="#355235" stroke="#C8B18E" stroke-width="5"/>
+          <path d="M62 170 Q92 152 122 178 Q92 176 62 170 Z" fill="#1C241C"/>
+          <!-- Right moose print -->
+          <rect x="242" y="156" width="84" height="106" fill="#4C6842" stroke="#C8B18E" stroke-width="5"/>
+          <circle cx="284" cy="214" r="14" fill="#2B2118"/>
+        </svg>`,
+      whimsicalWild: `
+        <svg viewBox="0 0 400 325" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="325" fill="#DDD4C6"/>
+          <!-- Gallery wall shelves -->
+          <rect x="34" y="142" width="332" height="10" fill="#EAE3D8"/>
+          <rect x="34" y="258" width="332" height="10" fill="#EAE3D8"/>
+          <!-- Top row framed animal prints -->
+          <rect x="52" y="62" width="60" height="80" fill="#EFE8DA" stroke="#B69A76" stroke-width="4"/>
+          <circle cx="82" cy="106" r="16" fill="#252220"/>
+          <rect x="128" y="42" width="76" height="100" fill="#F2E9DA" stroke="#B69A76" stroke-width="4"/>
+          <rect x="150" y="66" width="32" height="58" rx="14" fill="#C96134"/>
+          <rect x="218" y="56" width="66" height="86" fill="#EFE8DA" stroke="#B69A76" stroke-width="4"/>
+          <ellipse cx="251" cy="104" rx="16" ry="24" fill="#D58632"/>
+          <!-- Bottom row -->
+          <rect x="70" y="170" width="70" height="88" fill="#F3EBDD" stroke="#B69A76" stroke-width="4"/>
+          <circle cx="105" cy="214" r="18" fill="#C85838"/>
+          <rect x="156" y="154" width="84" height="104" fill="#EFE8DA" stroke="#B69A76" stroke-width="4"/>
+          <ellipse cx="198" cy="210" rx="20" ry="30" fill="#593824"/>
+          <rect x="256" y="168" width="70" height="90" fill="#F3EBDD" stroke="#B69A76" stroke-width="4"/>
+          <ellipse cx="291" cy="216" rx="14" ry="26" fill="#2D2622"/>
+        </svg>`,
+      midnightBath: `
+        <svg viewBox="0 0 400 325" xmlns="http://www.w3.org/2000/svg">
+          <rect width="400" height="325" fill="#D4C7B5"/>
+          <!-- Sofa / cushions -->
+          <rect x="0" y="220" width="400" height="105" fill="#C2B49E"/>
+          <rect x="16" y="206" width="110" height="88" rx="14" fill="#DED3C2"/>
+          <!-- Large botanical cat bath print -->
+          <rect x="108" y="32" width="108" height="156" fill="#243B2E" stroke="#BDA684" stroke-width="6"/>
+          <rect x="198" y="102" width="122" height="152" fill="#2B4635" stroke="#BDA684" stroke-width="6"/>
+          <!-- Clawfoot tub + black cat -->
+          <path d="M218 198 H300 C296 226 280 236 259 236 C238 236 222 226 218 198 Z" fill="#8A9E78"/>
+          <circle cx="244" cy="186" r="11" fill="#181615"/>
+          <ellipse cx="268" cy="194" rx="18" ry="10" fill="#181615"/>
+        </svg>`
+    };
+
+    /* =========================================================
+       CATALOG DATA (Easy to bind to your e-commerce backend)
+       ========================================================= */
+    const BEST_SELLERS = [
+      { id: 'valley', title: 'Valley whispers', price: 45, oldPrice: null, reviews: 128, saved: false, art: 'valley', desc: 'A calm winding river cutting through layered emerald hills in vintage travel-poster tones.' },
+      { id: 'ramen', title: 'Midnight ramen', price: 45, oldPrice: null, reviews: 237, saved: true, art: 'ramen', desc: 'A playful nocturnal black cat enjoying a steaming bowl of ramen against warm terracotta.' },
+      { id: 'lake', title: 'Silent lake', price: 36, oldPrice: 45, reviews: 89, saved: false, art: 'lake', desc: 'Soft pastel dawn light over glassy mountain waters and a solitary wooden pier.' },
+      { id: 'goldenBloom', title: 'Golden bloom', price: 45, oldPrice: null, reviews: 105, saved: false, art: 'goldenBloom', desc: 'Organic sun-baked ochre waves inspired by Mediterranean warmth and modern abstraction.' },
+      { id: 'goldenHarmony', title: 'Golden harmony', price: 45, oldPrice: null, reviews: 237, saved: false, art: 'goldenHarmony', desc: 'A gentle gathering of wildflowers in warm orange, yellow, and cream, celebrating the beauty of nature in bloom.' }
+    ];
+
+    const LATEST_ARRIVALS = [
+      { id: 'floralMind', title: 'Floral mind', price: 45, oldPrice: null, reviews: 6, saved: false, art: 'floralMind', desc: 'An expressive botanical portrait bursting with spring petals, butterflies, and blush tones.' },
+      { id: 'oliveVase', title: 'Olive vase', price: 45, oldPrice: null, reviews: 11, saved: false, art: 'oliveVase', desc: 'Crisp olive branches arranged in a graphic striped ceramic vessel.' },
+      { id: 'autumnPath', title: 'Autumn path', price: 45, oldPrice: null, reviews: 15, saved: false, art: 'autumnPath', desc: 'Golden hour sunlight filtering through tall amber and rust-toned autumn woods.' },
+      { id: 'crimsonGiant', title: 'Crimson giant', price: 45, oldPrice: null, reviews: 24, saved: false, art: 'crimsonGiant', desc: 'A bold, minimalist vermilion elephant set against warm sand and linen hues.' },
+      { id: 'valley2', title: 'Golden harmony', price: 45, oldPrice: null, reviews: 237, saved: false, art: 'goldenHarmony', desc: 'A gentle gathering of wildflowers in warm orange, yellow, and cream, celebrating the beauty of nature in bloom.' }
+    ];
+
+    const OFFERS = [
+      { id: 'offer-green', title: 'Into the green', discount: '25% Off', scene: 'intoTheGreen', saved: false },
+      { id: 'offer-wild', title: 'Whimsical wild garden', discount: '30% Off', scene: 'whimsicalWild', saved: false },
+      { id: 'offer-bath', title: 'Midnight bath', discount: '15% Off', scene: 'midnightBath', saved: false }
+    ];
+
+    const REVIEWS = [
+      {
+        title: 'Fast shipping and beautiful art',
+        body: 'I was surprised how quickly it arrived (3 days to Canada!). The quality is excellent — sharp details and rich colors. I’ll be ordering more soon.',
+        author: 'Maya Chen',
+        date: 'July 15, 2026',
+        art: 'ramen'
+      },
+      {
+        title: 'Perfect gift idea!',
+        body: 'I ordered a framed poster for my sister’s birthday, and she was absolutely thrilled when she opened it! The print looks so professional, with vibrant colors and high resolution.',
+        author: 'Lucas Green',
+        date: 'March 8, 2026',
+        art: 'crimsonGiant'
+      },
+      {
+        title: 'Amazing customer service',
+        body: 'I had some questions before placing my order, and the Artplic team responded quickly and helpfully. The poster I received went beyond my expectations — thick paper and beautifully printed.',
+        author: 'Sofia Martinez',
+        date: 'April 22, 2026',
+        art: 'goldenHarmony'
+      },
+      {
+        title: 'Better than expected',
+        body: 'This poster instantly upgraded my bedroom decor. Arrived well-packaged with no damage, and the print quality is top-notch. Will definitely buy again.',
+        author: 'Thomas Lee',
+        date: 'January 16, 2026',
+        art: 'valley'
+      }
+    ];
+
+    /* =========================================================
+       STATE (Cart & Quick View)
+       ========================================================= */
+    const state = {
+      cart: [
+        { id: 'goldenHarmony', title: 'Golden harmony', size: '20×28"', frame: 'Natural', price: 105, qty: 1, art: 'goldenHarmony' },
+        { id: 'ramen', title: 'Midnight ramen', size: '12×18"', frame: 'Natural', price: 90, qty: 1, art: 'ramen' }
+      ],
+      activeProduct: null,
+      qvSize: '28×40"',
+      qvSizeDelta: 45,
+      qvFrame: 'Natural',
+      qvFrameDelta: 35
+    };
+
+    const ALL_PRODUCTS = [...BEST_SELLERS, ...LATEST_ARRIVALS];
+
+    /* =========================================================
+       RENDER FUNCTIONS
+       ========================================================= */
+    function bookmarkIconSVG() {
+      return `
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 4h12a1 1 0 0 1 1 1v16l-7-4.5L5 21V5a1 1 0 0 1 1-1z"></path>
+        </svg>`;
+    }
+
+    function renderProductTrack(containerId, items) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = items.map(p => `
+        <article class="product-card" onclick="openQuickView('${p.id}')">
+          <div class="product-stage">
+            <div class="art-frame">${ARTWORKS[p.art]}</div>
+          </div>
+          <div class="product-meta">
+            <div class="product-top-row">
+              <h3 class="product-name">${p.title}</h3>
+              <button
+                class="bookmark-btn ${p.saved ? 'is-saved' : ''}"
+                aria-label="Save ${p.title}"
+                onclick="event.stopPropagation(); toggleSave(this, '${p.title}')"
+              >${bookmarkIconSVG()}</button>
+            </div>
+            <div class="product-price">
+              ${p.oldPrice
+                ? `<span class="price-sale">From $${p.price}</span> <span class="price-old">$${p.oldPrice}</span>`
+                : `<span>From $${p.price}</span>`}
+            </div>
+            <div class="product-rating">
+              <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span>(${p.reviews})</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderOffers() {
+      const el = document.getElementById('offerGrid');
+      el.innerHTML = OFFERS.map(o => `
+        <article class="offer-card" onclick="showToast('Exploring ${o.title} (${o.discount})')">
+          <div class="offer-media">${OFFER_SCENES[o.scene]}</div>
+          <div class="offer-meta">
+            <div class="product-top-row">
+              <h3 class="product-name">${o.title}</h3>
+              <button
+                class="bookmark-btn ${o.saved ? 'is-saved' : ''}"
+                aria-label="Save ${o.title}"
+                onclick="event.stopPropagation(); toggleSave(this, '${o.title}')"
+              >${bookmarkIconSVG()}</button>
+            </div>
+            <div class="offer-discount">${o.discount}</div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderReviews() {
+      const el = document.getElementById('reviewsTrack');
+      el.innerHTML = REVIEWS.map(r => `
+        <article class="review-card">
+          <div>
+            <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <h3 class="review-heading">${r.title}</h3>
+            <p class="review-text">${r.body}</p>
+          </div>
+          <div class="review-footer">
+            <div>
+              <div class="review-author">${r.author}</div>
+              <div class="review-date">${r.date}</div>
+            </div>
+            <div class="review-thumb">${ARTWORKS[r.art]}</div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cartItemsContainer');
+      const countEl = document.getElementById('cartCount');
+      const subtotalEl = document.getElementById('cartSubtotal');
+      const discountEl = document.getElementById('cartDiscount');
+
+      const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      countEl.textContent = totalItems;
+      countEl.style.display = totalItems > 0 ? 'flex' : 'none';
+
+      if (state.cart.length === 0) {
+        container.innerHTML = '<p style="color:var(--text-secondary); text-align:center; padding:48px 0;">Your bag is currently empty.</p>';
+        subtotalEl.textContent = '$0';
+        discountEl.textContent = '-$0';
+        return;
+      }
+
+      const rawSubtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const discountRate = totalItems >= 3 ? 0.20 : totalItems >= 2 ? 0.15 : 0;
+      const discountAmt = Math.round(rawSubtotal * discountRate);
+      const finalSubtotal = rawSubtotal - discountAmt;
+
+      discountEl.textContent = discountAmt > 0 ? `-$${discountAmt} (${Math.round(discountRate * 100)}% off)` : '-$0';
+      subtotalEl.textContent = `$${finalSubtotal}`;
+
+      container.innerHTML = state.cart.map((item, idx) => `
+        <div class="cart-item">
+          <div class="cart-item-thumb">${ARTWORKS[item.art]}</div>
+          <div class="cart-item-info">
+            <div>
+              <div style="display:flex; justify-content:space-between; gap:8px;">
+                <strong style="font-size:13.5px;">${item.title}</strong>
+                <span style="font-size:13.5px; font-weight:500;">$${item.price * item.qty}</span>
+              </div>
+              <div style="font-size:12px; color:var(--text-secondary);">${item.size} &middot; ${item.frame}</div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+              <div class="cart-qty">
+                <button onclick="updateCartQty(${idx}, -1)" aria-label="Decrease quantity">&minus;</button>
+                <span>${item.qty}</span>
+                <button onclick="updateCartQty(${idx}, 1)" aria-label="Increase quantity">+</button>
+              </div>
+              <button style="font-size:11.5px; color:var(--text-muted); text-decoration:underline;" onclick="removeCartItem(${idx})">Remove</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* =========================================================
+       INTERACTIONS
+       ========================================================= */
+    function toggleSave(btn, title) {
+      const isSaved = btn.classList.toggle('is-saved');
+      showToast(isSaved ? `Saved "${title}" to your wishlist` : `Removed "${title}" from wishlist`);
+    }
+
+    function updateCartQty(idx, delta) {
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+      renderCart();
+    }
+
+    function removeCartItem(idx) {
+      state.cart.splice(idx, 1);
+      renderCart();
+    }
+
+    // Quick View Modal
+    function openQuickView(productId) {
+      const product = ALL_PRODUCTS.find(p => p.id === productId) || BEST_SELLERS[0];
+      state.activeProduct = product;
+      document.getElementById('qvTitle').textContent = product.title;
+      document.getElementById('qvDesc').textContent = product.desc;
+      document.getElementById('qvReviews').textContent = `(${product.reviews})`;
+      document.getElementById('qvFrameWrap').innerHTML = ARTWORKS[product.art];
+      document.getElementById('qvFrameWrap').setAttribute('data-frame', state.qvFrame);
+      updateQuickViewPrice();
+
+      closeAllOverlays();
+      document.getElementById('backdrop').classList.add('is-open');
+      document.getElementById('quickViewModal').classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function updateQuickViewPrice() {
+      if (!state.activeProduct) return;
+      const total = state.activeProduct.price + state.qvSizeDelta + state.qvFrameDelta;
+      document.getElementById('qvAddBtn').textContent = `Add to cart · $${total}`;
+    }
+
+    document.getElementById('qvSizes').addEventListener('click', (e) => {
+      const btn = e.target.closest('.pill-opt');
+      if (!btn) return;
+      document.querySelectorAll('#qvSizes .pill-opt').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      state.qvSize = btn.dataset.size;
+      state.qvSizeDelta = Number(btn.dataset.delta);
+      updateQuickViewPrice();
+    });
+
+    document.getElementById('qvFrames').addEventListener('click', (e) => {
+      const btn = e.target.closest('.pill-opt');
+      if (!btn) return;
+      document.querySelectorAll('#qvFrames .pill-opt').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      state.qvFrame = btn.dataset.frame;
+      state.qvFrameDelta = Number(btn.dataset.delta);
+      document.getElementById('qvFrameWrap').setAttribute('data-frame', state.qvFrame);
+      updateQuickViewPrice();
+    });
+
+    document.getElementById('qvAddBtn').addEventListener('click', () => {
+      if (!state.activeProduct) return;
+      const unitPrice = state.activeProduct.price + state.qvSizeDelta + state.qvFrameDelta;
+      const existing = state.cart.find(
+        i => i.id === state.activeProduct.id && i.size === state.qvSize && i.frame === state.qvFrame
+      );
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({
+          id: state.activeProduct.id,
+          title: state.activeProduct.title,
+          size: state.qvSize,
+          frame: state.qvFrame,
+          price: unitPrice,
+          qty: 1,
+          art: state.activeProduct.art
+        });
+      }
+      renderCart();
+      openCart();
+      showToast(`Added "${state.activeProduct.title}" to your bag`);
+    });
+
+    // Drawers & Overlays
+    function closeAllOverlays() {
+      document.getElementById('backdrop').classList.remove('is-open');
+      document.getElementById('mobileMenuDrawer').classList.remove('is-open');
+      document.getElementById('cartDrawer').classList.remove('is-open');
+      document.getElementById('quickViewModal').classList.remove('is-open');
+      document.getElementById('searchOverlay').classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+
+    function openCart() {
+      closeAllOverlays();
+      document.getElementById('backdrop').classList.add('is-open');
+      document.getElementById('cartDrawer').classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function openSearch() {
+      closeAllOverlays();
+      document.getElementById('backdrop').classList.add('is-open');
+      document.getElementById('searchOverlay').classList.add('is-open');
+      setTimeout(() => document.getElementById('searchInput').focus(), 120);
+    }
+
+    document.getElementById('openMobileMenu').addEventListener('click', () => {
+      closeAllOverlays();
+      document.getElementById('backdrop').classList.add('is-open');
+      document.getElementById('mobileMenuDrawer').classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    });
+
+    document.getElementById('openCartBtn').addEventListener('click', openCart);
+    document.getElementById('openSearchBtn').addEventListener('click', openSearch);
+    document.getElementById('openWishlistBtn').addEventListener('click', () => {
+      const savedCount = document.querySelectorAll('.bookmark-btn.is-saved').length;
+      showToast(`You have ${savedCount} saved print${savedCount === 1 ? '' : 's'}`);
+    });
+    document.getElementById('backdrop').addEventListener('click', closeAllOverlays);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAllOverlays();
+    });
+
+    // Carousel Arrow Buttons
+    document.querySelectorAll('[data-scroll-target]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const track = document.getElementById(btn.dataset.scrollTarget);
+        const dir = Number(btn.dataset.scrollDir);
+        const cardWidth = track.firstElementChild ? track.firstElementChild.offsetWidth + 20 : 300;
+        track.scrollBy({ left: dir * cardWidth, behavior: 'smooth' });
+      });
+    });
+
+    // Newsletter Form
+    document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('newsletterEmail');
+      if (!input.value.trim()) return;
+      document.getElementById('newsletterMsg').classList.add('is-visible');
+      input.value = '';
+      showToast('Subscribed to Wall Lovers!');
+    });
+
+    // Search Filter Quick Feedback
+    document.getElementById('searchInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const q = e.target.value.trim().toLowerCase();
+        if (!q) return;
+        const match = ALL_PRODUCTS.find(p => p.title.toLowerCase().includes(q));
+        if (match) {
+          openQuickView(match.id);
+        } else {
+          closeAllOverlays();
+          showToast(`No prints matched "${q}"`);
+        }
+      }
+    });
+
+    // Sticky Header Border on Scroll
+    window.addEventListener('scroll', () => {
+      document.getElementById('siteHeader').classList.toggle('is-scrolled', window.scrollY > 10);
+    }, { passive: true });
+
+    // Toast Helper
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('is-show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('is-show'), 2600);
+    }
+
+    // Initialize Page
+    renderProductTrack('bestSellersTrack', BEST_SELLERS);
+    renderProductTrack('latestArrivalsTrack', LATEST_ARRIVALS);
+    renderOffers();
+    renderReviews();
+    renderCart();
+  </script>
+</body>
+</html>
