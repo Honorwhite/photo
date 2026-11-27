@@ -12,10 +12,6 @@
     rel="stylesheet" />
 
   <style>
-    /* =========================================================
-       ARTPLIC E-TİCARET TEMASI — TASARIM DEĞİŞKENLERİ
-       Tüm temayı buradaki renk ve font değişkenlerinden yönetebilirsiniz.
-       ========================================================= */
     :root {
       --bg-page: #FFFFFF;
       --bg-surface: #F8F6F3;
@@ -2368,6 +2364,7 @@
         min-height: 320px;
         padding: 20px 14px;
       }
+
       .diy-poster-frame {
         padding: 14px;
         border-width: 9px;
@@ -2667,18 +2664,684 @@
         padding: 12px;
       }
     }
+
+    /* ==================== SEPET KUPON KODU ==================== */
+    .cart-coupon-wrap {
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .cart-coupon-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .cart-coupon-input {
+      flex: 1;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background: #FFFFFF;
+      font-size: 12.5px;
+      outline: none;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .cart-coupon-input::placeholder {
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--text-muted);
+    }
+
+    .cart-coupon-input:focus {
+      border-color: var(--bg-dark);
+    }
+
+    .cart-coupon-feedback {
+      margin-top: 8px;
+      font-size: 12px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+    }
+
+    .cart-coupon-feedback.is-visible {
+      display: flex;
+    }
+
+    .cart-coupon-feedback.is-error {
+      color: var(--accent-sale);
+      border-color: rgba(200, 85, 61, 0.3);
+      background: #FDF5F3;
+    }
+
+    .cart-coupon-feedback.is-success {
+      color: #2D5A3D;
+      border-color: rgba(45, 90, 61, 0.25);
+      background: #F3F8F4;
+    }
+
+    .rickroll-link {
+      color: var(--text-primary);
+      text-decoration: underline;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* ==================== MOBİL SABİT SEPETE GİT ÇUBUĞU ==================== */
+    .mobile-cart-bar {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .mobile-cart-bar {
+        position: fixed;
+        left: 14px;
+        right: 14px;
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+        z-index: 150;
+        background: var(--bg-dark);
+        color: #FFFFFF;
+        border-radius: var(--radius-pill);
+        padding: 12px 18px;
+        box-shadow: 0 14px 32px rgba(24, 20, 18, 0.34);
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        cursor: pointer;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        transition: transform var(--transition-fast), opacity var(--transition-fast);
+      }
+
+      .mobile-cart-bar.is-visible {
+        display: flex;
+      }
+
+      .mobile-cart-bar:active {
+        transform: scale(0.985);
+      }
+
+      .mobile-cart-bar-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .mobile-cart-count-pill {
+        background: var(--accent-badge-bg);
+        color: var(--accent-badge-text);
+        font-size: 11px;
+        font-weight: 600;
+        padding: 4px 9px;
+        border-radius: var(--radius-pill);
+        line-height: 1.2;
+        white-space: nowrap;
+      }
+
+      .mobile-cart-price-stack {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        line-height: 1.15;
+        gap: 2px;
+      }
+
+      .mobile-cart-old-row {
+        display: none;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+      }
+
+      .mobile-cart-old-row.is-visible {
+        display: flex;
+      }
+
+      .mobile-cart-old-price {
+        text-decoration: line-through;
+        color: var(--text-on-dark-muted);
+        opacity: 0.8;
+      }
+
+      .mobile-cart-save-badge {
+        background: rgba(200, 85, 61, 0.28);
+        color: #FFB4A2;
+        font-size: 10px;
+        font-weight: 600;
+        padding: 1px 6px;
+        border-radius: var(--radius-pill);
+        white-space: nowrap;
+      }
+
+      .mobile-cart-total {
+        font-size: 14.5px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        color: #FFFFFF;
+      }
+
+      .mobile-cart-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        font-weight: 500;
+        background: #FFFFFF;
+        color: var(--text-primary);
+        padding: 7px 14px;
+        border-radius: var(--radius-pill);
+        white-space: nowrap;
+      }
+
+      body.has-mobile-cart-bar .site-footer {
+        padding-bottom: 92px;
+      }
+
+      body.has-mobile-cart-bar .toast {
+        bottom: 82px;
+      }
+    }
+
+    /* ==================== HAFTANIN FIRSATI SET MODALI ==================== */
+    .offer-media {
+      position: relative;
+    }
+
+    .offer-set-pill {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--text-primary);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-light);
+      z-index: 2;
+    }
+
+    .offer-set-modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -48%) scale(0.96);
+      width: min(920px, 95vw);
+      max-height: 92vh;
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      z-index: 225;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;
+      box-shadow: 0 32px 80px rgba(24, 20, 18, 0.32);
+      transition: opacity var(--transition-smooth), transform var(--transition-smooth), visibility var(--transition-smooth);
+    }
+
+    .offer-set-modal.is-open {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .offer-set-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: clamp(18px, 2.6vw, 28px);
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .offer-set-items-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .offer-set-item-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .offer-set-item-stage {
+      aspect-ratio: 3 / 3.8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8%;
+      background: #FFFFFF;
+      border-radius: var(--radius-sm);
+    }
+
+    .offer-set-item-frame {
+      width: 100%;
+      height: 100%;
+      background: #FFFFFF;
+      padding: 4px;
+      border: 4px solid #D5C3AA;
+      box-shadow: 0 8px 18px -6px rgba(36, 31, 28, 0.18);
+      transition: border-color var(--transition-fast), border-width var(--transition-fast);
+    }
+
+    .offer-set-item-frame[data-frame="Çerçevesiz"] {
+      border-width: 0;
+      padding: 0;
+    }
+
+    .offer-set-item-frame[data-frame="Doğal Ahşap"] {
+      border-color: #D5C3AA;
+    }
+
+    .offer-set-item-frame[data-frame="Siyah"] {
+      border-color: #24201E;
+    }
+
+    .offer-set-item-frame[data-frame="Beyaz"] {
+      border-color: #EFECE6;
+    }
+
+    .offer-set-summary-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .offer-summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--text-secondary);
+      gap: 12px;
+    }
+
+    .offer-summary-row--total {
+      padding-top: 10px;
+      margin-top: 4px;
+      border-top: 1px solid var(--border-light);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .offer-set-note {
+      font-size: 12px;
+      color: var(--text-secondary);
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 768px) {
+      .offer-set-items-grid {
+        grid-template-columns: repeat(3, minmax(175px, 1fr));
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        padding-bottom: 4px;
+      }
+
+      .offer-set-items-grid::-webkit-scrollbar {
+        display: none;
+      }
+
+      .offer-set-item-card {
+        scroll-snap-align: start;
+      }
+    }
+
+    /* ==================== KENDİN YAP STICKER SET STÜDYOSU ==================== */
+    .sticker-diy-stage {
+      background-color: #EDEAE4;
+      background-image:
+        linear-gradient(rgba(36, 31, 28, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(36, 31, 28, 0.045) 1px, transparent 1px);
+      background-size: 20px 20px;
+      border-radius: var(--radius-md);
+      padding: clamp(16px, 2.6vw, 28px);
+      min-height: 410px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sticker-sheet-board {
+      width: 100%;
+      max-width: 560px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(36, 31, 28, 0.09);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      box-shadow: 0 14px 32px -12px rgba(36, 31, 28, 0.16);
+    }
+
+    .diy-sticker-tile {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      padding: 5px;
+      background: #FFFFFF;
+      box-shadow:
+        0 6px 14px -4px rgba(36, 31, 28, 0.22),
+        0 2px 4px rgba(36, 31, 28, 0.08);
+      transition: transform var(--transition-fast), border-radius var(--transition-smooth), background-color var(--transition-fast);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .diy-sticker-tile:hover {
+      transform: translateY(-2px) scale(1.04);
+      z-index: 2;
+    }
+
+    .sticker-sheet-board[data-shape="diecut"] .diy-sticker-tile {
+      border-radius: 10px;
+      background: transparent;
+      box-shadow: none;
+      padding: 4px;
+    }
+
+    .sticker-sheet-board[data-shape="diecut"] .diy-sticker-inner.has-photo {
+      background: transparent;
+      overflow: visible;
+    }
+
+    .sticker-sheet-board[data-shape="diecut"] .diy-sticker-inner.has-photo img {
+      object-fit: contain;
+      filter:
+        drop-shadow(1px 0 0 #FFFFFF)
+        drop-shadow(-1px 0 0 #FFFFFF)
+        drop-shadow(0 1px 0 #FFFFFF)
+        drop-shadow(0 -1px 0 #FFFFFF)
+        drop-shadow(0 3px 5px rgba(36, 31, 28, 0.22));
+    }
+
+    .sticker-sheet-board[data-shape="diecut"][data-finish="clear"] .diy-sticker-inner.has-photo img {
+      filter:
+        drop-shadow(1px 0 0 rgba(255, 255, 255, 0.45))
+        drop-shadow(-1px 0 0 rgba(255, 255, 255, 0.45))
+        drop-shadow(0 1px 0 rgba(255, 255, 255, 0.45))
+        drop-shadow(0 -1px 0 rgba(255, 255, 255, 0.45))
+        drop-shadow(0 3px 5px rgba(36, 31, 28, 0.18));
+    }
+
+    .sticker-sheet-board[data-shape="diecut"][data-finish="holo"] .diy-sticker-inner.has-photo img {
+      filter:
+        drop-shadow(1px 0 0 #F9D8EC)
+        drop-shadow(-1px 0 0 #D2F0FF)
+        drop-shadow(0 1px 0 #FFF0BD)
+        drop-shadow(0 -1px 0 #E0D4FF)
+        drop-shadow(0 3px 6px rgba(36, 31, 28, 0.24));
+    }
+
+    .sticker-sheet-board[data-shape="diecut"][data-finish="clear"] .diy-sticker-tile {
+      background: transparent;
+      border: none;
+    }
+
+    .sticker-sheet-board[data-shape="diecut"] .diy-sticker-inner:not(.has-photo) {
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .sticker-sheet-board[data-shape="circle"] .diy-sticker-tile {
+      border-radius: 50%;
+    }
+
+    .sticker-sheet-board[data-shape="square"] .diy-sticker-tile {
+      border-radius: 4px;
+    }
+
+    .sticker-sheet-board[data-shape="rounded"] .diy-sticker-tile {
+      border-radius: 14px;
+    }
+
+    .sticker-sheet-board[data-shape="oval"] .diy-sticker-tile {
+      aspect-ratio: 4 / 3;
+      border-radius: 50%;
+    }
+
+    .sticker-sheet-board[data-finish="clear"] .diy-sticker-tile {
+      background: rgba(255, 255, 255, 0.45);
+      border: 1px dashed rgba(36, 31, 28, 0.22);
+    }
+
+    .diy-sticker-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      overflow: hidden;
+      background: #F4F1EC;
+      border: 1.5px dashed #CFC8BE;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 500;
+      position: relative;
+    }
+
+    .diy-sticker-inner.has-photo {
+      border: none;
+    }
+
+    .diy-sticker-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .diy-sticker-sheen {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .sticker-sheet-board[data-finish="gloss"] .diy-sticker-sheen {
+      opacity: 1;
+      background: linear-gradient(130deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.08) 42%, transparent 52%);
+    }
+
+    .sticker-sheet-board[data-finish="holo"] .diy-sticker-sheen {
+      opacity: 0.72;
+      background: linear-gradient(125deg,
+          rgba(255, 168, 214, 0.38) 0%,
+          rgba(162, 232, 255, 0.38) 35%,
+          rgba(255, 241, 168, 0.38) 68%,
+          rgba(196, 178, 255, 0.38) 100%);
+      mix-blend-mode: overlay;
+    }
+
+    .diy-sticker-del {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(36, 31, 28, 0.86);
+      color: #FFFFFF;
+      font-size: 12px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity var(--transition-fast);
+      z-index: 3;
+    }
+
+    .diy-sticker-tile:hover .diy-sticker-del {
+      opacity: 1;
+    }
+
+    .sticker-cutline-badge {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border-light);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .diecut-info-bar {
+      width: 100%;
+      max-width: 560px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .diecut-info-bar.is-visible {
+      display: flex;
+    }
+
+    .diecut-info-text {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    @media (max-width: 768px) {
+      .diecut-info-bar {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: left;
+      }
+
+      .diecut-info-bar .btn {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .sticker-diy-stage {
+        min-height: 290px;
+        padding: 14px 10px;
+      }
+
+      .sticker-sheet-board {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        padding: 10px;
+      }
+
+      .diy-sticker-del {
+        opacity: 1;
+      }
+    }
+
+    /* ==================== SABİT SEPETE EKLE ALT ÇUBUKLARI (PC & MOBİL) ==================== */
+    .qv-details {
+      padding-bottom: 0;
+    }
+
+    .qv-sticky-footer {
+      position: sticky;
+      bottom: 0;
+      margin-top: auto;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border-light);
+      padding: 14px 0 22px;
+      z-index: 6;
+      box-shadow: 0 -8px 20px -10px rgba(36, 31, 28, 0.12);
+    }
+
+    .modal-sticky-footer {
+      flex-shrink: 0;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border-light);
+      padding: 14px clamp(16px, 2.6vw, 28px);
+      padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -10px 24px -12px rgba(36, 31, 28, 0.14);
+      z-index: 8;
+    }
+
+    .diy-footer-cta {
+      display: none;
+      width: 100%;
+      height: 46px;
+      font-size: 14px;
+    }
+
+    .diy-footer-cta.is-active {
+      display: inline-flex;
+    }
+
+    @media (max-width: 768px) {
+      .quickview-modal {
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+      }
+
+      .qv-details {
+        overflow: visible;
+        padding: 18px 18px 0;
+      }
+
+      .qv-sticky-footer {
+        position: sticky;
+        bottom: 0;
+        margin: 12px -18px 0;
+        padding: 12px 18px calc(14px + env(safe-area-inset-bottom, 0px));
+      }
+    }
   </style>
 </head>
 
 <body>
 
-  <!-- ==================== ÜST DUYURU ÇUBUĞU ==================== -->
-  <div class="announcement-bar" role="banner">
-    2 Alana %15 İndirim <span>|</span> 3 Alana %20 İndirim
-  </div>
-
   <!-- ==================== SABİT HEADER ==================== -->
+  <!-- ==================== SABİT HEADER & ÜST DUYURU ÇUBUĞU ==================== -->
   <header class="site-header" id="siteHeader">
+    <div class="announcement-bar" role="banner">
+      2 Alana %15 İndirim <span>|</span> 3 Alana %20 İndirim
+    </div>
     <div class="container header-inner">
       <div>
         <button class="mobile-menu-btn" id="openMobileMenu" aria-label="Menüyü aç">
@@ -2850,7 +3513,8 @@
             <div class="hero-actions">
               <a href="#best-sellers" class="btn btn-light">Posterleri keşfet</a>
               <button type="button" class="btn btn-hero-diy" onclick="openDiyModal('poster')">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z" />
                 </svg>
                 <span>Kendin tasarla</span>
@@ -2914,18 +3578,29 @@
           <div>
             <h2 class="section-title">Sizin gibi sanatseverlerden</h2>
             <p class="section-subtitle" style="margin-top: 4px;">
-              &#9733;&#9733;&#9733;&#9733;&#9733; <strong>4.9 / 5</strong> &middot; 1.420 doğrulanmış fotoğraflı müşteri yorumu
+              &#9733;&#9733;&#9733;&#9733;&#9733; <strong>4.9 / 5</strong> &middot; 1.420 doğrulanmış fotoğraflı müşteri
+              yorumu
             </p>
           </div>
-          <a href="#reviews" class="mobile-view-all" onclick="showToast('1.420 doğrulanmış müşteri yorumu gösteriliyor')">Tümünü gör</a>
+          <a href="#reviews" class="mobile-view-all"
+            onclick="showToast('1.420 doğrulanmış müşteri yorumu gösteriliyor')">Tümünü gör</a>
           <div class="section-controls">
-            <button class="icon-circle-btn" data-scroll-target="reviewsTrack" data-scroll-dir="-1" aria-label="Önceki yorumlar">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6" /></svg>
+            <button class="icon-circle-btn" data-scroll-target="reviewsTrack" data-scroll-dir="-1"
+              aria-label="Önceki yorumlar">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 18l-6-6 6-6" />
+              </svg>
             </button>
-            <button class="icon-circle-btn" data-scroll-target="reviewsTrack" data-scroll-dir="1" aria-label="Sonraki yorumlar">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6" /></svg>
+            <button class="icon-circle-btn" data-scroll-target="reviewsTrack" data-scroll-dir="1"
+              aria-label="Sonraki yorumlar">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18l6-6-6-6" />
+              </svg>
             </button>
-            <button class="btn btn-outline btn-sm" onclick="showToast('1.420 doğrulanmış müşteri yorumu gösteriliyor')">Tüm yorumları oku</button>
+            <button class="btn btn-outline btn-sm"
+              onclick="showToast('1.420 doğrulanmış müşteri yorumu gösteriliyor')">Tüm yorumları oku</button>
           </div>
         </div>
 
@@ -2941,7 +3616,8 @@
           <a href="#best-sellers" class="mobile-view-all" onclick="showToast('Tüm çok satanlar listeleniyor')">Tümünü
             gör</a>
           <div class="section-controls">
-            <button type="button" class="btn btn-outline btn-sm" onclick="openDiyModal('poster')">+ Kendi posterini tasarla</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openDiyModal('poster')">+ Kendi posterini
+              tasarla</button>
             <button class="icon-circle-btn" data-scroll-target="bestSellersTrack" data-scroll-dir="-1"
               aria-label="Sola kaydır">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -3002,7 +3678,8 @@
         <div class="section-header-row">
           <div>
             <h2 class="section-title">Fotoğraf albümleri</h2>
-            <p class="section-subtitle" style="margin-top:4px;">El yapımı keten kapaklı fotoğraf albümleri — beğendiğiniz kapağa tıklayıp görsel sayısını seçin ve fotoğraflarınızı hemen yükleyin.</p>
+            <p class="section-subtitle" style="margin-top:4px;">El yapımı keten kapaklı fotoğraf albümleri —
+              beğendiğiniz kapağa tıklayıp görsel sayısını seçin ve fotoğraflarınızı hemen yükleyin.</p>
           </div>
           <button type="button" class="btn btn-dark btn-sm" onclick="openDiyModal('album')">Albümünü tasarla</button>
         </div>
@@ -3018,9 +3695,12 @@
         <div class="section-header-row">
           <div>
             <h2 class="section-title">Stickerlar</h2>
-            <p class="section-subtitle" style="margin-top:4px;">Mat vinil, suya dayanıklı ve iz bırakmayan özel kesim illüstrasyon sticker paketleri.</p>
+            <p class="section-subtitle" style="margin-top:4px;">Mat vinil, suya dayanıklı ve iz bırakmayan özel kesim
+              illüstrasyon sticker paketleri.</p>
           </div>
-          <a href="#stickers" class="mobile-view-all" onclick="filterStickers('Tümü')">Tümünü gör</a>
+          <div class="section-controls" style="display:flex;">
+            <button type="button" class="btn btn-dark btn-sm" onclick="openDiyModal('sticker')">+ Kendi stickerını oluştur</button>
+          </div>
         </div>
 
         <div class="sticker-tabs" id="stickerTabs" role="tablist" aria-label="Sticker kategorileri">
@@ -3297,10 +3977,22 @@
     </div>
     <div class="drawer-body" id="cartItemsContainer"></div>
     <div class="drawer-footer">
+      <div class="cart-coupon-wrap">
+        <form class="cart-coupon-form" id="cartCouponForm">
+          <input type="text" class="cart-coupon-input" id="cartCouponInput" placeholder="Kupon kodu (örn. RICKROLL)" aria-label="Kupon kodu" />
+          <button type="submit" class="btn btn-outline btn-sm" style="height:38px; padding:0 16px;">Uygula</button>
+        </form>
+        <div class="cart-coupon-feedback" id="cartCouponFeedback"></div>
+      </div>
       <div
         style="display:flex; justify-content:space-between; margin-bottom:6px; font-size:13px; color:var(--text-secondary);">
         <span>Çoklu alım indirimi</span>
         <span id="cartDiscount" style="color:var(--accent-sale); font-weight:500;">-0 ₺</span>
+      </div>
+      <div id="cartCouponRow"
+        style="display:none; justify-content:space-between; margin-bottom:6px; font-size:13px; color:var(--text-secondary);">
+        <span id="cartCouponLabel">Kupon indirimi</span>
+        <span id="cartCouponAmount" style="color:#2D5A3D; font-weight:500;">-0 ₺</span>
       </div>
       <div style="display:flex; justify-content:space-between; margin-bottom:16px; font-size:15px; font-weight:600;">
         <span>Ara toplam</span>
@@ -3349,15 +4041,16 @@
         </div>
       </div>
 
-      <button class="btn btn-dark" id="qvAddBtn" style="width:100%; height:44px; margin-top:4px;">
-        Sepete ekle &middot; 1.000 ₺
-      </button>
+      <div class="qv-sticky-footer">
+        <button class="btn btn-dark" id="qvAddBtn" style="width:100%; height:44px;">
+          Sepete ekle &middot; 1.000 ₺
+        </button>
 
-      <div
-        style="display:flex; justify-content:space-between; font-size:11.5px; color:var(--text-muted); padding-top:4px;">
-        <span>&#10003; Ücretsiz iade</span>
-        <span>&#10003; Güvenli ödeme</span>
-        <span>&#10003; Hızlı teslimat</span>
+        <div
+          style="display:flex; justify-content:space-around; font-size:11.5px; color:var(--text-muted); padding-top:8px;">
+          <span>&#10003; Güvenli ödeme</span>
+          <span>&#10003; Hızlı teslimat</span>
+        </div>
       </div>
     </div>
   </div>
@@ -3381,11 +4074,16 @@
       </div>
 
       <div class="diy-tabs" role="tablist" aria-label="Tasarım stüdyosu sekmeleri">
-        <button type="button" class="diy-tab-btn is-active" data-diy-tab="poster" onclick="switchDiyTab('poster')">Özel Poster Tasarla</button>
-        <button type="button" class="diy-tab-btn" data-diy-tab="album" onclick="switchDiyTab('album')">Fotoğraf Albümü</button>
+        <button type="button" class="diy-tab-btn is-active" data-diy-tab="poster" onclick="switchDiyTab('poster')">Özel
+          Poster</button>
+        <button type="button" class="diy-tab-btn" data-diy-tab="album" onclick="switchDiyTab('album')">Fotoğraf
+          Albümü</button>
+        <button type="button" class="diy-tab-btn" data-diy-tab="sticker" onclick="switchDiyTab('sticker')">Sticker
+          Oluştur</button>
       </div>
 
-      <button class="icon-circle-btn" onclick="closeAllOverlays()" aria-label="Tasarım stüdyosunu kapat">&times;</button>
+      <button class="icon-circle-btn" onclick="closeAllOverlays()"
+        aria-label="Tasarım stüdyosunu kapat">&times;</button>
     </div>
 
     <div class="diy-modal-body">
@@ -3405,12 +4103,15 @@
             </div>
 
             <div class="poster-diy-stage">
-              <div class="diy-poster-frame" id="diyPosterFrame" data-frame="Doğal Ahşap" data-mat="with" data-orient="portrait">
-                <div class="diy-poster-photo-box" id="diyPosterPhotoBox" role="button" tabindex="0" aria-label="Poster fotoğrafı yükle">
-                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="3" width="18" height="18" rx="2"/>
-                    <circle cx="8.5" cy="8.5" r="1.5"/>
-                    <path d="M21 15l-5-5L5 21"/>
+              <div class="diy-poster-frame" id="diyPosterFrame" data-frame="Doğal Ahşap" data-mat="with"
+                data-orient="portrait">
+                <div class="diy-poster-photo-box" id="diyPosterPhotoBox" role="button" tabindex="0"
+                  aria-label="Poster fotoğrafı yükle">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="2" />
+                    <circle cx="8.5" cy="8.5" r="1.5" />
+                    <path d="M21 15l-5-5L5 21" />
                   </svg>
                   <strong style="color:var(--text-primary); font-weight:500;">Fotoğrafını buraya yükle</strong>
                   <span style="font-size:11.5px;">Tıkla veya sürükleyip bırak</span>
@@ -3425,15 +4126,19 @@
 
           <div class="studio-controls-col">
             <div>
-              <h3 style="font-family:var(--font-serif); font-size:24px; font-weight:400; line-height:1.2;">Kişiye Özel Poster Baskı</h3>
-              <p style="font-size:12.5px; color:var(--text-secondary); margin-top:4px;">250 gr müze kalitesinde mat kağıt &middot; Yüksek çözünürlüklü canlı baskı.</p>
+              <h3 style="font-family:var(--font-serif); font-size:24px; font-weight:400; line-height:1.2;">Kişiye Özel
+                Poster Baskı</h3>
+              <p style="font-size:12.5px; color:var(--text-secondary); margin-top:4px;">250 gr müze kalitesinde mat
+                kağıt &middot; Yüksek çözünürlüklü canlı baskı.</p>
             </div>
 
-            <div class="upload-dropzone" id="posterDropzone" role="button" tabindex="0" aria-label="Poster için görsel seç">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto; color:var(--text-primary);">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                <polyline points="17 8 12 3 7 8"/>
-                <line x1="12" y1="3" x2="12" y2="15"/>
+            <div class="upload-dropzone" id="posterDropzone" role="button" tabindex="0"
+              aria-label="Poster için görsel seç">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto; color:var(--text-primary);">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
               </svg>
               <div class="upload-dropzone-title" id="posterUploadTitle">Poster görselini seç veya sürükle</div>
               <div class="upload-dropzone-sub">JPG, PNG, WEBP &middot; Yüklediğin anda çerçeve içinde görünür</div>
@@ -3443,9 +4148,12 @@
             <div>
               <span class="option-label">Ölçü seçin</span>
               <div class="pill-options" id="posterDiySizes">
-                <button class="pill-opt" type="button" data-size="15×21 cm (A5)" data-price="390">15&times;21 cm (A5)</button>
-                <button class="pill-opt" type="button" data-size="21×30 cm (A4)" data-price="510">21&times;30 cm (A4)</button>
-                <button class="pill-opt is-active" type="button" data-size="30×42 cm (A3)" data-price="650">30&times;42 cm (A3)</button>
+                <button class="pill-opt" type="button" data-size="15×21 cm (A5)" data-price="390">15&times;21 cm
+                  (A5)</button>
+                <button class="pill-opt" type="button" data-size="21×30 cm (A4)" data-price="510">21&times;30 cm
+                  (A4)</button>
+                <button class="pill-opt is-active" type="button" data-size="30×42 cm (A3)" data-price="650">30&times;42
+                  cm (A3)</button>
                 <button class="pill-opt" type="button" data-size="50×70 cm" data-price="870">50&times;70 cm</button>
                 <button class="pill-opt" type="button" data-size="70×100 cm" data-price="1180">70&times;100 cm</button>
               </div>
@@ -3455,7 +4163,8 @@
               <span class="option-label">Çerçeve seçin</span>
               <div class="pill-options" id="posterDiyFrames">
                 <button class="pill-opt" type="button" data-frame="Çerçevesiz" data-delta="0">Çerçevesiz</button>
-                <button class="pill-opt is-active" type="button" data-frame="Doğal Ahşap" data-delta="350">Doğal Ahşap</button>
+                <button class="pill-opt is-active" type="button" data-frame="Doğal Ahşap" data-delta="350">Doğal
+                  Ahşap</button>
                 <button class="pill-opt" type="button" data-frame="Ceviz" data-delta="380">Ceviz</button>
                 <button class="pill-opt" type="button" data-frame="Siyah" data-delta="350">Siyah</button>
                 <button class="pill-opt" type="button" data-frame="Beyaz" data-delta="350">Beyaz</button>
@@ -3483,17 +4192,15 @@
             <div class="studio-text-inputs">
               <div>
                 <label class="option-label" for="posterTitleInput">Poster altı başlık (opsiyonel)</label>
-                <input type="text" id="posterTitleInput" class="studio-input" value="KAPADOKYA" placeholder="Boş bırakılabilir" maxlength="28" />
+                <input type="text" id="posterTitleInput" class="studio-input" value="KAPADOKYA"
+                  placeholder="Boş bırakılabilir" maxlength="28" />
               </div>
               <div>
                 <label class="option-label" for="posterSubInput">Alt yazı / Tarih (opsiyonel)</label>
-                <input type="text" id="posterSubInput" class="studio-input" value="TEMMUZ 2026" placeholder="Boş bırakılabilir" maxlength="28" />
+                <input type="text" id="posterSubInput" class="studio-input" value="TEMMUZ 2026"
+                  placeholder="Boş bırakılabilir" maxlength="28" />
               </div>
             </div>
-
-            <button class="btn btn-dark" id="addCustomPosterBtn" type="button" style="width:100%; height:44px;">
-              Özel posteri sepete ekle &middot; 1.000 ₺
-            </button>
           </div>
         </div>
       </div>
@@ -3508,7 +4215,8 @@
                 <span id="albumStatusLabel">Canlı Albüm Önizleme &middot; 12 Görsel</span>
               </div>
               <div style="display:flex; gap:8px;">
-                <button class="btn btn-outline btn-sm" id="fillSamplePhotosBtn" type="button">Örnek fotoğraflarla dene</button>
+                <button class="btn btn-outline btn-sm" id="fillSamplePhotosBtn" type="button">Örnek fotoğraflarla
+                  dene</button>
                 <button class="btn btn-outline btn-sm" id="clearAlbumPhotosBtn" type="button">Temizle</button>
               </div>
             </div>
@@ -3517,40 +4225,55 @@
 
             <div class="spread-nav-bar">
               <button class="icon-circle-btn" id="prevSpreadBtn" aria-label="Önceki sayfa">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6" /></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 18l-6-6 6-6" />
+                </svg>
               </button>
               <div class="spread-pills" id="spreadPills"></div>
               <button class="icon-circle-btn" id="nextSpreadBtn" aria-label="Sonraki sayfa">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6" /></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18l6-6-6-6" />
+                </svg>
               </button>
             </div>
           </div>
 
           <div class="studio-controls-col">
             <div>
-              <h3 style="font-family:var(--font-serif); font-size:24px; font-weight:400; line-height:1.2;">Kişiye Özel Fotoğraf Albümü</h3>
-              <p style="font-size:12.5px; color:var(--text-secondary); margin-top:4px;">Görsel sayısını seçin, fotoğraflarınızı toplu yükleyin veya sayfalara tek tek yerleştirin.</p>
+              <h3 style="font-family:var(--font-serif); font-size:24px; font-weight:400; line-height:1.2;">Kişiye Özel
+                Fotoğraf Albümü</h3>
+              <p style="font-size:12.5px; color:var(--text-secondary); margin-top:4px;">Görsel sayısını seçin,
+                fotoğraflarınızı toplu yükleyin veya sayfalara tek tek yerleştirin.</p>
             </div>
 
             <div>
               <span class="option-label">Görsel sayısı</span>
               <div class="pill-options" id="albumPhotoCounts">
-                <button class="pill-opt is-active" type="button" data-count="12" data-delta="0" data-print-price="340">12 Görsel</button>
-                <button class="pill-opt" type="button" data-count="16" data-delta="140" data-print-price="420">16 Görsel</button>
-                <button class="pill-opt" type="button" data-count="20" data-delta="260" data-print-price="490">20 Görsel</button>
-                <button class="pill-opt" type="button" data-count="24" data-delta="380" data-print-price="560">24 Görsel</button>
-                <button class="pill-opt" type="button" data-count="32" data-delta="580" data-print-price="690">32 Görsel</button>
+                <button class="pill-opt is-active" type="button" data-count="12" data-delta="0"
+                  data-print-price="340">12 Görsel</button>
+                <button class="pill-opt" type="button" data-count="16" data-delta="140" data-print-price="420">16
+                  Görsel</button>
+                <button class="pill-opt" type="button" data-count="20" data-delta="260" data-print-price="490">20
+                  Görsel</button>
+                <button class="pill-opt" type="button" data-count="24" data-delta="380" data-print-price="560">24
+                  Görsel</button>
+                <button class="pill-opt" type="button" data-count="32" data-delta="580" data-print-price="690">32
+                  Görsel</button>
               </div>
             </div>
 
             <div class="upload-dropzone" id="albumDropzone" role="button" tabindex="0" aria-label="Fotoğraf yükle">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto; color:var(--text-primary);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto; color:var(--text-primary);">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                 <polyline points="17 8 12 3 7 8" />
                 <line x1="12" y1="3" x2="12" y2="15" />
               </svg>
               <div class="upload-dropzone-title">Fotoğrafları seçin veya buraya sürükleyin</div>
-              <div class="upload-dropzone-sub" id="albumDropzoneSub">JPG, PNG, WEBP &middot; En fazla 12 görsel (anında albüme yerleşir)</div>
+              <div class="upload-dropzone-sub" id="albumDropzoneSub">JPG, PNG, WEBP &middot; En fazla 12 görsel (anında
+                albüme yerleşir)</div>
               <input type="file" id="albumFileInput" accept="image/*" multiple style="display:none;" />
               <input type="file" id="albumSingleFileInput" accept="image/*" style="display:none;" />
             </div>
@@ -3567,7 +4290,8 @@
 
             <div class="album-slots-grid" id="albumSlotsGrid"></div>
 
-            <div class="album-cover-fields" id="albumCoverFields" style="display:flex; flex-direction:column; gap:16px;">
+            <div class="album-cover-fields" id="albumCoverFields"
+              style="display:flex; flex-direction:column; gap:16px;">
               <div class="studio-text-inputs">
                 <div>
                   <label class="option-label" for="albumTitleInput">Kapak başlığı</label>
@@ -3588,25 +4312,229 @@
             <div>
               <span class="option-label">Albüm ölçüsü</span>
               <div class="pill-options" id="albumSizes">
-                <button class="pill-opt" type="button" data-size="15×21 cm (A5)" data-price="890" data-no-album="false">15&times;21 cm (A5)</button>
-                <button class="pill-opt is-active" type="button" data-size="21×30 cm (A4)" data-price="1090" data-no-album="false">21&times;30 cm (A4)</button>
-                <button class="pill-opt" type="button" data-size="25×25 cm (Kare)" data-price="1240" data-no-album="false">25&times;25 cm (Kare)</button>
-                <button class="pill-opt" type="button" data-size="30×30 cm (Büyük)" data-price="1490" data-no-album="false">30&times;30 cm (Büyük)</button>
-                <button class="pill-opt" type="button" data-size="Sadece Baskı (10×15 cm)" data-price="340" data-no-album="true">Albüm istemiyorum (Sadece baskı)</button>
+                <button class="pill-opt" type="button" data-size="15×21 cm (A5)" data-price="890"
+                  data-no-album="false">15&times;21 cm (A5)</button>
+                <button class="pill-opt is-active" type="button" data-size="21×30 cm (A4)" data-price="1090"
+                  data-no-album="false">21&times;30 cm (A4)</button>
+                <button class="pill-opt" type="button" data-size="25×25 cm (Kare)" data-price="1240"
+                  data-no-album="false">25&times;25 cm (Kare)</button>
+                <button class="pill-opt" type="button" data-size="30×30 cm (Büyük)" data-price="1490"
+                  data-no-album="false">30&times;30 cm (Büyük)</button>
+                <button class="pill-opt" type="button" data-size="Sadece Baskı (10×15 cm)" data-price="340"
+                  data-no-album="true">Albüm istemiyorum (Sadece baskı)</button>
               </div>
               <div class="album-mode-note" id="albumModeNote">
-                Albümsüz seçenek aktif: Yüklediğiniz <span id="albumModeCount">12</span> fotoğraf, yüksek gramajlı mat fotoğraf kağıdına 10&times;15 cm basılıp özel kraft zarf içinde gönderilir.
+                Albümsüz seçenek aktif: Yüklediğiniz <span id="albumModeCount">12</span> fotoğraf, yüksek gramajlı mat
+                fotoğraf kağıdına 10&times;15 cm basılıp özel kraft zarf içinde gönderilir.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEKME 3: ÖZEL STICKER SETİ OLUŞTUR -->
+      <div class="diy-tab-panel" id="diyPanelSticker">
+        <div class="album-studio" id="stickerDiyStudio">
+          <!-- Sol: Canlı Çoklu Sticker Seti Önizleme -->
+          <div class="studio-preview-col">
+            <div class="studio-preview-top">
+              <div class="studio-status-pill">
+                <span class="studio-status-dot"></span>
+                <span id="stickerDiyStatus">Canlı Sticker Seti &middot; 10'lu Set</span>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button class="btn btn-outline btn-sm" id="stickerSampleBtn" type="button">Örnek setle doldur</button>
+                <button class="btn btn-outline btn-sm" id="stickerClearBtn" type="button">Temizle</button>
               </div>
             </div>
 
-            <button class="btn btn-dark" id="addAlbumToCartBtn" type="button" style="width:100%; height:44px;">
-              Albümü sepete ekle &middot; 1.090 ₺
-            </button>
+            <div class="sticker-diy-stage">
+              <div class="sticker-sheet-board" id="stickerSheetBoard" data-shape="rounded" data-finish="matte"></div>
+              <div class="sticker-cutline-badge" id="stickerCutBadge">Kesim: Yuvarlatılmış Kare &middot; 5&times;5 cm &middot; Mat Vinil</div>
+              <div class="diecut-info-bar" id="diecutInfoBar">
+                <div class="diecut-info-text">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:2px; color:var(--text-primary);">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="12" y1="16" x2="12" y2="12"/>
+                    <line x1="12" y1="8" x2="12.01" y2="8"/>
+                  </svg>
+                  <span>Lütfen görselleri <strong>arka planı temizlenmiş PNG</strong> formatında iletin. Arka plan temizleme veya kesim yardımı için destek hattımıza yazabilirsiniz.</span>
+                </div>
+                <a href="https://wa.me/905000000000?text=Merhaba%2C%20%C3%B6zel%20kesim%20sticker%20PNG%20deste%C4%9Fi%20istiyorum." target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-sm" style="flex-shrink:0;" onclick="showToast('Destek hattına yönlendiriliyorsunuz...')">
+                  Destek hattına yaz
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sağ: Sticker Seti Seçenekleri -->
+          <div class="studio-controls-col">
+            <div>
+              <h3 style="font-family:var(--font-serif); font-size:24px; font-weight:400; line-height:1.2;">Kendi Sticker Setini Oluştur</h3>
+              <p style="font-size:12.5px; color:var(--text-secondary); margin-top:4px;">10, 15 veya 20 küçük stickerlık kendi setini oluştur; her kutuya farklı görsel yükleyebilirsin.</p>
+            </div>
+
+            <div>
+              <span class="option-label">Setteki sticker sayısı</span>
+              <div class="pill-options" id="stickerDiyPacks">
+                <button class="pill-opt is-active" type="button" data-count="10" data-pack="10'lu Sticker Seti" data-price="190">10'lu Set</button>
+                <button class="pill-opt" type="button" data-count="15" data-pack="15'li Sticker Seti" data-price="260">15'li Set</button>
+                <button class="pill-opt" type="button" data-count="20" data-pack="20'li Sticker Seti" data-price="320">20'li Set</button>
+              </div>
+            </div>
+
+            <div class="upload-dropzone" id="stickerDropzone" role="button" tabindex="0" aria-label="Sticker görselleri yükle">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto; color:var(--text-primary);">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              <div class="upload-dropzone-title" id="stickerUploadTitle">Görsellerini toplu seç veya sürükle</div>
+              <div class="upload-dropzone-sub" id="stickerDropzoneSub">PNG, JPG, WEBP &middot; En fazla 10 farklı küçük sticker yükleyebilirsin</div>
+              <input type="file" id="stickerFileInput" accept="image/*" multiple style="display:none;" />
+              <input type="file" id="stickerSingleFileInput" accept="image/*" style="display:none;" />
+            </div>
+
+            <div class="album-progress-wrap">
+              <div style="display:flex; justify-content:space-between; font-size:12px;">
+                <span style="font-weight:500;">Yüklenen stickerlar</span>
+                <span id="stickerCountLabel" style="color:var(--text-secondary);">0 / 10 sticker</span>
+              </div>
+              <div class="album-progress-bar">
+                <div class="album-progress-fill" id="stickerProgressFill"></div>
+              </div>
+            </div>
+
+            <div>
+              <span class="option-label">Kesim şekli</span>
+              <div class="pill-options" id="stickerDiyShapes">
+                <button class="pill-opt is-active" type="button" data-shape="rounded" data-label="Yuvarlatılmış Kare" data-delta="0">Yuvarlatılmış Kare</button>
+                <button class="pill-opt" type="button" data-shape="square" data-label="Kare" data-delta="0">Kare</button>
+                <button class="pill-opt" type="button" data-shape="circle" data-label="Yuvarlak" data-delta="0">Yuvarlak</button>
+                <button class="pill-opt" type="button" data-shape="oval" data-label="Oval" data-delta="0">Oval</button>
+                <button class="pill-opt" type="button" data-shape="diecut" data-label="Özel Kesim (Die-Cut)" data-delta="35">Özel Kesim (Die-Cut)</button>
+              </div>
+            </div>
+
+            <div>
+              <span class="option-label">Yüzey &amp; malzeme</span>
+              <div class="pill-options" id="stickerDiyFinishes">
+                <button class="pill-opt is-active" type="button" data-finish="matte" data-label="Mat Vinil" data-delta="0">Mat Vinil</button>
+                <button class="pill-opt" type="button" data-finish="gloss" data-label="Parlak Vinil" data-delta="20">Parlak Vinil</button>
+                <button class="pill-opt" type="button" data-finish="clear" data-label="Şeffaf" data-delta="30">Şeffaf</button>
+                <button class="pill-opt" type="button" data-finish="holo" data-label="Holografik" data-delta="60">Holografik</button>
+              </div>
+            </div>
+
+            <div>
+              <span class="option-label">Sticker boyutu (her biri)</span>
+              <div class="pill-options" id="stickerDiySizes">
+                <button class="pill-opt" type="button" data-size="4×4 cm (Mini)" data-delta="0">4&times;4 cm (Mini)</button>
+                <button class="pill-opt is-active" type="button" data-size="5×5 cm (Standart)" data-delta="25">5&times;5 cm (Standart)</button>
+                <button class="pill-opt" type="button" data-size="7×7 cm (Büyük)" data-delta="60">7&times;7 cm (Büyük)</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
+
+    <div class="modal-sticky-footer">
+      <button class="btn btn-dark diy-footer-cta is-active" id="addCustomPosterBtn" data-diy-cta="poster" type="button">
+        Özel posteri sepete ekle &middot; 1.000 ₺
+      </button>
+      <button class="btn btn-dark diy-footer-cta" id="addAlbumToCartBtn" data-diy-cta="album" type="button">
+        Albümü sepete ekle &middot; 1.090 ₺
+      </button>
+      <button class="btn btn-dark diy-footer-cta" id="addCustomStickerBtn" data-diy-cta="sticker" type="button">
+        10'lu sticker setini sepete ekle &middot; 250 ₺
+      </button>
+    </div>
   </div>
+
+  <!-- ==================== HAFTANIN FIRSATI SET MODALI ==================== -->
+  <div class="offer-set-modal" id="offerSetModal" role="dialog" aria-modal="true" aria-labelledby="offerSetTitle">
+    <div class="diy-modal-header">
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <h2 class="diy-modal-title" id="offerSetTitle">Yeşilin içine</h2>
+        <span id="offerSetDiscountBadge" style="background:#FDF1EE; color:var(--accent-sale); font-size:12px; font-weight:600; padding:4px 10px; border-radius:999px;">%25 Set İndirimi</span>
+      </div>
+      <button class="icon-circle-btn" onclick="closeAllOverlays()" aria-label="Set penceresini kapat">&times;</button>
+    </div>
+
+    <div class="offer-set-body">
+      <p id="offerSetDesc" style="font-size:13.5px; color:var(--text-secondary); margin-top:-6px;"></p>
+
+      <!-- Set İçindeki 3 Ürün -->
+      <div>
+        <span class="option-label" style="margin-bottom:10px;">Set içeriği (3 adet poster)</span>
+        <div class="offer-set-items-grid" id="offerSetItemsGrid"></div>
+      </div>
+
+      <!-- Ortak Ölçü & Çerçeve Seçimi -->
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:16px;">
+        <div>
+          <span class="option-label">Set ölçüsü (3 ürün için)</span>
+          <div class="pill-options" id="offerSetSizes">
+            <button class="pill-opt" type="button" data-size="15×21 cm (A5)" data-delta="0">15&times;21 cm (A5)</button>
+            <button class="pill-opt" type="button" data-size="21×30 cm (A4)" data-delta="120">21&times;30 cm (A4)</button>
+            <button class="pill-opt is-active" type="button" data-size="30×42 cm (A3)" data-delta="260">30&times;42 cm (A3)</button>
+            <button class="pill-opt" type="button" data-size="50×70 cm" data-delta="480">50&times;70 cm</button>
+          </div>
+        </div>
+
+        <div>
+          <span class="option-label">Çerçeve seçimi (3 ürün için)</span>
+          <div class="pill-options" id="offerSetFrames">
+            <button class="pill-opt" type="button" data-frame="Çerçevesiz" data-delta="0">Çerçevesiz</button>
+            <button class="pill-opt is-active" type="button" data-frame="Doğal Ahşap" data-delta="350">Doğal Ahşap</button>
+            <button class="pill-opt" type="button" data-frame="Siyah" data-delta="350">Siyah</button>
+            <button class="pill-opt" type="button" data-frame="Beyaz" data-delta="350">Beyaz</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tekli vs Set Fiyat Karşılaştırma Kutusu -->
+      <div class="offer-set-summary-box">
+        <div class="offer-summary-row">
+          <span>3 ürünü tek tek alırsanız toplam</span>
+          <span id="offerSetIndividualTotal" style="text-decoration:line-through; color:var(--text-muted);">3.000 ₺</span>
+        </div>
+        <div class="offer-summary-row">
+          <span id="offerSetSavingsLabel">Haftanın Fırsatı set indirimi (%25)</span>
+          <span id="offerSetSavingsAmt" style="color:var(--accent-sale); font-weight:600;">-750 ₺ kazanç</span>
+        </div>
+        <div class="offer-summary-row offer-summary-row--total">
+          <span>3'lü Set Fiyatı</span>
+          <span id="offerSetFinalTotal">2.250 ₺</span>
+        </div>
+        <div class="offer-set-note">
+          <strong>Set avantajı:</strong> Üç ürünü birlikte aldığınızda haftanın fırsatına özel set indirimi otomatik uygulanır ve tüm posterler uyumlu kağıt &amp; çerçeve tonuyla tek pakette gönderilir.
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-sticky-footer">
+      <button class="btn btn-dark" id="addOfferSetBtn" type="button" style="width:100%; height:46px; font-size:14px;">
+        3'lü Seti Sepete Ekle &middot; 2.250 ₺
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobil Sabit Sepete Git Çubuğu -->
+  <button type="button" class="mobile-cart-bar" id="mobileCartBar" onclick="openCart()" aria-label="Sepete git">
+    <span class="mobile-cart-bar-left">
+      <span class="mobile-cart-count-pill" id="mobileCartCount">2 ürün</span>
+      <span class="mobile-cart-price-stack">
+        <span class="mobile-cart-old-row" id="mobileCartOldRow">
+          <span class="mobile-cart-old-price" id="mobileCartOldPrice">1.860 ₺</span>
+          <span class="mobile-cart-save-badge" id="mobileCartSaveBadge">%15</span>
+        </span>
+        <span class="mobile-cart-total" id="mobileCartTotal">1.581 ₺</span>
+      </span>
+    </span>
+    <span class="mobile-cart-cta">Sepete git &rarr;</span>
+  </button>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -3826,9 +4754,48 @@
     ];
 
     const OFFERS = [
-      { id: 'offer-green', title: 'Yeşilin içine', discount: '%25 İndirim', scene: 'intoTheGreen', saved: false },
-      { id: 'offer-wild', title: 'Masalsı vahşi bahçe', discount: '%30 İndirim', scene: 'whimsicalWild', saved: false },
-      { id: 'offer-bath', title: 'Gece yarısı banyosu', discount: '%15 İndirim', scene: 'midnightBath', saved: false }
+      {
+        id: 'offer-green',
+        title: 'Yeşilin içine',
+        discount: '%25 Set İndirimi',
+        discountRate: 0.25,
+        desc: 'Doğanın dingin yeşil tonlarını tek bir galeri duvarında buluşturan 3\'lü poster seti.',
+        scene: 'intoTheGreen',
+        saved: false,
+        items: [
+          { id: 'valley', title: 'Vadi fısıltıları', basePrice: 390, art: 'valley' },
+          { id: 'oliveVase', title: 'Zeytin dalı vazosu', basePrice: 390, art: 'oliveVase' },
+          { id: 'lake', title: 'Sessiz göl', basePrice: 390, art: 'lake' }
+        ]
+      },
+      {
+        id: 'offer-wild',
+        title: 'Masalsı vahşi bahçe',
+        discount: '%30 Set İndirimi',
+        discountRate: 0.30,
+        desc: 'Sıcak toprak tonları ve masalsı doğa illüstrasyonlarından oluşan 3\'lü özel koleksiyon.',
+        scene: 'whimsicalWild',
+        saved: false,
+        items: [
+          { id: 'crimsonGiant', title: 'Kızıl dev', basePrice: 390, art: 'crimsonGiant' },
+          { id: 'goldenBloom', title: 'Altın çiçeklenme', basePrice: 390, art: 'goldenBloom' },
+          { id: 'autumnPath', title: 'Sonbahar yolu', basePrice: 390, art: 'autumnPath' }
+        ]
+      },
+      {
+        id: 'offer-bath',
+        title: 'Gece yarısı banyosu',
+        discount: '%15 Set İndirimi',
+        discountRate: 0.15,
+        desc: 'Karakterli, sıcak ve modern yaşam alanları için seçilmiş 3\'lü duvar seti.',
+        scene: 'midnightBath',
+        saved: false,
+        items: [
+          { id: 'ramen', title: 'Gece yarısı ramen', basePrice: 390, art: 'ramen' },
+          { id: 'floralMind', title: 'Çiçekli düşler', basePrice: 390, art: 'floralMind' },
+          { id: 'goldenHarmony', title: 'Altın uyum', basePrice: 390, art: 'goldenHarmony' }
+        ]
+      }
     ];
 
     const REVIEWS = [
@@ -3932,9 +4899,15 @@
 
     function renderOffers() {
       const el = document.getElementById('offerGrid');
-      el.innerHTML = OFFERS.map(o => `
-        <article class="offer-card" onclick="showToast('${o.title} (${o.discount}) inceleniyor')">
-          <div class="offer-media">${OFFER_SCENES[o.scene]}</div>
+      el.innerHTML = OFFERS.map(o => {
+        const singleTotal = o.items.reduce((sum, it) => sum + it.basePrice, 0);
+        const setTotal = Math.round(singleTotal * (1 - o.discountRate));
+        return `
+        <article class="offer-card" onclick="openOfferSetModal('${o.id}')">
+          <div class="offer-media">
+            <span class="offer-set-pill">3'lü Set &middot; ${o.discount}</span>
+            ${OFFER_SCENES[o.scene]}
+          </div>
           <div class="offer-meta">
             <div class="product-top-row">
               <h3 class="product-name">${o.title}</h3>
@@ -3944,10 +4917,15 @@
                 onclick="event.stopPropagation(); toggleSave(this, '${o.title}')"
               >${bookmarkIconSVG()}</button>
             </div>
-            <div class="offer-discount">${o.discount}</div>
+            <div class="product-price" style="margin-top:2px;">
+              <span class="price-sale">${formatTL(setTotal)}'den başlayan</span>
+              <span class="price-old">${formatTL(singleTotal)}</span>
+            </div>
+            <div style="font-size:11.5px; color:var(--text-muted); margin-top:3px;">İçindeki 3 ürünü gör ve karşılaştır &rarr;</div>
           </div>
         </article>
-      `).join('');
+      `;
+      }).join('');
     }
 
     function renderReviews() {
@@ -3977,30 +4955,138 @@
       `).join('');
     }
 
+    const COUPONS = {
+      RICKROLL: {
+        code: 'RICKROLL',
+        rate: 0.15,
+        message: 'Never gonna give you up! 🎵 %15 indirim uygulandı.',
+        isRickroll: true
+      },
+      ARTPLIC10: {
+        code: 'ARTPLIC10',
+        rate: 0.10,
+        message: '%10 Artplic indirimi uygulandı.'
+      },
+      HOSGELDIN15: {
+        code: 'HOSGELDIN15',
+        rate: 0.15,
+        message: '%15 hoş geldin indirimi uygulandı.'
+      }
+    };
+
+    state.activeCoupon = null;
+
+    function removeCoupon() {
+      state.activeCoupon = null;
+      const fb = document.getElementById('cartCouponFeedback');
+      fb.className = 'cart-coupon-feedback';
+      fb.innerHTML = '';
+      document.getElementById('cartCouponInput').value = '';
+      renderCart();
+      showToast('Kupon kodu kaldırıldı');
+    }
+
+    document.getElementById('cartCouponForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('cartCouponInput');
+      const code = input.value.trim().toUpperCase();
+      const fb = document.getElementById('cartCouponFeedback');
+      if (!code) return;
+
+      const coupon = COUPONS[code];
+      if (!coupon) {
+        fb.className = 'cart-coupon-feedback is-visible is-error';
+        fb.innerHTML = `<span>"${code}" geçersiz bir kupon kodu.</span>`;
+        showToast('Geçersiz kupon kodu');
+        return;
+      }
+
+      state.activeCoupon = coupon;
+      fb.className = 'cart-coupon-feedback is-visible is-success';
+      if (coupon.isRickroll) {
+        fb.innerHTML = `
+          <span>
+            ${coupon.message}
+            <a class="rickroll-link" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener noreferrer">Sürprizi aç &#8599;</a>
+          </span>
+          <button type="button" onclick="removeCoupon()" aria-label="Kuponu kaldır" style="font-size:15px; line-height:1;">&times;</button>
+        `;
+        showToast('Never gonna give you up! 🎵 RICKROLL kuponu uygulandı');
+      } else {
+        fb.innerHTML = `
+          <span><strong>${coupon.code}</strong>: ${coupon.message}</span>
+          <button type="button" onclick="removeCoupon()" aria-label="Kuponu kaldır" style="font-size:15px; line-height:1;">&times;</button>
+        `;
+        showToast(`${coupon.code} kuponu uygulandı`);
+      }
+      renderCart();
+    });
+
     function renderCart() {
       const container = document.getElementById('cartItemsContainer');
       const countEl = document.getElementById('cartCount');
       const subtotalEl = document.getElementById('cartSubtotal');
       const discountEl = document.getElementById('cartDiscount');
+      const couponRowEl = document.getElementById('cartCouponRow');
+      const couponLabelEl = document.getElementById('cartCouponLabel');
+      const couponAmountEl = document.getElementById('cartCouponAmount');
 
       const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
       countEl.textContent = totalItems;
       countEl.style.display = totalItems > 0 ? 'flex' : 'none';
 
+      const mobileBar = document.getElementById('mobileCartBar');
+      const mobileCountEl = document.getElementById('mobileCartCount');
+      const mobileTotalEl = document.getElementById('mobileCartTotal');
+
       if (state.cart.length === 0) {
         container.innerHTML = '<p style="color:var(--text-secondary); text-align:center; padding:48px 0;">Sepetiniz şu an boş.</p>';
         subtotalEl.textContent = formatTL(0);
         discountEl.textContent = '-' + formatTL(0);
+        if (couponRowEl) couponRowEl.style.display = 'none';
+        if (mobileBar) mobileBar.classList.remove('is-visible');
+        document.body.classList.remove('has-mobile-cart-bar');
         return;
       }
 
       const rawSubtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
       const discountRate = totalItems >= 3 ? 0.20 : totalItems >= 2 ? 0.15 : 0;
+      const couponRate = state.activeCoupon ? state.activeCoupon.rate : 0;
       const discountAmt = Math.round(rawSubtotal * discountRate);
-      const finalSubtotal = rawSubtotal - discountAmt;
+      const couponAmt = Math.round(rawSubtotal * couponRate);
+
+      if (state.activeCoupon) {
+        couponRowEl.style.display = 'flex';
+        couponLabelEl.textContent = `Kupon (${state.activeCoupon.code})`;
+        couponAmountEl.textContent = `-${formatTL(couponAmt)} (+%${Math.round(couponRate * 100)})`;
+      } else if (couponRowEl) {
+        couponRowEl.style.display = 'none';
+      }
+
+      const finalSubtotal = Math.max(0, rawSubtotal - discountAmt - couponAmt);
 
       discountEl.textContent = discountAmt > 0 ? `-${formatTL(discountAmt)} (%${Math.round(discountRate * 100)} indirim)` : '-' + formatTL(0);
       subtotalEl.textContent = formatTL(finalSubtotal);
+
+      if (mobileBar) {
+        const totalDiscountPct = Math.round((discountRate + couponRate) * 100);
+        const mobileOldRow = document.getElementById('mobileCartOldRow');
+        const mobileOldPrice = document.getElementById('mobileCartOldPrice');
+        const mobileSaveBadge = document.getElementById('mobileCartSaveBadge');
+
+        mobileBar.classList.add('is-visible');
+        mobileCountEl.textContent = `${totalItems} ürün`;
+        mobileTotalEl.textContent = formatTL(finalSubtotal);
+
+        if (totalDiscountPct > 0 && rawSubtotal > finalSubtotal) {
+          mobileOldRow.classList.add('is-visible');
+          mobileOldPrice.textContent = formatTL(rawSubtotal);
+          mobileSaveBadge.textContent = `%${totalDiscountPct} indirim`;
+        } else {
+          mobileOldRow.classList.remove('is-visible');
+        }
+      }
+      document.body.classList.add('has-mobile-cart-bar');
 
       container.innerHTML = state.cart.map((item, idx) => `
         <div class="cart-item">
@@ -4115,9 +5201,126 @@
       document.getElementById('cartDrawer').classList.remove('is-open');
       document.getElementById('quickViewModal').classList.remove('is-open');
       document.getElementById('diyModal').classList.remove('is-open');
+      document.getElementById('offerSetModal').classList.remove('is-open');
       document.getElementById('searchOverlay').classList.remove('is-open');
       document.body.style.overflow = '';
     }
+
+    /* ==================== HAFTANIN FIRSATI SET MODALI JS ==================== */
+    const offerSetState = {
+      activeOffer: null,
+      size: '30×42 cm (A3)',
+      sizeDelta: 260,
+      frame: 'Doğal Ahşap',
+      frameDelta: 350
+    };
+
+    function openOfferSetModal(offerId) {
+      const offer = OFFERS.find(o => o.id === offerId) || OFFERS[0];
+      offerSetState.activeOffer = offer;
+      renderOfferSetModal();
+      closeAllOverlays();
+      document.getElementById('backdrop').classList.add('is-open');
+      document.getElementById('offerSetModal').classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function renderOfferSetModal() {
+      const offer = offerSetState.activeOffer;
+      if (!offer) return;
+
+      const pct = Math.round(offer.discountRate * 100);
+      document.getElementById('offerSetTitle').textContent = `${offer.title} — 3'lü Set`;
+      document.getElementById('offerSetDiscountBadge').textContent = `%${pct} Set İndirimi`;
+      document.getElementById('offerSetDesc').textContent = offer.desc;
+
+      let individualTotal = 0;
+      const grid = document.getElementById('offerSetItemsGrid');
+      grid.innerHTML = offer.items.map(item => {
+        const unitPrice = item.basePrice + offerSetState.sizeDelta + offerSetState.frameDelta;
+        individualTotal += unitPrice;
+        return `
+          <div class="offer-set-item-card">
+            <div class="offer-set-item-stage">
+              <div class="offer-set-item-frame" data-frame="${offerSetState.frame}">${ARTWORKS[item.art]}</div>
+            </div>
+            <div>
+              <div style="font-size:13.5px; font-weight:600; color:var(--text-primary);">${item.title}</div>
+              <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">Tekli fiyat: <strong>${formatTL(unitPrice)}</strong></div>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" style="width:100%; margin-top:auto;" onclick="addSingleFromSet('${item.id}')">+ Sadece bunu ekle</button>
+          </div>
+        `;
+      }).join('');
+
+      const savingsAmt = Math.round(individualTotal * offer.discountRate);
+      const setTotal = individualTotal - savingsAmt;
+
+      document.getElementById('offerSetIndividualTotal').textContent = formatTL(individualTotal);
+      document.getElementById('offerSetSavingsLabel').textContent = `Haftanın Fırsatı 3'lü set indirimi (%${pct})`;
+      document.getElementById('offerSetSavingsAmt').textContent = `-${formatTL(savingsAmt)} kazanç`;
+      document.getElementById('offerSetFinalTotal').textContent = formatTL(setTotal);
+      document.getElementById('addOfferSetBtn').textContent = `3'lü Seti Sepete Ekle · ${formatTL(setTotal)}`;
+    }
+
+    function addSingleFromSet(itemId) {
+      const offer = offerSetState.activeOffer;
+      if (!offer) return;
+      const item = offer.items.find(i => i.id === itemId);
+      if (!item) return;
+      const unitPrice = item.basePrice + offerSetState.sizeDelta + offerSetState.frameDelta;
+      state.cart.push({
+        id: item.id,
+        title: item.title,
+        size: offerSetState.size,
+        frame: offerSetState.frame,
+        price: unitPrice,
+        qty: 1,
+        art: item.art
+      });
+      renderCart();
+      openCart();
+      showToast(`"${item.title}" tekli olarak sepete eklendi`);
+    }
+
+    document.getElementById('offerSetSizes').addEventListener('click', (e) => {
+      const btn = e.target.closest('.pill-opt');
+      if (!btn) return;
+      document.querySelectorAll('#offerSetSizes .pill-opt').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      offerSetState.size = btn.dataset.size;
+      offerSetState.sizeDelta = Number(btn.dataset.delta);
+      renderOfferSetModal();
+    });
+
+    document.getElementById('offerSetFrames').addEventListener('click', (e) => {
+      const btn = e.target.closest('.pill-opt');
+      if (!btn) return;
+      document.querySelectorAll('#offerSetFrames .pill-opt').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      offerSetState.frame = btn.dataset.frame;
+      offerSetState.frameDelta = Number(btn.dataset.delta);
+      renderOfferSetModal();
+    });
+
+    document.getElementById('addOfferSetBtn').addEventListener('click', () => {
+      const offer = offerSetState.activeOffer;
+      if (!offer) return;
+      const individualTotal = offer.items.reduce((sum, it) => sum + it.basePrice + offerSetState.sizeDelta + offerSetState.frameDelta, 0);
+      const setTotal = individualTotal - Math.round(individualTotal * offer.discountRate);
+      state.cart.push({
+        id: `${offer.id}-${Date.now()}`,
+        title: `${offer.title} (3'lü Set)`,
+        size: offerSetState.size,
+        frame: `${offerSetState.frame} · %${Math.round(offer.discountRate * 100)} Set İndirimi`,
+        price: setTotal,
+        qty: 1,
+        art: offer.items[0].art
+      });
+      renderCart();
+      openCart();
+      showToast(`"${offer.title}" 3'lü seti sepete eklendi`);
+    });
 
     function openDiyModal(tab = 'poster') {
       closeAllOverlays();
@@ -4131,8 +5334,12 @@
       document.querySelectorAll('.diy-tab-btn').forEach(btn => {
         btn.classList.toggle('is-active', btn.dataset.diyTab === tab);
       });
+      document.querySelectorAll('.diy-footer-cta').forEach(btn => {
+        btn.classList.toggle('is-active', btn.dataset.diyCta === tab);
+      });
       document.getElementById('diyPanelPoster').classList.toggle('is-active', tab === 'poster');
       document.getElementById('diyPanelAlbum').classList.toggle('is-active', tab === 'album');
+      document.getElementById('diyPanelSticker').classList.toggle('is-active', tab === 'sticker');
     }
 
     function openCart() {
@@ -4918,9 +6125,223 @@
       filterStickers(btn.dataset.cat);
     });
 
+    /* =========================================================
+       KENDİN YAP STICKER SETİ STÜDYOSU (10 / 15 / 20'Lİ SET)
+       ========================================================= */
+    const stickerDiyState = {
+      count: 10,
+      photos: new Array(10).fill(null),
+      pendingSlot: null,
+      shape: 'rounded',
+      shapeLabel: 'Yuvarlatılmış Kare',
+      shapeDelta: 0,
+      finish: 'matte',
+      finishLabel: 'Mat Vinil',
+      finishDelta: 0,
+      size: '5×5 cm (Standart)',
+      sizeDelta: 25,
+      pack: "10'lu Sticker Seti",
+      packPrice: 190
+    };
+
+    function renderCustomSticker() {
+      const board = document.getElementById('stickerSheetBoard');
+      const status = document.getElementById('stickerDiyStatus');
+      const badge = document.getElementById('stickerCutBadge');
+      const addBtn = document.getElementById('addCustomStickerBtn');
+      const filledCount = stickerDiyState.photos.filter(Boolean).length;
+
+      board.setAttribute('data-shape', stickerDiyState.shape);
+      board.setAttribute('data-finish', stickerDiyState.finish);
+
+      board.innerHTML = stickerDiyState.photos.map((src, idx) => `
+        <div class="diy-sticker-tile" onclick="triggerStickerSlotUpload(${idx})" title="${idx + 1}. Sticker">
+          <div class="diy-sticker-inner ${src ? 'has-photo' : ''}">
+            ${src ? `<img src="${src}" alt="Sticker ${idx + 1}" />` : `<span>+${idx + 1}</span>`}
+          </div>
+          <div class="diy-sticker-sheen"></div>
+          ${src ? `<button type="button" class="diy-sticker-del" aria-label="Stickerı sil" onclick="event.stopPropagation(); removeStickerPhoto(${idx})">&times;</button>` : ''}
+        </div>
+      `).join('');
+
+      document.getElementById('stickerCountLabel').textContent = `${filledCount} / ${stickerDiyState.count} sticker`;
+      document.getElementById('stickerProgressFill').style.width = `${(filledCount / stickerDiyState.count) * 100}%`;
+      document.getElementById('stickerDropzoneSub').textContent = `PNG, JPG, WEBP · En fazla ${stickerDiyState.count} farklı küçük sticker yükleyebilirsin`;
+
+      const total = stickerDiyState.packPrice + stickerDiyState.shapeDelta + stickerDiyState.finishDelta + stickerDiyState.sizeDelta;
+      status.textContent = `Canlı Sticker Seti · ${stickerDiyState.count}'lu Set (${filledCount}/${stickerDiyState.count})`;
+      badge.textContent = `Kesim: ${stickerDiyState.shapeLabel} · ${stickerDiyState.size} · ${stickerDiyState.finishLabel}`;
+      addBtn.textContent = `${stickerDiyState.pack}ni sepete ekle · ${formatTL(total)}`;
+
+      const diecutInfo = document.getElementById('diecutInfoBar');
+      if (diecutInfo) {
+        diecutInfo.classList.toggle('is-visible', stickerDiyState.shape === 'diecut');
+      }
+    }
+
+    function triggerStickerSlotUpload(idx) {
+      stickerDiyState.pendingSlot = idx;
+      document.getElementById('stickerSingleFileInput').click();
+    }
+
+    function removeStickerPhoto(idx) {
+      stickerDiyState.photos[idx] = null;
+      renderCustomSticker();
+      showToast(`${idx + 1}. sticker kaldırıldı`);
+    }
+
+    function handleStickerMultipleFiles(fileList) {
+      const files = Array.from(fileList).filter(f => f.type.startsWith('image/'));
+      if (!files.length) return;
+      let added = 0;
+      files.forEach(file => {
+        const emptyIdx = stickerDiyState.photos.findIndex(p => !p);
+        if (emptyIdx === -1) return;
+        stickerDiyState.photos[emptyIdx] = URL.createObjectURL(file);
+        added++;
+      });
+      if (added > 0) {
+        renderCustomSticker();
+        showToast(`${added} sticker setinize canlı olarak eklendi`);
+      } else {
+        showToast(`${stickerDiyState.count}'lu set dolu. Set sayısını artırabilir veya bir stickerı silebilirsiniz.`);
+      }
+    }
+
+    const stickerDropzone = document.getElementById('stickerDropzone');
+    const stickerFileInput = document.getElementById('stickerFileInput');
+    const stickerSingleFileInput = document.getElementById('stickerSingleFileInput');
+
+    stickerDropzone.addEventListener('click', () => stickerFileInput.click());
+    stickerDropzone.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); stickerFileInput.click(); }
+    });
+    stickerDropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      stickerDropzone.classList.add('is-dragover');
+    });
+    stickerDropzone.addEventListener('dragleave', () => stickerDropzone.classList.remove('is-dragover'));
+    stickerDropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      stickerDropzone.classList.remove('is-dragover');
+      handleStickerMultipleFiles(e.dataTransfer.files);
+    });
+
+    stickerFileInput.addEventListener('change', (e) => {
+      handleStickerMultipleFiles(e.target.files);
+      e.target.value = '';
+    });
+
+    stickerSingleFileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file && stickerDiyState.pendingSlot !== null) {
+        stickerDiyState.photos[stickerDiyState.pendingSlot] = URL.createObjectURL(file);
+        renderCustomSticker();
+        showToast(`${stickerDiyState.pendingSlot + 1}. sticker güncellendi`);
+      }
+      e.target.value = '';
+      stickerDiyState.pendingSlot = null;
+    });
+
+    /* Şeffaf arka planlı örnek sticker SVG'leri (Özel Kesim PNG kontur önizlemesi için) */
+    const SAMPLE_STICKER_PNGS = [
+      `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="64" r="34" fill="%23241F1C"/><polygon points="32,46 38,20 56,38" fill="%23241F1C"/><polygon points="88,46 82,20 64,38" fill="%23241F1C"/><circle cx="48" cy="60" r="6" fill="%23F0C75E"/><circle cx="72" cy="60" r="6" fill="%23F0C75E"/><circle cx="48" cy="60" r="2.5" fill="%231A1817"/><circle cx="72" cy="60" r="2.5" fill="%231A1817"/><polygon points="57,68 63,68 60,72" fill="%23E2927A"/></svg>`,
+      `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><path d="M60 100 C58 72 60 44 62 22" stroke="%233D5A3D" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="42" cy="48" rx="16" ry="8" fill="%23567552" transform="rotate(-32 42 48)"/><ellipse cx="78" cy="44" rx="16" ry="8" fill="%23567552" transform="rotate(32 78 44)"/><ellipse cx="44" cy="74" rx="15" ry="7" fill="%236A8963" transform="rotate(-24 44 74)"/><ellipse cx="76" cy="70" rx="15" ry="7" fill="%236A8963" transform="rotate(24 76 70)"/><circle cx="60" cy="24" r="10" fill="%23E39D28"/></svg>`,
+      `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><path d="M30 46 H82 V76 C82 90 70 98 56 98 C42 98 30 90 30 76 Z" fill="%23D97748"/><path d="M82 54 H92 C98 54 100 60 100 66 C100 72 98 78 92 78 H82" fill="none" stroke="%23D97748" stroke-width="6"/><path d="M46 34 Q42 24 48 16" stroke="%238A7B70" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M62 34 Q58 24 64 16" stroke="%238A7B70" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>`,
+      `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="24" fill="%23E8A534"/><g stroke="%23E8A534" stroke-width="6" stroke-linecap="round"><line x1="60" y1="16" x2="60" y2="28"/><line x1="60" y1="92" x2="60" y2="104"/><line x1="16" y1="60" x2="28" y2="60"/><line x1="92" y1="60" x2="104" y2="60"/><line x1="28" y1="28" x2="36" y2="36"/><line x1="84" y1="84" x2="92" y2="92"/><line x1="92" y1="28" x2="84" y2="36"/><line x1="28" y1="92" x2="36" y2="84"/></g></svg>`,
+      `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><path d="M22 66 C22 36 42 24 60 24 C78 24 98 36 98 66 Z" fill="%23C8553D"/><circle cx="46" cy="44" r="6" fill="%23FAF6EE"/><circle cx="72" cy="40" r="5" fill="%23FAF6EE"/><circle cx="62" cy="54" r="4.5" fill="%23FAF6EE"/><rect x="46" y="66" width="28" height="32" rx="10" fill="%23EFE6D5"/></svg>`,
+      `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="36" r="18" fill="%23E58B67"/><circle cx="82" cy="54" r="18" fill="%23E8A534"/><circle cx="74" cy="80" r="18" fill="%23D96B43"/><circle cx="46" cy="80" r="18" fill="%23E8A534"/><circle cx="38" cy="54" r="18" fill="%23E58B67"/><circle cx="60" cy="60" r="14" fill="%23593218"/></svg>`,
+      `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><ellipse cx="42" cy="48" rx="22" ry="18" fill="%235B88B8" transform="rotate(-22 42 48)"/><ellipse cx="78" cy="48" rx="22" ry="18" fill="%235B88B8" transform="rotate(22 78 48)"/><ellipse cx="46" cy="74" rx="16" ry="14" fill="%237FAAD4" transform="rotate(18 46 74)"/><ellipse cx="74" cy="74" rx="16" ry="14" fill="%237FAAD4" transform="rotate(-18 74 74)"/><rect x="57" y="34" width="6" height="54" rx="3" fill="%23241F1C"/></svg>`,
+      `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><path d="M18 90 L52 34 L76 70 L90 50 L108 90 Z" fill="%234E6B52"/><path d="M40 54 L52 34 L62 50 L54 46 L48 54 Z" fill="%23FAF6EE"/><circle cx="86" cy="34" r="10" fill="%23E8A534"/></svg>`,
+      `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect x="20" y="38" width="80" height="54" rx="12" fill="%233B3430"/><rect x="44" y="28" width="32" height="14" rx="4" fill="%233B3430"/><circle cx="60" cy="65" r="18" fill="%23E6DFD3"/><circle cx="60" cy="65" r="11" fill="%23465D56"/><circle cx="84" cy="50" r="4" fill="%23E8A534"/></svg>`,
+      `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><path d="M60 94 C36 74 22 58 22 42 C22 28 33 20 45 20 C53 20 58 25 60 30 C62 25 67 20 75 20 C87 20 98 28 98 42 C98 58 84 74 60 94 Z" fill="%23C8553D"/></svg>`
+    ];
+
+    document.getElementById('stickerSampleBtn').addEventListener('click', () => {
+      stickerDiyState.photos = Array.from({ length: stickerDiyState.count }, (_, i) => SAMPLE_STICKER_PNGS[i % SAMPLE_STICKER_PNGS.length]);
+      renderCustomSticker();
+      showToast(`${stickerDiyState.count} şeffaf örnek sticker sete yerleştirildi`);
+    });
+
+    document.getElementById('stickerClearBtn').addEventListener('click', () => {
+      stickerDiyState.photos = new Array(stickerDiyState.count).fill(null);
+      renderCustomSticker();
+      showToast('Sticker seti temizlendi');
+    });
+
+    document.getElementById('stickerDiyPacks').addEventListener('click', (e) => {
+      const btn = e.target.closest('.pill-opt');
+      if (!btn) return;
+      document.querySelectorAll('#stickerDiyPacks .pill-opt').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+
+      const newCount = Number(btn.dataset.count);
+      const nextPhotos = new Array(newCount).fill(null);
+      for (let i = 0; i < Math.min(stickerDiyState.photos.length, newCount); i++) {
+        nextPhotos[i] = stickerDiyState.photos[i];
+      }
+
+      stickerDiyState.count = newCount;
+      stickerDiyState.photos = nextPhotos;
+      stickerDiyState.pack = btn.dataset.pack;
+      stickerDiyState.packPrice = Number(btn.dataset.price);
+      renderCustomSticker();
+    });
+
+    document.getElementById('stickerDiyShapes').addEventListener('click', (e) => {
+      const btn = e.target.closest('.pill-opt');
+      if (!btn) return;
+      document.querySelectorAll('#stickerDiyShapes .pill-opt').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      stickerDiyState.shape = btn.dataset.shape;
+      stickerDiyState.shapeLabel = btn.dataset.label;
+      stickerDiyState.shapeDelta = Number(btn.dataset.delta);
+      renderCustomSticker();
+    });
+
+    document.getElementById('stickerDiyFinishes').addEventListener('click', (e) => {
+      const btn = e.target.closest('.pill-opt');
+      if (!btn) return;
+      document.querySelectorAll('#stickerDiyFinishes .pill-opt').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      stickerDiyState.finish = btn.dataset.finish;
+      stickerDiyState.finishLabel = btn.dataset.label;
+      stickerDiyState.finishDelta = Number(btn.dataset.delta);
+      renderCustomSticker();
+    });
+
+    document.getElementById('stickerDiySizes').addEventListener('click', (e) => {
+      const btn = e.target.closest('.pill-opt');
+      if (!btn) return;
+      document.querySelectorAll('#stickerDiySizes .pill-opt').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      stickerDiyState.size = btn.dataset.size;
+      stickerDiyState.sizeDelta = Number(btn.dataset.delta);
+      renderCustomSticker();
+    });
+
+    document.getElementById('addCustomStickerBtn').addEventListener('click', () => {
+      const filled = stickerDiyState.photos.filter(Boolean).length;
+      const total = stickerDiyState.packPrice + stickerDiyState.shapeDelta + stickerDiyState.finishDelta + stickerDiyState.sizeDelta;
+      state.cart.push({
+        id: `custom-sticker-set-${Date.now()}`,
+        title: `Özel ${stickerDiyState.pack}`,
+        size: `${stickerDiyState.size} · ${stickerDiyState.shapeLabel}`,
+        frame: `${stickerDiyState.finishLabel} · ${filled}/${stickerDiyState.count} görsel`,
+        price: total,
+        qty: 1,
+        art: 'oliveVase',
+        customImg: stickerDiyState.photos.find(Boolean) || null
+      });
+      renderCart();
+      openCart();
+      showToast(`Özel ${stickerDiyState.pack} sepete eklendi`);
+    });
+
     renderProductTrack('bestSellersTrack', BEST_SELLERS);
     renderProductTrack('latestArrivalsTrack', LATEST_ARRIVALS);
     renderCustomPoster();
+    renderCustomSticker();
     renderAlbumListing();
     renderAlbumSwatches();
     renderAlbumSpread();
